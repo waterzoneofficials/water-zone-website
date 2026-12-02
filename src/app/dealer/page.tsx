@@ -187,7 +187,7 @@ export default function DealerDashboardPage() {
       {/* ═══════════════════════════════════════════
           COUNT CARDS: SIMPLE & PROFESSIONAL LOOK
           ═══════════════════════════════════════════ */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Customers */}
         <Link
           href="/dealer/customers"
@@ -326,7 +326,7 @@ export default function DealerDashboardPage() {
       {/* ═══════════════════════════════════════════
           12-MONTH SALES RUPEE BAR CHART (Gradient Bar Chart UI Style)
           ═══════════════════════════════════════════ */}
-      <div className="bg-white p-6 sm:p-7 rounded-2xl border border-gray-100 shadow-[0_2px_10px_rgb(0,0,0,0.02)]">
+      <div className="bg-white p-4 sm:p-7 rounded-2xl border border-gray-100 shadow-[0_2px_10px_rgb(0,0,0,0.02)]">
         {/* Chart Header & Legend */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-gray-100">
           <div>
@@ -371,7 +371,7 @@ export default function DealerDashboardPage() {
               </span>
             </div>
 
-            <div className="pl-3 border-l border-gray-200 text-xs font-bold text-gray-900">
+            <div className="sm:pl-3 sm:border-l sm:border-gray-200 text-xs font-bold text-gray-900">
               Total:{" "}
               <span className="text-primary-blue">
                 ₹{(totalActualRupees / 100000).toFixed(2)} Lakhs
@@ -381,9 +381,9 @@ export default function DealerDashboardPage() {
         </div>
 
         {/* Hovered Month Quick Inspect Bar */}
-        <div className="min-h-[30px] my-3 flex items-center justify-between px-3 py-1.5 rounded-xl bg-gray-50/80 border border-gray-100 text-xs">
+        <div className="min-h-[30px] my-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-3 py-2 sm:py-1.5 rounded-xl bg-gray-50/80 border border-gray-100 text-xs">
           {hoveredMonth ? (
-            <div className="flex items-center gap-4 font-semibold text-gray-700">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 font-semibold text-gray-700">
               <span className="font-bold text-primary-blue">{hoveredMonth.month} 2024:</span>
               <span className="text-emerald-700">
                 Target: {hoveredMonth.targetFormatted}
@@ -406,7 +406,8 @@ export default function DealerDashboardPage() {
         </div>
 
         {/* Bar Chart Visualization */}
-        <div className="relative pt-6 pb-2">
+        <div className="overflow-x-auto pb-1">
+          <div className="relative pt-6 pb-2 min-w-[540px]">
           {/* Y-Axis Gridlines & Reference Values */}
           <div className="absolute inset-x-0 top-6 bottom-10 flex flex-col justify-between pointer-events-none">
             {[
@@ -481,6 +482,7 @@ export default function DealerDashboardPage() {
                 </div>
               );
             })}
+            </div>
           </div>
         </div>
 

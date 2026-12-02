@@ -127,7 +127,7 @@ async function ServiceLocationContent({
           2. FLOATING CREDENTIALS RIBBON
           ═══════════════════════════════════════════ */}
       <section className="relative z-20 max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10 w-full -mt-10">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 bg-white rounded-2xl border border-slate-200/80 shadow-[0_14px_40px_rgba(2,49,141,0.08)] p-4 sm:p-5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 bg-white rounded-2xl border border-slate-200/80 shadow-[0_14px_40px_rgba(2,49,141,0.08)] p-4 sm:p-5">
           {[
             {
               icon: "verified",

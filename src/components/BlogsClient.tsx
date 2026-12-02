@@ -190,7 +190,7 @@ export default function BlogsClient() {
 
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-8">
             <div className="max-w-3xl">
-              <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-bold text-slate-900 tracking-tight leading-[1.08] mb-3">
+              <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-bold text-slate-900 tracking-tight leading-[1.08] mb-3">
                 The Hydration &amp;{" "}
                 <span className="text-primary-blue">Purity Journal</span>
               </h1>
@@ -269,7 +269,7 @@ export default function BlogsClient() {
         <div className="relative w-full rounded-3xl bg-white border border-slate-200/80 shadow-[0_16px_48px_rgba(2,49,141,0.06)] overflow-hidden transition-all hover:shadow-[0_24px_60px_rgba(2,49,141,0.1)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
             {/* Image Side */}
-            <div className="lg:col-span-7 relative min-h-[360px] lg:min-h-[480px] overflow-hidden group">
+            <div className="lg:col-span-7 relative min-h-[240px] sm:min-h-[340px] lg:min-h-[480px] overflow-hidden group">
               <div
                 className="w-full h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105"
                 style={{

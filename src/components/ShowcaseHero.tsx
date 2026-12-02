@@ -90,10 +90,10 @@ export default function ShowcaseHero({
               {subtitle}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-1">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 pt-1">
               <Link
                 href={primaryCtaHref}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-primary-blue hover:bg-primary-blue/90 text-white text-sm font-semibold shadow-sm transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary-blue hover:bg-primary-blue/90 text-white text-sm font-semibold shadow-sm transition-colors"
               >
                 <span>{primaryCtaLabel}</span>
                 <span className="material-symbols-outlined text-[18px]">
@@ -103,14 +103,14 @@ export default function ShowcaseHero({
 
               <Link
                 href={secondaryCtaHref}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white hover:bg-slate-50 text-slate-800 text-sm font-semibold border border-slate-300/90 transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-white hover:bg-slate-50 text-slate-800 text-sm font-semibold border border-slate-300/90 transition-colors"
               >
                 {secondaryCtaLabel}
               </Link>
             </div>
 
             {/* Clean Divider Key Stats */}
-            <div className="pt-6 border-t border-slate-200/80 grid grid-cols-3 gap-4 sm:gap-6 max-w-lg">
+            <div className="pt-6 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-lg">
               {stats.map((stat) => (
                 <div key={stat.label}>
                   <span className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight block">
@@ -126,16 +126,16 @@ export default function ShowcaseHero({
 
           {/* Right Column: Clean Product & Plant Showcase Frame */}
           <div className="lg:col-span-5">
-            <div className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_14px_40px_rgba(2,49,141,0.06)] p-6 sm:p-8">
+            <div className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_14px_40px_rgba(2,49,141,0.06)] p-5 sm:p-8">
               <div className="flex items-center justify-center bg-white rounded-xl py-2">
                 <img
                   src={imageSrc}
                   alt={imageAlt}
-                  className="w-full max-w-[360px] h-[280px] sm:h-[330px] object-contain mx-auto"
+                  className="w-full max-w-[360px] h-[220px] sm:h-[330px] object-contain mx-auto"
                 />
               </div>
 
-              <div className="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
+              <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
                 <div>
                   <span className="text-sm font-bold text-slate-900 block">
                     {imageCaptionTitle}

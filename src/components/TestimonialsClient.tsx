@@ -241,14 +241,14 @@ export default function TestimonialsClient() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
             {visibleTestimonials.map((item) => (
               <div
                 key={item.id}
-                className="flex flex-col justify-between p-8 rounded-2xl bg-surface-container-lowest shadow-md hover:shadow-xl transition-all duration-300"
+                className="flex flex-col justify-between p-5 sm:p-8 rounded-2xl bg-surface-container-lowest shadow-md hover:shadow-xl transition-all duration-300"
               >
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-1 text-secondary">
                       {[...Array(5)].map((_, idx) => (
                         <span

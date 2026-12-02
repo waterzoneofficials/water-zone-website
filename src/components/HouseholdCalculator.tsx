@@ -20,15 +20,15 @@ export default function HouseholdCalculator() {
   const bottleBarPercent = Math.min(100, Math.round((annualBottles / 12000) * 100));
 
   return (
-    <div className="relative rounded-3xl overflow-hidden bg-primary-container text-on-primary p-space-lg lg:p-space-xl shadow-[0_24px_64px_rgba(14,59,67,0.2)]">
+    <div className="relative rounded-3xl overflow-hidden bg-primary-container text-on-primary p-5 sm:p-space-lg lg:p-space-xl shadow-[0_24px_64px_rgba(14,59,67,0.2)]">
       {/* Background Wave Radial Accent */}
       <div className="absolute -right-20 -bottom-20 w-96 h-96 rounded-full bg-secondary/30 blur-3xl pointer-events-none" />
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop items-center relative z-10">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-gutter-desktop items-center relative z-10">
         <div className="lg:col-span-6">
           <span className="px-space-sm py-1 rounded-full bg-secondary-fixed/20 text-secondary-fixed font-label-sm text-label-sm uppercase tracking-widest inline-block mb-space-xs">
             Hydrologic Economic Index
           </span>
-          <h2 className="font-headline-lg text-headline-lg font-light tracking-tight text-on-primary mb-space-sm">
+          <h2 className="text-2xl sm:text-headline-md lg:text-headline-lg font-light tracking-tight text-on-primary mb-space-sm leading-tight">
             Calculate Your Home&apos;s Plastic &amp; Capital Savings
           </h2>
           <p className="font-body-md text-body-md text-on-primary-container max-w-lg mb-space-lg">
@@ -61,7 +61,7 @@ export default function HouseholdCalculator() {
         </div>
 
         {/* Interactive Calculator Widget */}
-        <div className="lg:col-span-6 bg-surface-container-lowest/90 backdrop-blur-2xl text-on-surface rounded-3xl p-space-lg shadow-xl">
+        <div className="lg:col-span-6 bg-surface-container-lowest/90 backdrop-blur-2xl text-on-surface rounded-3xl p-5 sm:p-space-lg shadow-xl">
           <div className="flex items-center justify-between mb-space-xs">
             <h3 className="font-headline-sm text-headline-sm text-primary font-medium">
               Household Estimator
@@ -131,7 +131,7 @@ export default function HouseholdCalculator() {
                 </span>
               </div>
               <Link
-                className="px-space-md py-space-sm rounded-full bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-all shrink-0 shadow-sm"
+                className="w-full sm:w-auto text-center px-space-md py-space-sm rounded-full bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-all shrink-0 shadow-sm"
                 href="/contact-us#schedule"
               >
                 Claim Free Water Test

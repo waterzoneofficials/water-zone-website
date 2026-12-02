@@ -11,7 +11,7 @@ export default function GalleryPage() {
   return (
     <div className="flex flex-col w-full bg-[#f4f8ff]">
       {/* Stylish Architectural Gallery Hero */}
-      <section className="relative w-full pt-12 pb-10 lg:pt-16 lg:pb-12 px-6 sm:px-10 lg:px-16 xl:px-20 overflow-hidden bg-gradient-to-b from-[#ebf2ff] via-[#f4f8ff] to-[#f4f8ff] border-b border-slate-200/70">
+      <section className="relative w-full pt-10 pb-10 lg:pt-16 lg:pb-12 px-4 md:px-6 lg:px-10 overflow-hidden bg-gradient-to-b from-[#ebf2ff] via-[#f4f8ff] to-[#f4f8ff] border-b border-slate-200/70">
         <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[780px] h-[360px] bg-primary-blue/10 blur-[110px] pointer-events-none rounded-full" />
         <div className="max-w-[1440px] mx-auto relative z-10 flex flex-col items-center text-center">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-blue-200/80 shadow-xs text-primary-blue text-[11px] font-bold uppercase tracking-widest mb-4">
@@ -19,7 +19,7 @@ export default function GalleryPage() {
             <span>Architectural Hydrology in Situ</span>
           </div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-[60px] font-bold text-slate-900 tracking-tight leading-[1.08] max-w-4xl">
+          <h1 className="text-3xl sm:text-5xl lg:text-[60px] font-bold text-slate-900 tracking-tight leading-[1.08] max-w-4xl">
             Purity in Every Space.{" "}
             <span className="text-primary-blue">Visual Showcase.</span>
           </h1>

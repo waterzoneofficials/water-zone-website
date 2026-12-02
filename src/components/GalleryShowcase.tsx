@@ -201,7 +201,7 @@ export default function GalleryShowcase() {
   return (
     <>
       {/* Segmented Filter Pill Strip */}
-      <section className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 pt-8 pb-8">
+      <section className="w-full px-4 md:px-6 lg:px-10 pt-8 pb-8">
         <div className="max-w-[1440px] mx-auto flex items-center justify-center">
           <div className="inline-flex flex-wrap items-center justify-center gap-1.5 p-1.5 rounded-full bg-white border border-slate-200/80 shadow-xs">
             {FILTERS.map((f) => {
@@ -226,7 +226,7 @@ export default function GalleryShowcase() {
       </section>
 
       {/* Curated Bento & Masonry Visual Showcase */}
-      <section className="w-full pb-12 px-6 sm:px-10 lg:px-16 xl:px-20">
+      <section className="w-full pb-12 px-4 md:px-6 lg:px-10">
         <div className="max-w-[1440px] mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 items-stretch">
             {visibleItems.map((item) => (
@@ -301,7 +301,7 @@ export default function GalleryShowcase() {
       </section>
 
       {/* Interactive Refraction Spec Strip */}
-      <section className="w-full py-12 px-6 sm:px-10 lg:px-16 xl:px-20 bg-white border-y border-slate-200/80">
+      <section className="w-full py-12 px-4 md:px-6 lg:px-10 bg-white border-y border-slate-200/80">
         <div className="max-w-[1440px] mx-auto flex flex-col lg:flex-row items-center justify-between gap-10">
           <div className="flex flex-col gap-2 max-w-xl">
             <span className="text-[11px] text-primary-blue uppercase tracking-widest font-bold">
@@ -352,7 +352,7 @@ export default function GalleryShowcase() {
 
             <div className="h-20 w-px bg-slate-200 hidden sm:block" />
 
-            <div className="flex flex-col gap-3 min-w-[230px] w-full sm:w-auto">
+            <div className="flex flex-col gap-3 min-w-0 sm:min-w-[230px] w-full sm:w-auto">
               <div>
                 <div className="flex justify-between items-center text-xs mb-1">
                   <span className="text-slate-600 font-medium">
@@ -396,7 +396,7 @@ export default function GalleryShowcase() {
       </section>
 
       {/* Submit Your Space Community Showcase Banner */}
-      <section className="w-full py-12 px-6 sm:px-10 lg:px-16 xl:px-20">
+      <section className="w-full py-12 px-4 md:px-6 lg:px-10">
         <div className="max-w-[1440px] mx-auto rounded-3xl bg-gradient-to-br from-[#061124] via-primary-blue to-[#0b2a6d] text-white p-7 sm:p-10 lg:p-12 relative overflow-hidden shadow-xl">
           <div className="absolute -right-24 -bottom-24 w-96 h-96 rounded-full bg-blue-400/20 blur-3xl pointer-events-none" />
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">

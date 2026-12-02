@@ -187,7 +187,7 @@ export default function RealMapView() {
         </div>
 
         {/* Real Embedded Interactive Google Map Container */}
-        <div className="relative w-full h-[460px] sm:h-[500px] rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-inner">
+        <div className="relative w-full h-[320px] sm:h-[460px] lg:h-[500px] rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-inner">
           <iframe
             key={`${selectedHub.id}-${mapType}`}
             title={`Water Zone Map - ${selectedHub.name}`}

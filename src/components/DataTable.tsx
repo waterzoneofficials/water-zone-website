@@ -112,7 +112,7 @@ export default function DataTable<T>({
                 return (
                   <th
                     key={col.key}
-                    className={`py-4 px-5 text-[13px] font-semibold text-slate-700 whitespace-nowrap ${alignClass} ${col.headerClassName || ""
+                    className={`py-3.5 px-3.5 sm:py-4 sm:px-5 text-[12.5px] sm:text-[13px] font-semibold text-slate-700 whitespace-nowrap ${alignClass} ${col.headerClassName || ""
                       }`}
                   >
                     {col.header}
@@ -156,7 +156,7 @@ export default function DataTable<T>({
                       return (
                         <td
                           key={col.key}
-                          className={`py-4 px-5 whitespace-nowrap ${alignClass} ${col.className || ""
+                          className={`py-3.5 px-3.5 sm:py-4 sm:px-5 whitespace-nowrap ${alignClass} ${col.className || ""
                             }`}
                         >
                           {col.render(row, absoluteIndex)}

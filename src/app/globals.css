@@ -164,6 +164,7 @@
     background-color: #f4f8ff;
     color: #0f172a;
     font-family: "Space Grotesk", sans-serif;
+    overflow-x: clip;
   }
 
   body {

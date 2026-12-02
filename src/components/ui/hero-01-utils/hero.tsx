@@ -21,13 +21,15 @@ export default function HeroSection({ avatarList }: HeroSectionProps) {
         <div className="absolute top-28 left-[10%] w-[240px] h-[240px] rounded-full bg-[#93C5FD]/20 blur-[80px]" />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="max-w-4xl mx-auto flex flex-col items-center text-center gap-6">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10">
+        <div className="max-w-4xl mx-auto flex flex-col items-center text-center gap-5 sm:gap-6">
           {/* Top Status Badge */}
-          <span>Architectural Hydro-Purification • Tatabad, Coimbatore</span>
+          <span className="text-xs sm:text-sm font-medium text-slate-600">
+            Architectural Hydro-Purification • Tatabad, Coimbatore
+          </span>
 
           {/* Hero Main Headline */}
-          <h1 className="text-4xl sm:text-5xl lg:text-[64px] font-bold text-[#0f172a] tracking-tight leading-[1.08]">
+          <h1 className="text-3xl sm:text-5xl lg:text-[64px] font-bold text-[#0f172a] tracking-tight leading-[1.1] sm:leading-[1.08]">
             Pure Drinking Water,{" "}
             <span className="italic font-medium text-primary-blue">
               Engineered
@@ -70,7 +72,7 @@ export default function HeroSection({ avatarList }: HeroSectionProps) {
             </div>
 
             {/* Avatar List + 5-Star Rating */}
-            <div className="flex items-center gap-3.5 text-left">
+            <div className="flex flex-wrap items-center justify-center gap-3.5 text-left">
               <ul className="flex -space-x-2.5">
                 {avatarList.map((item, index) => (
                   <li key={index} className="shrink-0">
@@ -108,7 +110,7 @@ export default function HeroSection({ avatarList }: HeroSectionProps) {
           </div>
 
           {/* Water Zone Quick Telemetry Highlights */}
-          <div className="mt-4 pt-6 border-t border-slate-200/80 w-full max-w-3xl grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div className="mt-4 pt-6 border-t border-slate-200/80 w-full max-w-3xl grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
             <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-3.5 border border-slate-200/70 shadow-2xs flex items-center gap-3 text-left">
               <div className="w-9 h-9 rounded-xl bg-blue-50 text-primary-blue flex items-center justify-center shrink-0">
                 <span className="material-symbols-outlined text-lg">

@@ -224,23 +224,26 @@ export default function HomePage() {
           2. ANIMATED STATS COUNTER STRIP
           ═══════════════════════════════════════════ */}
       <section className="w-full bg-white border-b border-slate-200">
-        <div className="max-w-[1440px] mx-auto px-4 lg:px-10">
+        <div className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10">
           <div className="grid grid-cols-2 lg:grid-cols-4">
             {COUNTER_STATS.map((stat, i) => (
               <div
                 key={stat.label}
-                className={`py-10 px-6 sm:px-8 flex flex-col items-center text-center ${i < COUNTER_STATS.length - 1 ? "border-r border-slate-200" : ""
-                  }`}
+                className={`py-7 px-3 sm:py-10 sm:px-8 flex flex-col items-center text-center ${
+                  i % 2 === 0 ? "border-r border-slate-200" : "lg:border-r lg:border-slate-200"
+                } ${i < 2 ? "border-b border-slate-200 lg:border-b-0" : ""} ${
+                  i === 3 ? "lg:border-r-0" : ""
+                }`}
               >
-                <div className="flex items-center gap-2 mb-2 text-primary-blue">
-                  <span className="material-symbols-outlined text-2xl text-primary-blue">
+                <div className="flex items-center gap-1.5 sm:gap-2 mb-1.5 sm:mb-2 text-primary-blue">
+                  <span className="material-symbols-outlined text-xl sm:text-2xl text-primary-blue">
                     {stat.icon}
                   </span>
-                  <span className="text-[36px] sm:text-[44px] font-bold text-primary-blue leading-none tracking-tight">
+                  <span className="text-[26px] sm:text-[36px] lg:text-[44px] font-bold text-primary-blue leading-none tracking-tight">
                     <AnimatedCounter end={stat.value} />
                   </span>
                 </div>
-                <span className="text-[14px] text-slate-600 font-semibold tracking-wide">
+                <span className="text-xs sm:text-[14px] text-slate-600 font-semibold tracking-wide">
                   {stat.label}
                 </span>
               </div>
@@ -252,13 +255,13 @@ export default function HomePage() {
       {/* ═══════════════════════════════════════════
           2B. CORE WATER PURIFICATION TECHNOLOGIES (BRUSH-STROKE IMAGE UI STYLE)
           ═══════════════════════════════════════════ */}
-      <section className="w-full bg-white py-20 border-b border-slate-200">
-        <div className="max-w-[1440px] mx-auto px-4 lg:px-10">
-          <div className="text-center max-w-2xl mx-auto mb-14">
+      <section className="w-full bg-white py-14 sm:py-20 border-b border-slate-200">
+        <div className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10">
+          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
             <span className="text-[11px] font-bold text-primary-blue uppercase tracking-widest block mb-2">
               Advanced Filtration Architectures
             </span>
-            <h2 className="text-[32px] lg:text-[42px] font-normal text-[#0F0F0F] tracking-tight leading-tight">
+            <h2 className="text-2xl sm:text-[32px] lg:text-[42px] font-normal text-[#0F0F0F] tracking-tight leading-tight">
               Core Water Treatment Solutions
             </h2>
             <p className="text-[15px] text-slate-500 mt-2 leading-relaxed">
@@ -397,7 +400,7 @@ export default function HomePage() {
           </div>
 
           {/* Stadium / Arched Capsule Product Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
             {PRODUCTS.map((product) => (
               <ProductCard
                 key={product.id}
@@ -658,9 +661,9 @@ export default function HomePage() {
       {/* ═══════════════════════════════════════════
           8. TESTIMONIAL SPOTLIGHT
           ═══════════════════════════════════════════ */}
-      <section className="w-full bg-[#F4F8FF] py-20">
-        <div className="max-w-[1440px] mx-auto px-4 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-white rounded-2xl border border-slate-200 p-8 lg:p-12 shadow-sm">
+      <section className="w-full bg-[#F4F8FF] py-14 sm:py-20">
+        <div className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center bg-white rounded-2xl border border-slate-200 p-5 sm:p-8 lg:p-12 shadow-sm">
             <div className="lg:col-span-5">
               <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden">
                 <img
@@ -676,7 +679,7 @@ export default function HomePage() {
                   <span key={idx} className="material-symbols-outlined text-xl" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
                 ))}
               </div>
-              <blockquote className="text-[22px] lg:text-[28px] font-semibold text-[#0F0F0F] leading-snug tracking-tight mb-6">
+              <blockquote className="text-lg sm:text-[22px] lg:text-[28px] font-semibold text-[#0F0F0F] leading-snug tracking-tight mb-6">
                 "Water Zone fundamentally elevated how our family lives and cooks. The sheer crispness
                 makes bottled water taste lifeless. The undercounter Aura system is completely silent
                 and seamlessly integrated."
@@ -708,31 +711,31 @@ export default function HomePage() {
       {/* ═══════════════════════════════════════════
           9. FULL-WIDTH CTA BANNER
           ═══════════════════════════════════════════ */}
-      <section className="w-full bg-primary-blue py-20">
-        <div className="max-w-[1440px] mx-auto px-4 lg:px-10">
-          <div className="flex flex-col lg:flex-row items-center justify-between gap-10">
+      <section className="w-full bg-primary-blue py-14 sm:py-20">
+        <div className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10">
+          <div className="flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-10">
             <div className="text-center lg:text-left max-w-2xl">
               <span className="text-[11px] font-bold text-blue-200 uppercase tracking-widest block mb-2">
                 Municipal &amp; Borewell Analysis Program
               </span>
-              <h2 className="text-[32px] lg:text-[42px] font-bold text-white tracking-tight leading-tight mb-3">
+              <h2 className="text-2xl sm:text-[32px] lg:text-[42px] font-bold text-white tracking-tight leading-tight mb-3">
                 Schedule a Free On-Site Water Quality Test
               </h2>
-              <p className="text-[15px] text-blue-100 leading-relaxed">
+              <p className="text-sm sm:text-[15px] text-blue-100 leading-relaxed">
                 Our certified technicians provide comprehensive spectrometer readings for TDS, hardness,
                 heavy metals, and chlorine at zero cost.
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row items-center gap-4 shrink-0">
+            <div className="flex flex-col sm:flex-row items-center gap-3.5 sm:gap-4 shrink-0 w-full sm:w-auto">
               <Link
                 href="/contact-us#schedule"
-                className="px-8 py-4 bg-white text-primary-blue text-[14px] font-bold rounded-lg hover:bg-blue-50 transition-colors shadow-lg"
+                className="w-full sm:w-auto text-center px-8 py-3.5 sm:py-4 bg-white text-primary-blue text-[14px] font-bold rounded-lg hover:bg-blue-50 transition-colors shadow-lg"
               >
                 Book On-Site Water Test
               </Link>
               <Link
                 href="/our-products"
-                className="px-8 py-4 bg-transparent border-2 border-white text-white text-[14px] font-bold rounded-lg hover:bg-white/10 transition-colors"
+                className="w-full sm:w-auto text-center px-8 py-3.5 sm:py-4 bg-transparent border-2 border-white text-white text-[14px] font-bold rounded-lg hover:bg-white/10 transition-colors"
               >
                 View All Products
               </Link>

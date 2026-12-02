@@ -82,7 +82,7 @@ export default function DealerLayout({
   ];
 
   return (
-    <div className="h-screen w-screen overflow-hidden bg-[#f4f7fa] flex font-sans selection:bg-primary-blue selection:text-white">
+    <div className="h-dvh w-full overflow-hidden bg-[#f4f7fa] flex font-sans selection:bg-primary-blue selection:text-white">
       {/* Mobile Backdrop */}
       {isMobileOpen && (
         <div
@@ -190,10 +190,10 @@ export default function DealerLayout({
         {/* Top Header Bar */}
         <header className="h-[74px] shrink-0 z-30 flex items-center justify-between border-b border-slate-200/80 bg-white/95 backdrop-blur-md px-4 sm:px-6 shadow-xs">
           {/* Left: Mobile Toggle & Page Title */}
-          <div className="flex items-center gap-3 sm:gap-4">
+          <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1 pr-2">
             <button
               type="button"
-              className="p-2 -ml-1 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors lg:hidden cursor-pointer"
+              className="p-2 -ml-1 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors lg:hidden cursor-pointer shrink-0"
               onClick={() => setIsMobileOpen(true)}
               aria-label="Open sidebar"
             >
@@ -202,7 +202,7 @@ export default function DealerLayout({
 
             <button
               type="button"
-              className="hidden lg:flex p-2 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-all duration-200 border border-slate-200/60 cursor-pointer"
+              className="hidden lg:flex p-2 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-all duration-200 border border-slate-200/60 cursor-pointer shrink-0"
               onClick={() => setIsCollapsed(!isCollapsed)}
               title={isCollapsed ? "Expand sidebar" : "Collapse sidebar"}
             >
@@ -211,11 +211,11 @@ export default function DealerLayout({
               </span>
             </button>
 
-            <div className="flex flex-col">
-              <span className="hidden sm:inline-block text-[11px] font-medium text-slate-400">
+            <div className="flex flex-col min-w-0">
+              <span className="hidden sm:inline-block text-[11px] font-medium text-slate-400 truncate">
                 {currentRouteInfo.category}
               </span>
-              <h1 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-none mt-0.5">
+              <h1 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight leading-tight truncate">
                 {currentRouteInfo.title}
               </h1>
             </div>
@@ -356,7 +356,7 @@ export function DealerLoginView({ onSuccess }: { onSuccess?: () => void }) {
 
       {/* Central Glassmorphism Login Card */}
       <div className="w-full max-w-[460px] z-10 flex flex-col items-center">
-        <div className="w-full bg-white/95 backdrop-blur-xl rounded-2xl shadow-[0_20px_50px_-15px_rgba(15,23,42,0.12)] border border-white p-8 sm:p-10 transition-all">
+        <div className="w-full bg-white/95 backdrop-blur-xl rounded-2xl shadow-[0_20px_50px_-15px_rgba(15,23,42,0.12)] border border-white p-6 sm:p-10 transition-all">
           {/* Logo & Branding */}
           <div className="flex flex-col items-center text-center mb-6">
             <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-xl shadow-blue-600/15 mb-3 group hover:scale-105 transition-transform duration-300 p-2.5 border border-slate-100">

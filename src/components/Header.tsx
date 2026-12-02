@@ -37,9 +37,9 @@ export default function Header() {
     <header className="sticky top-0 z-50 w-full transition-all duration-300">
       {/* Top Utility Bar */}
       <div className="w-full bg-[#061124] text-slate-300 border-b border-white/10">
-        <div className="max-w-[1440px] mx-auto px-4 lg:px-10 h-9 flex items-center justify-between text-[11.5px] font-medium">
+        <div className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10 h-9 flex items-center justify-between gap-2 text-[11px] sm:text-[11.5px] font-medium">
           {/* Left: Portal Switches & Location/Email */}
-          <div className="flex items-center gap-3.5">
+          <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
             <div className="flex items-center gap-2">
               <Link
                 href="/"
@@ -120,7 +120,7 @@ export default function Header() {
           : "bg-white/98 backdrop-blur-md border-slate-200/70 shadow-[0_2px_12px_-4px_rgba(15,23,42,0.05)]"
           }`}
       >
-        <div className="max-w-[1440px] mx-auto px-4 lg:px-10 h-[74px] flex items-center justify-between gap-4">
+        <div className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10 h-16 sm:h-[74px] flex items-center justify-between gap-4">
           {/* Logo */}
           <Link
             href="/"
@@ -128,7 +128,7 @@ export default function Header() {
           >
             <img
               alt="Water Zone Logo"
-              className="h-10 lg:h-11 w-auto max-w-[190px] lg:max-w-[220px] object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+              className="h-9 sm:h-10 lg:h-11 w-auto max-w-[160px] sm:max-w-[190px] lg:max-w-[220px] object-contain transition-transform duration-300 group-hover:scale-[1.02]"
               src="/water-zone.png"
             />
           </Link>
@@ -188,7 +188,7 @@ export default function Header() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden w-full bg-white/98 backdrop-blur-xl border-b border-slate-200 shadow-xl px-4 py-4">
+        <div className="lg:hidden w-full bg-white/98 backdrop-blur-xl border-b border-slate-200 shadow-xl px-4 py-4 max-h-[calc(100dvh-100px)] overflow-y-auto">
           <nav className="flex flex-col gap-1.5">
             {NAV_ITEMS.map((item) => {
               const isActive =

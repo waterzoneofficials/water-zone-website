@@ -187,7 +187,7 @@ export default function VortexOsmosisStages() {
 
       {/* Stage Detailed Telemetry Preview Panel (Sticky) */}
       <div className="lg:col-span-5 lg:sticky lg:top-28">
-        <div className="p-space-xl rounded-3xl bg-surface-container-lowest shadow-xl flex flex-col gap-space-lg">
+        <div className="p-5 sm:p-space-lg lg:p-space-xl rounded-3xl bg-surface-container-lowest shadow-xl flex flex-col gap-5 sm:gap-space-lg">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-space-xs">
               <span className="w-2.5 h-2.5 rounded-full bg-secondary animate-pulse" />
@@ -210,7 +210,7 @@ export default function VortexOsmosisStages() {
           </div>
 
           {/* Molecular Visualization SVG */}
-          <div className="w-full h-48 rounded-2xl bg-surface-container-low/60 flex items-center justify-center p-space-md relative overflow-hidden">
+          <div className="w-full h-36 sm:h-48 rounded-2xl bg-surface-container-low/60 flex items-center justify-center p-4 sm:p-space-md relative overflow-hidden">
             <svg
               key={activeStage.id}
               className="w-full h-full text-secondary transition-all duration-500"
@@ -259,7 +259,7 @@ export default function VortexOsmosisStages() {
             </svg>
           </div>
 
-          <div className="grid grid-cols-2 gap-space-sm pt-space-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-sm pt-space-xs">
             <div className="p-space-md rounded-xl bg-surface flex flex-col">
               <span className="font-label-sm text-label-sm text-outline uppercase">
                 Micron Rating
@@ -278,7 +278,7 @@ export default function VortexOsmosisStages() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between pt-space-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-space-xs">
             <span className="font-label-sm text-label-sm text-outline uppercase">
               Certified Protocol:
             </span>
