@@ -506,7 +506,7 @@ export default function BlogsClient() {
                 setSearchQuery("");
                 setActiveCategory("all");
               }}
-              className="mt-4 px-5 py-2 rounded-full bg-primary-blue text-white text-xs font-bold cursor-pointer"
+              className="wz-btn-primary mt-4 px-5 py-2 text-xs"
             >
               Reset Filters
             </button>
@@ -565,7 +565,7 @@ export default function BlogsClient() {
                 <button
                   type="button"
                   onClick={() => setSelectedArticle(null)}
-                  className="px-6 py-2 rounded-full bg-primary-blue hover:bg-primary-blue/90 text-white text-xs font-bold cursor-pointer transition-colors"
+                  className="wz-btn-primary px-6 py-2 text-xs"
                 >
                   Close Brief
                 </button>

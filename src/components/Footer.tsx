@@ -99,7 +99,6 @@ export default function Footer() {
         chat={{ label: "book test", href: "/contact-us#schedule" }}
         copyright="© 2021 Water Zone. All Rights Reserved."
         credit="Residential, Commercial & Industrial RO"
-        handle={{ label: "Tatabad - 641012", href: "/contact-us" }}
       />
 
       {/* Seamless Continuation Strip on #f4f8ff Paper Surface: Office HQ & Service Areas Directory */}
@@ -120,7 +119,7 @@ export default function Footer() {
             <div className="flex flex-wrap items-center gap-3 shrink-0">
               <a
                 href="tel:+917867891999"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-white border border-blue-200/80 text-primary-blue text-xs font-semibold hover:bg-blue-50 transition-colors"
+                className="wz-btn-outline px-4 py-2 text-xs"
               >
                 <span className="material-symbols-outlined text-[15px]">
                   call
@@ -129,7 +128,7 @@ export default function Footer() {
               </a>
               <Link
                 href="/contact-us#schedule"
-                className="inline-flex items-center justify-center px-5 py-2 rounded-lg bg-primary-blue hover:bg-blue-700 text-white text-xs font-semibold transition-colors shadow-xs"
+                className="wz-btn-primary px-5 py-2 text-xs"
               >
                 Book Water Test
               </Link>

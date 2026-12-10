@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import HouseholdCalculator from "@/components/HouseholdCalculator";
 import HeroSection, { type AvatarList } from "@/components/ui/hero-01-utils/hero";
 import BrandSlider, { type BrandList } from "@/components/ui/hero-01-utils/brand-slider";
 import ProductCard, { PRODUCTS } from "@/components/ProductCard";
@@ -229,11 +228,9 @@ export default function HomePage() {
             {COUNTER_STATS.map((stat, i) => (
               <div
                 key={stat.label}
-                className={`py-7 px-3 sm:py-10 sm:px-8 flex flex-col items-center text-center ${
-                  i % 2 === 0 ? "border-r border-slate-200" : "lg:border-r lg:border-slate-200"
-                } ${i < 2 ? "border-b border-slate-200 lg:border-b-0" : ""} ${
-                  i === 3 ? "lg:border-r-0" : ""
-                }`}
+                className={`py-7 px-3 sm:py-10 sm:px-8 flex flex-col items-center text-center ${i % 2 === 0 ? "border-r border-slate-200" : "lg:border-r lg:border-slate-200"
+                  } ${i < 2 ? "border-b border-slate-200 lg:border-b-0" : ""} ${i === 3 ? "lg:border-r-0" : ""
+                  }`}
               >
                 <div className="flex items-center gap-1.5 sm:gap-2 mb-1.5 sm:mb-2 text-primary-blue">
                   <span className="material-symbols-outlined text-xl sm:text-2xl text-primary-blue">
@@ -392,7 +389,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/our-products"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#18263E] text-white text-[13px] font-bold hover:bg-[#111c2e] transition-colors shrink-0"
+              className="wz-btn-primary px-6 py-2.5 text-[13px] shrink-0"
             >
               <span>View Full Catalog</span>
               <span className="material-symbols-outlined text-base">north_east</span>
@@ -405,7 +402,7 @@ export default function HomePage() {
               <ProductCard
                 key={product.id}
                 product={product}
-                href="/our-products"
+                href={`/our-products/${product.id}`}
               />
             ))}
           </div>
@@ -437,7 +434,7 @@ export default function HomePage() {
               href="https://www.youtube.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 px-6 py-3 bg-red-600 hover:bg-red-700 text-white text-[13px] font-bold rounded-xl transition-all shadow-md shrink-0 cursor-pointer"
+              className="wz-btn-primary px-6 py-3 text-[13px] shrink-0"
             >
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                 <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
@@ -650,15 +647,6 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════════════════════════════════════
-          7. SAVINGS CALCULATOR
-          ═══════════════════════════════════════════ */}
-      <section className="w-full bg-white py-20">
-        <div className="max-w-[1440px] mx-auto px-4 lg:px-10">
-          <HouseholdCalculator />
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════
           8. TESTIMONIAL SPOTLIGHT
           ═══════════════════════════════════════════ */}
       <section className="w-full bg-[#F4F8FF] py-14 sm:py-20">
@@ -729,13 +717,13 @@ export default function HomePage() {
             <div className="flex flex-col sm:flex-row items-center gap-3.5 sm:gap-4 shrink-0 w-full sm:w-auto">
               <Link
                 href="/contact-us#schedule"
-                className="w-full sm:w-auto text-center px-8 py-3.5 sm:py-4 bg-white text-primary-blue text-[14px] font-bold rounded-lg hover:bg-blue-50 transition-colors shadow-lg"
+                className="wz-btn-inverse w-full sm:w-auto px-8 py-3.5 sm:py-4 text-[14px]"
               >
                 Book On-Site Water Test
               </Link>
               <Link
                 href="/our-products"
-                className="w-full sm:w-auto text-center px-8 py-3.5 sm:py-4 bg-transparent border-2 border-white text-white text-[14px] font-bold rounded-lg hover:bg-white/10 transition-colors"
+                className="wz-btn-inverse-outline w-full sm:w-auto px-8 py-3.5 sm:py-4 text-[14px]"
               >
                 View All Products
               </Link>

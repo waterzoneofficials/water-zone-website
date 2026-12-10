@@ -231,7 +231,7 @@ export default function DealerFollowupsPage() {
 
         <Link
           href="/dealer/followups/new"
-          className="px-4 py-2.5 rounded-xl bg-primary-blue hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition-all inline-flex items-center gap-1.5 self-start sm:self-auto"
+          className="wz-btn-primary px-4 py-2.5 text-sm inline-flex items-center gap-1.5 self-start sm:self-auto"
         >
           <span className="material-symbols-outlined text-[18px]">
             add_task
@@ -399,7 +399,7 @@ export default function DealerFollowupsPage() {
               {selectedFollowup.phone && (
                 <a
                   href={`tel:${selectedFollowup.phone}`}
-                  className="px-3.5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold inline-flex items-center gap-1.5"
+                  className="wz-btn-outline px-3.5 py-2 text-xs inline-flex items-center gap-1.5"
                 >
                   <span className="material-symbols-outlined text-sm">call</span>
                   Call
@@ -409,7 +409,7 @@ export default function DealerFollowupsPage() {
                 <button
                   type="button"
                   onClick={() => handleMarkCompleted(selectedFollowup)}
-                  className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="wz-btn-outline px-3.5 py-2 text-xs inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-sm">
                     check_circle
@@ -421,7 +421,7 @@ export default function DealerFollowupsPage() {
                 href={`/dealer/followups/new?id=${encodeURIComponent(
                   selectedFollowup.id
                 )}`}
-                className="px-4 py-2 rounded-xl bg-primary-blue hover:bg-blue-700 text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                className="wz-btn-primary px-4 py-2 text-xs inline-flex items-center gap-1.5"
               >
                 <span className="material-symbols-outlined text-sm">edit</span>
                 Edit Followup

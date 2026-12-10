@@ -235,7 +235,7 @@ export default function DealerLayout({
             {/* Public Website Button */}
             <Link
               href="/"
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-primary-blue text-primary-blue hover:text-white border border-blue-200 text-xs font-semibold transition-all shadow-2xs"
+              className="wz-btn-outline hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs"
             >
               <span className="material-symbols-outlined text-sm">language</span>
               <span>Website</span>
@@ -453,7 +453,7 @@ export function DealerLoginView({ onSuccess }: { onSuccess?: () => void }) {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full relative group bg-primary-blue hover:bg-blue-700 text-white font-bold text-sm py-3.5 rounded-xl transition-all shadow-md shadow-blue-600/25 hover:shadow-lg hover:shadow-blue-600/35 hover:-translate-y-0.5 flex items-center justify-center gap-2 overflow-hidden cursor-pointer disabled:opacity-75"
+              className="wz-btn-primary w-full relative group text-sm py-3.5 flex items-center justify-center gap-2 overflow-hidden cursor-pointer disabled:opacity-75"
             >
               <span className="relative z-10 flex items-center gap-2">
                 {isSubmitting ? (
@@ -475,7 +475,7 @@ export function DealerLoginView({ onSuccess }: { onSuccess?: () => void }) {
               <button
                 type="button"
                 onClick={handleQuickDemoLogin}
-                className="w-full py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 text-[12px] font-semibold transition-all border border-slate-200 flex items-center justify-center gap-2 cursor-pointer"
+                className="wz-btn-outline w-full py-2.5 text-[12px] flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span className="material-symbols-outlined text-sm text-primary-blue">bolt</span>
                 <span>Instant 1-Click Demo Login</span>

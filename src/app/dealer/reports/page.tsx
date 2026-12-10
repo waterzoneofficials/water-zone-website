@@ -336,7 +336,7 @@ export default function DealerReportsPage() {
           <button
             type="button"
             onClick={handleExportCsv}
-            className="px-4 py-2.5 rounded-xl bg-primary-blue hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all inline-flex items-center gap-1.5 cursor-pointer"
+            className="wz-btn-primary px-4 py-2.5 text-xs sm:text-sm inline-flex items-center gap-1.5 cursor-pointer"
           >
             <span className="material-symbols-outlined text-[18px]">
               {exportSuccess ? "check" : "download"}
@@ -467,7 +467,7 @@ export default function DealerReportsPage() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="w-full py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-semibold text-xs transition-colors cursor-pointer flex items-center justify-center gap-2"
+            className="wz-btn-outline w-full py-2.5 text-xs cursor-pointer flex items-center justify-center gap-2"
           >
             <span className="material-symbols-outlined text-base">print</span>
             <span>Print Executive Summary</span>

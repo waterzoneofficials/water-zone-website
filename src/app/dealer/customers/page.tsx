@@ -202,7 +202,7 @@ export default function DealerCustomersPage() {
 
         <Link
           href="/dealer/customers/new"
-          className="px-4 py-2.5 rounded-xl bg-primary-blue hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition-all inline-flex items-center gap-1.5 self-start sm:self-auto"
+          className="wz-btn-primary px-4 py-2.5 text-sm self-start sm:self-auto"
         >
           <span className="material-symbols-outlined text-[18px]">
             person_add
@@ -354,7 +354,7 @@ export default function DealerCustomersPage() {
             <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-2.5">
               <a
                 href={`tel:${selectedCustomer.phone}`}
-                className="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold inline-flex items-center gap-1.5"
+                className="wz-btn-outline px-4 py-2 text-xs"
               >
                 <span className="material-symbols-outlined text-sm">call</span>
                 Call Client
@@ -363,7 +363,7 @@ export default function DealerCustomersPage() {
                 href={`/dealer/customers/new?id=${encodeURIComponent(
                   selectedCustomer.id
                 )}`}
-                className="px-4 py-2 rounded-xl bg-primary-blue hover:bg-blue-700 text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                className="wz-btn-primary px-4 py-2 text-xs"
               >
                 <span className="material-symbols-outlined text-sm">edit</span>
                 Edit Customer

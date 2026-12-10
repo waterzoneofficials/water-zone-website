@@ -237,13 +237,13 @@ function UploadImageFormContent() {
         <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-end gap-3">
           <Link
             href="/dealer/images"
-            className="px-5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition-colors"
+            className="wz-btn-outline px-5 py-2.5 text-sm"
           >
             Cancel
           </Link>
           <button
             type="submit"
-            className="px-6 py-2.5 rounded-xl bg-primary-blue hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition-colors flex items-center gap-1.5 cursor-pointer"
+            className="wz-btn-primary px-6 py-2.5 text-sm flex items-center gap-1.5 cursor-pointer"
           >
             <span className="material-symbols-outlined text-[18px]">
               cloud_upload

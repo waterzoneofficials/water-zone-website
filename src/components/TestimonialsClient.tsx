@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 interface GoogleReviewItem {
   id: string;
@@ -25,129 +25,208 @@ interface GoogleReviewsPayload {
   error?: string;
 }
 
-interface Testimonial {
+interface TestimonialCardItem {
   id: string;
-  category: "residential" | "healthcare" | "culinary";
-  badgeIcon: string;
-  badgeText: string;
-  chipIcon: string;
-  chipLabel: string;
-  chipBefore?: string;
-  chipAfter: string;
-  quote: string;
   avatar: string;
+  avatarBg: string;
   name: string;
   role: string;
-  system: string;
+  quote: string;
+  rating: number;
 }
 
-const TESTIMONIALS: Testimonial[] = [
+interface VideoTestimonialItem {
+  id: string;
+  videoName: string;
+  videoUrl: string;
+  thumbnail: string;
+  avatar: string;
+}
+
+const ROW_1_TESTIMONIALS: TestimonialCardItem[] = [
   {
     id: "sarah-jenkins",
-    category: "residential",
-    badgeIcon: "check_circle",
-    badgeText: "Verified Purchaser",
-    chipIcon: "science",
-    chipLabel: "TDS reduced from",
-    chipBefore: "420 ppm",
-    chipAfter: "18 ppm",
-    quote:
-      "“The aesthetic was essential for my open-concept kitchen. Aura Pro looks like a sculpture and the water tastes sweeter than bottled glass water. Our countertop stays entirely clutter-free.”",
     avatar:
       "https://lh3.googleusercontent.com/aida-public/AB6AXuAEP0WJAxPIxXon-VrqtJFoSI0ls5J6zX6eIo6LttM1wU65ZXwmrOmbQlaU3aFizAbSxliiLwq1r4-7BBnDJ0EoHVgm411bZACfF3g8d1LmTW97rCZKwy3FS0ZormUIxu3dz8Apbr6B9lZ_NmD-_9ubTMGbUk9aFOzFG2cW5OKP531N1xO67MqlapTx9FReY7lyN1dqUDeQjvc18EkMEPu1FQwiIrl8zEpbrTvv6Io",
+    avatarBg: "bg-blue-100",
     name: "Sarah Jenkins",
-    role: "Interior Architect • Denver, CO",
-    system: "Aura Pro Undercounter",
+    role: "Interior Architect • RS Puram",
+    quote:
+      "The aesthetic was essential for my open-concept kitchen. Aura Pro delivers pure mineral water and keeps our countertop completely clutter-free.",
+    rating: 5,
   },
   {
     id: "david-k",
-    category: "residential",
-    badgeIcon: "check_circle",
-    badgeText: "Verified Purchaser",
-    chipIcon: "water_drop",
-    chipLabel: "Chlorine Level:",
-    chipBefore: "2.4 mg/L",
-    chipAfter: "<0.01 mg/L",
-    quote:
-      "“Our tap water smelled of chlorine. After Water Zone installed their system, our kids drink twice as much water every day. As a runner doing 50 miles a week, my recovery and cellular hydration feel profoundly different.”",
     avatar:
       "https://lh3.googleusercontent.com/aida-public/AB6AXuBJbjr4hdVw-Pjhxf7fTv73X5GSRJby-sMuGS_RkvnoH9hM5NEXr3gDAFGJ3jkAImk4l46sqdlixCtZ62_jS6UfHcpcpJSGTpa2urCOqKjXGLNxn8Wc4N3Fsk7HER8bg66dN5SUFx3hSIvl5AtLgRKGPaWNH73HlzsICHyLMuDZaQNH0fCQydXOPNkG6zKNJg8ZuckGlHcWZ6OzKU6A_TGS8jvy6_AP6NGLQSdjYXY",
-    name: "David K.",
-    role: "Father of Three & Marathoner • Austin, TX",
-    system: "PureCore Whole House",
+    avatarBg: "bg-emerald-100",
+    name: "Karthik Natarajan",
+    role: "Homeowner • Race Course",
+    quote:
+      "Our borewell TDS dropped from 480 ppm to a smooth 65 ppm. The Water Zone technician arrived on time and explained every reading clearly.",
+    rating: 5,
   },
   {
     id: "antonio-rossi",
-    category: "culinary",
-    badgeIcon: "restaurant",
-    badgeText: "Master Culinary Partner",
-    chipIcon: "grain",
-    chipLabel: "Mineral Alkalinity:",
-    chipAfter: "Stable 7.6 pH Neutral",
-    quote:
-      "“Water is the first ingredient in every broth and sauce. Water Zone delivers absolute consistency and mineral neutrality. The subtle notes in our espresso and reduction sauces shine like never before.”",
     avatar:
       "https://lh3.googleusercontent.com/aida-public/AB6AXuBJO5SLux4R_MvWAv7-53HXvPiJuQyudfafOW2GQA9QK42D-A629dt8D10HyIHHTuk6PZwHDiguedlCF62zVGnkJhjWEUymC8gaheFy3O0QjvExk0iM_x0B3be8Y_Edbe6DCS8vHHnPRAaVP9Q4GVs9JPCoBTFXUaYesPVkgB45Eh_iTZiNAmEDCcxUa0TriwYZ1n4hNR2yHZhmrRBzNZ0Bp3Ekytu7zowYd1gAfxY",
+    avatarBg: "bg-sky-100",
     name: "Chef Antonio Rossi",
-    role: "Michelin-Starred Restaurateur • Chicago, IL",
-    system: "HydroGastronomy Commercial",
+    role: "Specialty Roaster & Kitchen",
+    quote:
+      "Water Zone delivers consistent mineral neutrality. Both our espresso extraction and kitchen prep improved noticeably from day one.",
+    rating: 5,
   },
   {
     id: "robert-miller",
-    category: "healthcare",
-    badgeIcon: "medical_services",
-    badgeText: "Medical Verified",
-    chipIcon: "biotech",
-    chipLabel: "PFAS / PFOS:",
-    chipAfter: "Non-Detectable (<0.02 ppt)",
-    quote:
-      "“As a physician, removing forever chemicals (PFAS) and microplastics from our family drinking water was non-negotiable. Tested independently by our local university lab and it exceeded all expectations.”",
     avatar:
       "https://lh3.googleusercontent.com/aida-public/AB6AXuBLhCa-Fk4A6SKg2QkrvOxfFSwt1IcF03rZpO8zo0ezGguGTxATbK9yLYLe6oX9WPJqXv_0zrGXS87mUhabi3gPCVI-KbgbCc7_qkH7dTo7XCdX54QmOLoZ2Hyi41Egwpc5vRkD2QICigHsROltOGlbiepSwDFlQq3_doYOHgl71_RDw_alIZVxhAv4j3qKzMkPr-3rIhWtbEcff5JSD5diVpB0W21E8SgR_tbih2U",
+    avatarBg: "bg-indigo-100",
     name: "Dr. Robert Miller",
-    role: "Board Certified Pediatrician • Seattle, WA",
-    system: "Aura Pro NanoFilter",
+    role: "Pediatrician • Peelamedu",
+    quote:
+      "Removing dissolved impurities and chlorine taste for our family was non-negotiable. Independent TDS lab testing exceeded all our expectations.",
+    rating: 5,
   },
 ];
 
-const VIDEO_STORIES = [
+const ROW_2_TESTIMONIALS: TestimonialCardItem[] = [
   {
-    id: "harrison",
-    badge: "02:45 Mini-Doc",
-    dotColor: "bg-error animate-pulse",
-    location: "Boulder, Colorado",
-    quote: "“No more plastic bottle deliveries ever.”",
-    author: "The Harrison Family • Aura Pro Dual Stage",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuChQjSAcDR4ZgB1yO9AtIX27NYP3AT-jON-gxorN_RgmfntwANOyRTshJbLc-0y0ztUObvYoykUYYOoFn0YCqVLQ1MEb0PhDtkGEpqFuJ6BtT4FMe3KQCUplOQApstekTFljblzCCep0FLBf-3ijEosooF-HLOaOQbsq2DclPfFHJwBppamFIpPikxiCmEJUvzSpVQr6i0Uc086Z3TsowwL3qDU69d9GpyGO3h-KNU",
+    id: "lakshmi-priya",
+    avatar:
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=160&auto=format&fit=crop",
+    avatarBg: "bg-rose-100",
+    name: "Lakshmi Priya",
+    role: "Villa Owner • Vadavalli",
+    quote:
+      "Hardness staining vanished within the first week of installing Water Zone's whole-house purifier. Zero maintenance stress with their AMC team.",
+    rating: 5,
   },
   {
-    id: "marcus-vance",
-    badge: "03:12 Partner Story",
-    dotColor: "bg-secondary",
-    location: "Portland, Oregon",
-    quote: "“Dialing water hardness unlocked our roast notes.”",
-    author: "Marcus Vance, Lead Roaster",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuCEkZboz21h8ps-xpFivcOMIMM5ijeb-ZVyeJ3qyFnMVfcSt-YjwYCEriu78HKFH3pSUzDdj4kMVnApUo6Wcu_Uo6u8ejvrpNkX6oi7c6Fyr-LV9lcLFfcgOW6Lw1x5E_ZrCwuDcUE62qJR8rfoV_xBoGF1ZGLSiZFY0N7KIJk0AEYKP3STjN6bYK6VebpzEj7KVOAY6j1d_hBnNIKTH0j2DjrWt2izED-_nc5I99c",
+    id: "arvind-senthil",
+    avatar:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=160&auto=format&fit=crop",
+    avatarBg: "bg-blue-100",
+    name: "Arvind Senthil",
+    role: "Plant Manager • Sulur",
+    quote:
+      "Our 500 LPH commercial RO setup has run seamlessly for three years. Water Zone's 24-hour doorstep response keeps our production line active.",
+    rating: 5,
   },
   {
-    id: "thorne",
-    badge: "01:50 Quick Review",
-    dotColor: "bg-secondary",
-    location: "Scottsdale, Arizona",
-    quote: "“Hard water ruined our skin. In one week: solved.”",
-    author: "Elena & Mark Thorne • Whole House HydroShield",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuD_ALp-8AX6ijaHMIBj544O3J0eo0kQAjE2algR1pu8ArXM_FniBrNUpNMbOBe7_Hs3NSyEVRY8Xw461SDjktMWg3hqohWNaRnEwXaQdH-7pS02gKTmYFgrUAQ6VWdZu29QUBGKGzKuSDV8wzNsrf1u5Vylpeh8I3HIX2m19m8fn4dRCcglRhhORhuhuCciYZfPdMd5gjRX9DoBV096vQcZ_FvvYp9Wt2n1Eo5GGw4",
+    id: "meera-krishnan",
+    avatar:
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=160&auto=format&fit=crop",
+    avatarBg: "bg-amber-100",
+    name: "Meera Krishnan",
+    role: "Resident • Saravanampatti",
+    quote:
+      "Super crisp alkaline drinking water without buying heavy plastic cans every week. Best upgrade we made for our new apartment kitchen.",
+    rating: 5,
+  },
+  {
+    id: "prakash-raj",
+    avatar:
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=160&auto=format&fit=crop",
+    avatarBg: "bg-teal-100",
+    name: "Prakash Raj",
+    role: "Café Founder • Tatabad",
+    quote:
+      "Working with the Tatabad service team has been effortless. Timely membrane checks, transparent spare pricing, and consistently sweet water.",
+    rating: 5,
   },
 ];
+
+const VIDEO_TESTIMONIALS: VideoTestimonialItem[] = [
+  {
+    id: "vid-1",
+    videoName: "Ananya Krishnan • Aura Pro Kitchen",
+    videoUrl: "https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?autoplay=1",
+    thumbnail:
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuChQjSAcDR4ZgB1yO9AtIX27NYP3AT-jON-gxorN_RgmfntwANOyRTshJbLc-0y0ztUObvYoykUYYOoFn0YCqVLQ1MEb0PhDtkGEpqFuJ6BtT4FMe3KQCUplOQApstekTFljblzCCep0FLBf-3ijEosooF-HLOaOQbsq2DclPfFHJwBppamFIpPikxiCmEJUvzSpVQr6i0Uc086Z3TsowwL3qDU69d9GpyGO3h-KNU",
+    avatar:
+      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=160&auto=format&fit=crop",
+  },
+  {
+    id: "vid-2",
+    videoName: "Divya Subramanian • Residence RO",
+    videoUrl: "https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?autoplay=1",
+    thumbnail:
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=640&auto=format&fit=crop",
+    avatar:
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=160&auto=format&fit=crop",
+  },
+  {
+    id: "vid-3",
+    videoName: "Marcus Vance • Café Water Calibration",
+    videoUrl: "https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?autoplay=1",
+    thumbnail:
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuCEkZboz21h8ps-xpFivcOMIMM5ijeb-ZVyeJ3qyFnMVfcSt-YjwYCEriu78HKFH3pSUzDdj4kMVnApUo6Wcu_Uo6u8ejvrpNkX6oi7c6Fyr-LV9lcLFfcgOW6Lw1x5E_ZrCwuDcUE62qJR8rfoV_xBoGF1ZGLSiZFY0N7KIJk0AEYKP3STjN6bYK6VebpzEj7KVOAY6j1d_hBnNIKTH0j2DjrWt2izED-_nc5I99c",
+    avatar:
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=160&auto=format&fit=crop",
+  },
+  {
+    id: "vid-4",
+    videoName: "Vikram & Family • Whole-House Filter",
+    videoUrl: "https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?autoplay=1",
+    thumbnail:
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuD_ALp-8AX6ijaHMIBj544O3J0eo0kQAjE2algR1pu8ArXM_FniBrNUpNMbOBe7_Hs3NSyEVRY8Xw461SDjktMWg3hqohWNaRnEwXaQdH-7pS02gKTmYFgrUAQ6VWdZu29QUBGKGzKuSDV8wzNsrf1u5Vylpeh8I3HIX2m19m8fn4dRCcglRhhORhuhuCciYZfPdMd5gjRX9DoBV096vQcZ_FvvYp9Wt2n1Eo5GGw4",
+    avatar:
+      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=160&auto=format&fit=crop",
+  },
+];
+
+function TestimonialMarqueeCard({ item }: { item: TestimonialCardItem }) {
+  return (
+    <article className="w-[300px] sm:w-[350px] shrink-0 rounded-2xl bg-white p-5 sm:p-6 border border-slate-100 shadow-[0_8px_28px_rgba(2,49,141,0.06)] flex flex-col justify-between gap-4">
+      <div className="space-y-3.5">
+        {/* Avatar + Name & Role */}
+        <div className="flex items-center gap-3.5">
+          <div
+            className={`w-11 h-11 rounded-full overflow-hidden shrink-0 p-0.5 ${item.avatarBg}`}
+          >
+            <img
+              src={item.avatar}
+              alt={item.name}
+              className="w-full h-full rounded-full object-cover"
+            />
+          </div>
+          <div className="min-w-0">
+            <h3 className="text-sm sm:text-[15px] font-bold text-slate-900 truncate">
+              {item.name}
+            </h3>
+            <p className="text-[11px] sm:text-xs text-slate-500 font-medium truncate">
+              {item.role}
+            </p>
+          </div>
+        </div>
+
+        {/* Review Copy */}
+        <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed line-clamp-3">
+          {item.quote}
+        </p>
+      </div>
+
+      {/* 5 Star Rating Row */}
+      <div className="flex items-center gap-0.5 text-amber-400 pt-1">
+        {[...Array(item.rating)].map((_, idx) => (
+          <span
+            key={idx}
+            className="material-symbols-outlined text-[16px]"
+            style={{ fontVariationSettings: "'FILL' 1" }}
+          >
+            star
+          </span>
+        ))}
+      </div>
+    </article>
+  );
+}
 
 export default function TestimonialsClient() {
-  const [filter, setFilter] = useState<string>("all");
-  const [rating, setRating] = useState<number>(5);
-  const [reviewSubmitted, setReviewSubmitted] = useState<boolean>(false);
-  const carouselRef = useRef<HTMLDivElement>(null);
+  const [activeVideo, setActiveVideo] = useState<VideoTestimonialItem | null>(
+    null
+  );
 
   // Real-Time Google Reviews State
   const [googleData, setGoogleData] = useState<GoogleReviewsPayload | null>(null);
@@ -196,127 +275,138 @@ export default function TestimonialsClient() {
     fetchLiveGoogleReviews();
   }, [fetchLiveGoogleReviews]);
 
-  const visibleTestimonials =
-    filter === "all"
-      ? TESTIMONIALS
-      : TESTIMONIALS.filter((t) => t.category === filter);
-
   return (
     <>
-      {/* Verified Customer Testimonial Grid */}
-      <section className="w-full bg-surface-container-low/40 py-16">
-        <div className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
-            <div>
-              <span className="font-label-sm text-label-sm text-secondary uppercase tracking-widest">
-                Real Customer Records
-              </span>
-              <h2 className="font-headline-lg text-headline-lg text-primary mt-1">
-                Life Before &amp; After Water Zone
-              </h2>
-            </div>
+      {/* ═══════════════════════════════════════════
+          1. COUNTER-SLIDING DUAL-ROW TESTIMONIAL MARQUEE
+             Row 1: Auto-slides Left -> Right
+             Row 2: Auto-slides Right -> Left
+          ═══════════════════════════════════════════ */}
+      <section className="relative w-full py-14 sm:py-18 overflow-hidden bg-gradient-to-b from-[#f4f8ff] via-white to-[#f4f8ff] border-y border-slate-200/70">
+        {/* Soft Atmospheric Radial Glows behind cards */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-1/4 -translate-y-1/2 w-[420px] h-[320px] rounded-full bg-blue-200/35 blur-[90px]"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 right-1/4 -translate-y-1/2 w-[420px] h-[320px] rounded-full bg-amber-100/45 blur-[90px]"
+        />
 
-            <div className="flex flex-wrap items-center gap-2 p-1 bg-surface-container-lowest rounded-full shadow-sm">
-              {[
-                { id: "all", label: "All Stories" },
-                { id: "residential", label: "Residential" },
-                { id: "healthcare", label: "Healthcare" },
-                { id: "culinary", label: "Culinary" },
-              ].map((tab) => {
-                const isActive = filter === tab.id;
-                return (
-                  <button
-                    key={tab.id}
-                    type="button"
-                    onClick={() => setFilter(tab.id)}
-                    className={`px-space-md py-1.5 rounded-full font-label-md text-label-md transition-all cursor-pointer ${isActive
-                      ? "bg-primary-container text-on-primary"
-                      : "text-on-surface-variant hover:text-primary"
-                      }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
+        <div className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10 mb-10 text-center relative z-10">
+          <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary-blue block mb-1.5">
+            Real Customer Records
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-bold text-[#041436] tracking-tight">
+            Life Before &amp; After Water Zone
+          </h2>
+        </div>
+
+        {/* Full-bleed Counter-Sliding Rows with soft edge fade */}
+        <div className="relative z-10 space-y-5 sm:space-y-6">
+          {/* Row 1: Left -> Right Auto-Slide */}
+          <div className="group relative overflow-hidden">
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-24 bg-gradient-to-r from-[#f4f8ff] to-transparent z-10" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-24 bg-gradient-to-l from-[#f4f8ff] to-transparent z-10" />
+            <div className="flex w-max animate-wz-marquee-ltr group-hover:[animation-play-state:paused]">
+              <div className="flex shrink-0 gap-5 pr-5">
+                {ROW_1_TESTIMONIALS.map((item) => (
+                  <TestimonialMarqueeCard key={`r1-a-${item.id}`} item={item} />
+                ))}
+              </div>
+              <div className="flex shrink-0 gap-5 pr-5" aria-hidden="true">
+                {ROW_1_TESTIMONIALS.map((item) => (
+                  <TestimonialMarqueeCard key={`r1-b-${item.id}`} item={item} />
+                ))}
+              </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-            {visibleTestimonials.map((item) => (
-              <div
-                key={item.id}
-                className="flex flex-col justify-between p-5 sm:p-8 rounded-2xl bg-surface-container-lowest shadow-md hover:shadow-xl transition-all duration-300"
-              >
-                <div className="space-y-4">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-1 text-secondary">
-                      {[...Array(5)].map((_, idx) => (
-                        <span
-                          key={idx}
-                          className="material-symbols-outlined text-lg"
-                          style={{ fontVariationSettings: "'FILL' 1" }}
-                        >
-                          star
-                        </span>
-                      ))}
+          {/* Row 2: Right -> Left Auto-Slide */}
+          <div className="group relative overflow-hidden">
+            <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-24 bg-gradient-to-r from-[#f4f8ff] to-transparent z-10" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-24 bg-gradient-to-l from-[#f4f8ff] to-transparent z-10" />
+            <div className="flex w-max animate-wz-marquee-rtl group-hover:[animation-play-state:paused]">
+              <div className="flex shrink-0 gap-5 pr-5">
+                {ROW_2_TESTIMONIALS.map((item) => (
+                  <TestimonialMarqueeCard key={`r2-a-${item.id}`} item={item} />
+                ))}
+              </div>
+              <div className="flex shrink-0 gap-5 pr-5" aria-hidden="true">
+                {ROW_2_TESTIMONIALS.map((item) => (
+                  <TestimonialMarqueeCard key={`r2-b-${item.id}`} item={item} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════
+          2. VIDEO TESTIMONIALS — PORTRAIT CARDS (Video Name + Video URL)
+          ═══════════════════════════════════════════ */}
+      <section className="w-full bg-white py-14 sm:py-18 border-b border-slate-200/80">
+        <div className="max-w-[1320px] mx-auto px-4 md:px-6 lg:px-10">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#041436] tracking-tight mb-8">
+            Hear what our customers are saying
+          </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {VIDEO_TESTIMONIALS.map((video) => (
+              <div key={video.id} className="flex flex-col">
+                <button
+                  type="button"
+                  onClick={() => setActiveVideo(video)}
+                  className="group relative rounded-2xl overflow-hidden aspect-[3/4] bg-slate-900 shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer text-left"
+                >
+                  <img
+                    src={video.thumbnail}
+                    alt={video.videoName}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-black/15 group-hover:bg-black/25 transition-colors" />
+
+                  {/* Center Translucent Frosted Play Button */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-14 h-14 rounded-full bg-white/70 backdrop-blur-md flex items-center justify-center text-[#041436] shadow-lg group-hover:scale-110 group-hover:bg-white transition-all">
+                      <span
+                        className="material-symbols-outlined text-3xl translate-x-0.5"
+                        style={{ fontVariationSettings: "'FILL' 1" }}
+                      >
+                        play_arrow
+                      </span>
                     </div>
-                    <span className="px-3 py-1 rounded-full bg-surface-container-low text-secondary font-label-sm text-label-sm font-semibold flex items-center gap-1">
-                      <span className="material-symbols-outlined text-sm">
-                        {item.badgeIcon}
-                      </span>{" "}
-                      {item.badgeText}
-                    </span>
                   </div>
+                </button>
 
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-high/40 text-on-surface">
-                    <span className="material-symbols-outlined text-secondary text-base">
-                      {item.chipIcon}
-                    </span>
-                    <span className="font-label-md text-label-md">
-                      {item.chipLabel}{" "}
-                      {item.chipBefore && (
-                        <>
-                          <strong className="text-error">
-                            {item.chipBefore}
-                          </strong>{" "}
-                          {item.id === "sarah-jenkins" ? "to " : "→ "}
-                        </>
-                      )}
-                      <strong className="text-secondary font-bold">
-                        {item.chipAfter}
-                      </strong>
-                    </span>
-                  </div>
-
-                  <p className="font-body-lg text-body-lg text-on-surface italic leading-relaxed pt-2">
-                    {item.quote}
-                  </p>
-                </div>
-
-                <div className="flex items-center justify-between pt-8 mt-6 border-t border-surface-container-low gap-4">
-                  <div className="flex items-center gap-4">
+                {/* Avatar + Video Name Footer Row */}
+                <div className="mt-3 flex items-center justify-between gap-2.5 px-0.5">
+                  <button
+                    type="button"
+                    onClick={() => setActiveVideo(video)}
+                    className="flex items-center gap-2.5 min-w-0 text-left cursor-pointer group/name"
+                  >
                     <img
-                      alt={item.name}
-                      className="w-14 h-14 rounded-full object-cover shadow-sm"
-                      src={item.avatar}
+                      src={video.avatar}
+                      alt={video.videoName}
+                      className="w-7 h-7 rounded-full object-cover border border-slate-200 shrink-0"
                     />
-                    <div>
-                      <h4 className="font-headline-sm text-headline-sm text-primary">
-                        {item.name}
-                      </h4>
-                      <p className="font-body-sm text-body-sm text-on-surface-variant">
-                        {item.role}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="text-right hidden sm:block">
-                    <span className="font-label-sm text-label-sm text-outline block uppercase tracking-wider">
-                      System
+                    <span className="text-xs sm:text-[13px] font-semibold text-slate-800 group-hover/name:text-primary-blue truncate transition-colors">
+                      {video.videoName}
                     </span>
-                    <span className="font-label-md text-label-md text-primary font-bold">
-                      {item.system}
+                  </button>
+
+                  <a
+                    href={video.videoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={`Open ${video.videoName}`}
+                    className="text-slate-400 hover:text-primary-blue shrink-0 transition-colors"
+                  >
+                    <span className="material-symbols-outlined text-[16px]">
+                      open_in_new
                     </span>
-                  </div>
+                  </a>
                 </div>
               </div>
             ))}
@@ -324,8 +414,10 @@ export default function TestimonialsClient() {
         </div>
       </section>
 
-      {/* Real-Time Google Reviews Section (via Place ID & Google Places API Key) */}
-      <section className="w-full bg-white border-y border-slate-200/80 py-16">
+      {/* ═══════════════════════════════════════════
+          3. REAL-TIME GOOGLE REVIEWS SECTION
+          ═══════════════════════════════════════════ */}
+      <section className="w-full bg-[#f4f8ff] py-16">
         <div className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10">
           {/* Header Bar */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
@@ -336,7 +428,11 @@ export default function TestimonialsClient() {
               </div>
               <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight flex items-center gap-3">
                 {/* Official Google G Emblem */}
-                <svg className="w-7 h-7 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <svg
+                  className="w-7 h-7 shrink-0"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
                   <path
                     fill="#4285F4"
                     d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"
@@ -365,7 +461,7 @@ export default function TestimonialsClient() {
             {/* Live Rating Summary & Actions */}
             <div className="flex flex-wrap items-center gap-3">
               {googleData?.configured && !googleError && (
-                <div className="flex items-center gap-3 px-4 py-2 rounded-2xl bg-[#f4f8ff] border border-slate-200/80">
+                <div className="flex items-center gap-3 px-4 py-2 rounded-2xl bg-white border border-slate-200/80">
                   <span className="text-xl font-bold text-slate-900">
                     {googleData.rating.toFixed(1)}
                   </span>
@@ -400,7 +496,7 @@ export default function TestimonialsClient() {
                   )
                 }
                 disabled={googleLoading}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-primary-blue hover:bg-primary-blue/90 text-white text-xs font-bold shadow-xs transition-all cursor-pointer disabled:opacity-60"
+                className="wz-btn-primary px-4 py-2.5 text-xs disabled:opacity-60"
               >
                 <span
                   className={`material-symbols-outlined text-[16px] ${
@@ -415,12 +511,14 @@ export default function TestimonialsClient() {
               <button
                 type="button"
                 onClick={() => setShowConfigForm((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold transition-all cursor-pointer"
+                className="wz-btn-outline px-4 py-2.5 text-xs"
               >
                 <span className="material-symbols-outlined text-[16px] text-primary-blue">
                   key
                 </span>
-                <span>{showConfigForm ? "Hide API Setup" : "Place ID & Key"}</span>
+                <span>
+                  {showConfigForm ? "Hide API Setup" : "Place ID & Key"}
+                </span>
               </button>
 
               {googleData?.googleMapsUrl && (
@@ -428,7 +526,7 @@ export default function TestimonialsClient() {
                   href={googleData.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-slate-200 hover:border-primary-blue text-slate-800 hover:text-primary-blue text-xs font-bold transition-all"
+                  className="wz-btn-outline px-4 py-2.5 text-xs"
                 >
                   <span>View on Google</span>
                   <span className="material-symbols-outlined text-[15px]">
@@ -441,16 +539,23 @@ export default function TestimonialsClient() {
 
           {/* Optional Live Place ID + Google API Key Connection Bar */}
           {(showConfigForm || (googleData && !googleData.configured)) && (
-            <div className="mb-8 p-6 rounded-2xl bg-[#f4f8ff] border border-blue-200/80">
+            <div className="mb-8 p-6 rounded-2xl bg-white border border-blue-200/80 shadow-xs">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
                 <div>
                   <h3 className="text-base font-bold text-slate-900">
                     Connect Google Place ID &amp; Places API Key
                   </h3>
                   <p className="text-xs text-slate-600 mt-0.5">
-                    Set <code className="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-primary-blue">GOOGLE_PLACE_ID</code> and{" "}
-                    <code className="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-primary-blue">GOOGLE_PLACES_API_KEY</code> in{" "}
-                    <code className="text-slate-800">.env.local</code>, or test live right here:
+                    Set{" "}
+                    <code className="px-1.5 py-0.5 rounded bg-slate-50 border border-slate-200 text-primary-blue">
+                      GOOGLE_PLACE_ID
+                    </code>{" "}
+                    and{" "}
+                    <code className="px-1.5 py-0.5 rounded bg-slate-50 border border-slate-200 text-primary-blue">
+                      GOOGLE_PLACES_API_KEY
+                    </code>{" "}
+                    in <code className="text-slate-800">.env.local</code>, or
+                    test live right here:
                   </p>
                 </div>
               </div>
@@ -468,7 +573,7 @@ export default function TestimonialsClient() {
                   value={customPlaceId}
                   onChange={(e) => setCustomPlaceId(e.target.value)}
                   placeholder="Google Place ID (e.g. ChIJ...)"
-                  className="md:col-span-4 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-primary-blue"
+                  className="md:col-span-4 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-primary-blue"
                 />
                 <input
                   type="password"
@@ -476,12 +581,12 @@ export default function TestimonialsClient() {
                   value={customApiKey}
                   onChange={(e) => setCustomApiKey(e.target.value)}
                   placeholder="Google Places API Key (AIza...)"
-                  className="md:col-span-5 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-primary-blue"
+                  className="md:col-span-5 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-primary-blue"
                 />
                 <button
                   type="submit"
                   disabled={googleLoading}
-                  className="md:col-span-3 py-2.5 px-5 rounded-xl bg-primary-blue hover:bg-primary-blue/90 text-white text-xs font-bold transition-all cursor-pointer disabled:opacity-60"
+                  className="wz-btn-primary md:col-span-3 py-2.5 px-5 text-xs disabled:opacity-60"
                 >
                   Fetch Live Reviews
                 </button>
@@ -505,7 +610,7 @@ export default function TestimonialsClient() {
               {[...Array(3)].map((_, idx) => (
                 <div
                   key={idx}
-                  className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 animate-pulse space-y-4"
+                  className="p-6 rounded-2xl bg-white border border-slate-200/80 animate-pulse space-y-4"
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-11 h-11 rounded-full bg-slate-200" />
@@ -533,10 +638,9 @@ export default function TestimonialsClient() {
                   {googleData.reviews.map((rev) => (
                     <article
                       key={rev.id}
-                      className="flex flex-col justify-between p-6 rounded-2xl bg-[#f4f8ff] border border-slate-200/80 hover:border-primary-blue/40 hover:shadow-lg transition-all"
+                      className="flex flex-col justify-between p-6 rounded-2xl bg-white border border-slate-200/80 hover:border-primary-blue/40 hover:shadow-lg transition-all"
                     >
                       <div className="space-y-3.5">
-                        {/* Reviewer Header */}
                         <div className="flex items-center justify-between gap-3">
                           <div className="flex items-center gap-3 min-w-0">
                             {rev.authorPhoto ? (
@@ -561,12 +665,11 @@ export default function TestimonialsClient() {
                             </div>
                           </div>
 
-                          <span className="px-2.5 py-1 rounded-full bg-white border border-slate-200 text-[10px] font-bold text-slate-600 shrink-0">
+                          <span className="px-2.5 py-1 rounded-full bg-slate-50 border border-slate-200 text-[10px] font-bold text-slate-600 shrink-0">
                             Google
                           </span>
                         </div>
 
-                        {/* Star Rating */}
                         <div className="flex items-center gap-0.5 text-amber-400">
                           {[...Array(5)].map((_, i) => (
                             <span
@@ -582,14 +685,13 @@ export default function TestimonialsClient() {
                           ))}
                         </div>
 
-                        {/* Review Text */}
                         <p className="text-sm text-slate-700 leading-relaxed line-clamp-5">
                           {rev.text}
                         </p>
                       </div>
 
                       {rev.authorUrl && (
-                        <div className="pt-4 mt-4 border-t border-slate-200/70">
+                        <div className="pt-4 mt-4 border-t border-slate-100">
                           <a
                             href={rev.authorUrl}
                             target="_blank"
@@ -608,18 +710,21 @@ export default function TestimonialsClient() {
                 </div>
 
                 <p className="mt-5 text-[11px] text-slate-400 font-medium text-right">
-                  Place: <strong className="text-slate-600">{googleData.placeName}</strong> • Last synced:{" "}
+                  Place:{" "}
+                  <strong className="text-slate-600">
+                    {googleData.placeName}
+                  </strong>{" "}
+                  • Last synced:{" "}
                   {new Date(googleData.fetchedAt).toLocaleString()}
                 </p>
               </>
             )}
 
-          {/* Configured but 0 reviews returned */}
           {!googleLoading &&
             googleData?.configured &&
             !googleError &&
             googleData.reviews.length === 0 && (
-              <div className="p-8 rounded-2xl bg-slate-50 border border-slate-200 text-center text-sm text-slate-600">
+              <div className="p-8 rounded-2xl bg-white border border-slate-200 text-center text-sm text-slate-600">
                 Connected to <strong>{googleData.placeName}</strong>, no public
                 Google reviews were returned for this Place ID yet.
               </div>
@@ -627,89 +732,51 @@ export default function TestimonialsClient() {
         </div>
       </section>
 
-      {/* Video Testimonials Carousel Preview */}
-      <section className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10 py-20 w-full">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-          <div>
-            <span className="font-label-sm text-label-sm text-secondary uppercase tracking-widest">
-              In Their Own Words
-            </span>
-            <h2 className="font-headline-lg text-headline-lg text-primary mt-1">
-              Watch Real Family Transformations
-            </h2>
-          </div>
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              aria-label="Previous video"
-              onClick={() =>
-                carouselRef.current?.scrollBy({
-                  left: -320,
-                  behavior: "smooth",
-                })
-              }
-              className="w-12 h-12 rounded-full bg-surface-container-low text-primary flex items-center justify-center hover:bg-surface-container transition-all cursor-pointer"
-            >
-              <span className="material-symbols-outlined">arrow_back</span>
-            </button>
-            <button
-              type="button"
-              aria-label="Next video"
-              onClick={() =>
-                carouselRef.current?.scrollBy({ left: 320, behavior: "smooth" })
-              }
-              className="w-12 h-12 rounded-full bg-primary-container text-on-primary flex items-center justify-center hover:bg-primary transition-all cursor-pointer"
-            >
-              <span className="material-symbols-outlined">arrow_forward</span>
-            </button>
-          </div>
-        </div>
-
+      {/* Video Player Modal */}
+      {activeVideo && (
         <div
-          ref={carouselRef}
-          className="grid grid-cols-1 md:grid-cols-3 gap-6 overflow-x-auto no-scrollbar"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md"
+          onClick={() => setActiveVideo(null)}
         >
-          {VIDEO_STORIES.map((v) => (
-            <div
-              key={v.id}
-              className="relative group rounded-2xl overflow-hidden aspect-[4/5] bg-primary cursor-pointer shadow-lg"
-            >
-              <div
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                style={{ backgroundImage: `url('${v.image}')` }}
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/30 to-transparent" />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-16 h-16 rounded-full bg-surface-container-lowest/80 backdrop-blur-md flex items-center justify-center text-primary group-hover:scale-110 transition-transform shadow-xl">
-                  <span
-                    className="material-symbols-outlined text-3xl"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                  >
-                    play_arrow
-                  </span>
-                </div>
+          <div
+            className="relative w-full max-w-3xl bg-white rounded-2xl overflow-hidden shadow-2xl border border-slate-200"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-5 py-4 bg-[#041436] text-white flex items-center justify-between gap-4">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <img
+                  src={activeVideo.avatar}
+                  alt={activeVideo.videoName}
+                  className="w-7 h-7 rounded-full object-cover border border-white/25 shrink-0"
+                />
+                <h3 className="text-sm sm:text-base font-bold truncate">
+                  {activeVideo.videoName}
+                </h3>
               </div>
-              <div className="absolute top-4 left-4">
-                <span className="px-3 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md font-label-sm text-label-sm text-primary font-semibold flex items-center gap-1.5">
-                  <span className={`w-2 h-2 rounded-full ${v.dotColor}`} />{" "}
-                  {v.badge}
+              <button
+                type="button"
+                aria-label="Close video modal"
+                onClick={() => setActiveVideo(null)}
+                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+              >
+                <span className="material-symbols-outlined text-[18px]">
+                  close
                 </span>
-              </div>
-              <div className="absolute bottom-6 left-6 right-6 text-on-primary">
-                <span className="font-label-sm text-label-sm text-secondary-fixed uppercase tracking-wider block mb-1">
-                  {v.location}
-                </span>
-                <h4 className="font-headline-sm text-headline-sm font-semibold">
-                  {v.quote}
-                </h4>
-                <p className="font-body-sm text-body-sm text-surface-variant mt-1">
-                  {v.author}
-                </p>
-              </div>
+              </button>
             </div>
-          ))}
+
+            <div className="relative aspect-video w-full bg-black">
+              <iframe
+                src={activeVideo.videoUrl}
+                title={activeVideo.videoName}
+                className="w-full h-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+          </div>
         </div>
-      </section>
+      )}
     </>
   );
 }

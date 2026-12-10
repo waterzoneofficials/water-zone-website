@@ -93,7 +93,7 @@ export default function ShowcaseHero({
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 pt-1">
               <Link
                 href={primaryCtaHref}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary-blue hover:bg-primary-blue/90 text-white text-sm font-semibold shadow-sm transition-colors"
+                className="wz-btn-primary px-6 py-3 text-sm"
               >
                 <span>{primaryCtaLabel}</span>
                 <span className="material-symbols-outlined text-[18px]">
@@ -103,7 +103,7 @@ export default function ShowcaseHero({
 
               <Link
                 href={secondaryCtaHref}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-white hover:bg-slate-50 text-slate-800 text-sm font-semibold border border-slate-300/90 transition-colors"
+                className="wz-btn-outline px-6 py-3 text-sm"
               >
                 {secondaryCtaLabel}
               </Link>

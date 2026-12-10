@@ -248,13 +248,13 @@ export default function DealerSettingsPage() {
           <button
             type="button"
             onClick={() => persistProfile(DEFAULT_PROFILE)}
-            className="px-5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition-colors cursor-pointer"
+            className="wz-btn-outline px-5 py-2.5 text-sm cursor-pointer"
           >
             Reset Defaults
           </button>
           <button
             type="submit"
-            className="px-6 py-2.5 rounded-xl bg-primary-blue hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition-colors inline-flex items-center gap-1.5 cursor-pointer"
+            className="wz-btn-primary px-6 py-2.5 text-sm inline-flex items-center gap-1.5 cursor-pointer"
           >
             <span className="material-symbols-outlined text-[18px]">save</span>
             <span>Update Profile</span>

@@ -219,7 +219,7 @@ export default function DealerImagesPage() {
 
         <Link
           href="/dealer/images/new"
-          className="px-4 py-2.5 rounded-xl bg-primary-blue hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition-all inline-flex items-center gap-1.5 self-start sm:self-auto"
+          className="wz-btn-primary px-4 py-2.5 text-sm inline-flex items-center gap-1.5 self-start sm:self-auto"
         >
           <span className="material-symbols-outlined text-[18px]">
             cloud_upload
@@ -351,7 +351,7 @@ export default function DealerImagesPage() {
                   href={`/dealer/images/new?id=${encodeURIComponent(
                     selectedImage.id
                   )}`}
-                  className="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold inline-flex items-center gap-1.5"
+                  className="wz-btn-outline px-4 py-2 text-xs inline-flex items-center gap-1.5"
                 >
                   <span className="material-symbols-outlined text-sm">
                     edit
@@ -361,7 +361,7 @@ export default function DealerImagesPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedImage(null)}
-                  className="px-4 py-2 rounded-xl bg-primary-blue hover:bg-blue-700 text-white text-xs font-semibold cursor-pointer"
+                  className="wz-btn-primary px-4 py-2 text-xs cursor-pointer"
                 >
                   Close
                 </button>

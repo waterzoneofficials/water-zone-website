@@ -50,11 +50,11 @@ export default function HeroSection({ avatarList }: HeroSectionProps) {
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Link
                 href="/contact-us#schedule"
-                className="group relative inline-flex items-center gap-4 bg-primary-blue hover:bg-blue-700 text-white font-semibold text-sm pl-6 pr-2 py-2 rounded-full shadow-lg shadow-blue-600/25 hover:shadow-xl hover:shadow-blue-600/35 transition-all duration-300"
+                className="wz-btn-primary group text-sm pl-6 pr-2.5 py-2"
               >
                 <span>Book Free Water Test</span>
-                <span className="w-9 h-9 rounded-full bg-white text-primary-blue flex items-center justify-center transition-transform duration-300 group-hover:rotate-45">
-                  <span className="material-symbols-outlined text-[18px]">
+                <span className="w-8 h-8 rounded-full bg-white text-primary-blue flex items-center justify-center transition-transform duration-300 group-hover:rotate-45">
+                  <span className="material-symbols-outlined text-[17px]">
                     arrow_outward
                   </span>
                 </span>
@@ -62,7 +62,7 @@ export default function HeroSection({ avatarList }: HeroSectionProps) {
 
               <Link
                 href="/our-products"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-slate-50 text-slate-800 text-sm font-semibold border border-slate-200 shadow-xs hover:border-blue-300 transition-all"
+                className="wz-btn-outline px-6 py-3 text-sm"
               >
                 <span>Explore Purifiers</span>
                 <span className="material-symbols-outlined text-[17px] text-primary-blue">

@@ -80,7 +80,7 @@ export default function UsersPortalPage() {
             </div>
             <button
               type="submit"
-              className="px-8 py-3.5 rounded-xl bg-primary-blue hover:bg-blue-700 text-white font-bold text-[13px] tracking-wide transition-colors cursor-pointer shrink-0"
+              className="wz-btn-primary px-8 py-3.5 text-[13px] tracking-wide shrink-0"
             >
               Check Status
             </button>
@@ -136,7 +136,7 @@ export default function UsersPortalPage() {
               <div className="pt-2 flex flex-wrap gap-3">
                 <Link
                   href="/contact-us#schedule"
-                  className="px-5 py-2 rounded-lg bg-primary-blue text-white text-[12px] font-bold hover:bg-blue-700 transition-colors"
+                  className="wz-btn-primary px-5 py-2 text-[12px]"
                 >
                   Book 24-Hr Doorstep Service
                 </Link>

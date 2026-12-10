@@ -242,7 +242,7 @@ export default function DealerInvoicesPage() {
 
         <Link
           href="/dealer/invoices/new"
-          className="px-4 py-2.5 rounded-xl bg-primary-blue hover:bg-blue-700 text-white text-sm font-semibold shadow-sm transition-all inline-flex items-center gap-1.5 self-start sm:self-auto"
+          className="wz-btn-primary px-4 py-2.5 text-sm inline-flex items-center gap-1.5 self-start sm:self-auto"
         >
           <span className="material-symbols-outlined text-[18px]">receipt</span>
           <span>Add Invoice</span>
@@ -386,7 +386,7 @@ export default function DealerInvoicesPage() {
                 <button
                   type="button"
                   onClick={() => handleMarkPaid(selectedInvoice)}
-                  className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                  className="wz-btn-outline px-3.5 py-2 text-xs inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-sm">
                     check_circle
@@ -398,7 +398,7 @@ export default function DealerInvoicesPage() {
                 href={`/dealer/invoices/new?id=${encodeURIComponent(
                   selectedInvoice.id
                 )}`}
-                className="px-4 py-2 rounded-xl bg-primary-blue hover:bg-blue-700 text-white text-xs font-semibold inline-flex items-center gap-1.5"
+                className="wz-btn-primary px-4 py-2 text-xs inline-flex items-center gap-1.5"
               >
                 <span className="material-symbols-outlined text-sm">edit</span>
                 Edit Invoice

@@ -342,7 +342,7 @@ async function ServiceLocationContent({
               href={directionsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-primary-blue hover:bg-primary-blue/90 text-white text-xs font-bold transition-colors w-fit shadow-xs"
+              className="wz-btn-primary px-5 py-2.5 text-xs w-fit"
             >
               <span className="material-symbols-outlined text-[16px]">
                 directions
@@ -443,13 +443,13 @@ async function ServiceLocationContent({
             <div className="relative z-10 flex flex-col sm:flex-row gap-3 shrink-0 w-full sm:w-auto">
               <Link
                 href="/contact-us#schedule"
-                className="px-7 py-3.5 rounded-full bg-white hover:bg-blue-50 text-primary-blue text-xs sm:text-sm font-bold text-center transition-colors shadow-md"
+                className="wz-btn-inverse px-7 py-3.5 text-xs sm:text-sm text-center"
               >
                 Schedule Free TDS Test
               </Link>
               <a
                 href="tel:+917867891999"
-                className="px-7 py-3.5 rounded-full border border-white/40 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-bold text-center transition-colors"
+                className="wz-btn-inverse-outline px-7 py-3.5 text-xs sm:text-sm text-center"
               >
                 Call +91 7867891999
               </a>

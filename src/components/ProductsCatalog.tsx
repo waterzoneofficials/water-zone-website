@@ -34,37 +34,7 @@ export default function ProductsCatalog() {
 
   return (
     <>
-      {/* Section Header Matching Aspire Image: 'Explore The World With Us!' + 'All packages' button */}
-      <section className="w-full max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10 pt-10 pb-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 pb-6">
-          <div>
-            <span className="text-[11px] font-bold text-[#FF9900] uppercase tracking-widest block mb-1">
-              Water Zone Collection
-            </span>
-            <h2 className="text-[32px] sm:text-[40px] lg:text-[46px] font-normal text-slate-900 tracking-tight leading-tight">
-              Explore The Pure World With Us!
-            </h2>
-          </div>
-          <div className="flex items-center gap-2 flex-wrap">
-            {CATEGORIES.map((cat) => {
-              const isActive = activeCat === cat.id;
-              return (
-                <button
-                  key={cat.id}
-                  type="button"
-                  onClick={() => setActiveCat(cat.id)}
-                  className={`px-4 py-2 rounded-lg text-[13px] font-bold transition-all duration-300 cursor-pointer ${isActive
-                    ? "bg-[#18263E] text-white shadow-md hover:bg-[#111c2e]"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900"
-                    }`}
-                >
-                  {cat.id === "all" ? "All packages" : cat.label}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+
 
       {/* Product Catalog Grid: Stadium / Arched Capsule Cards */}
       <section className="w-full max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10 pt-10 pb-16">
@@ -75,7 +45,7 @@ export default function ProductsCatalog() {
                 <ProductCard
                   key={product.id}
                   product={product}
-                  onEnquire={openModal}
+                  href={`/our-products/${product.id}`}
                 />
               ))}
             </div>
@@ -97,7 +67,7 @@ export default function ProductsCatalog() {
               <button
                 type="button"
                 onClick={() => openModal("Replacement Filter Cartridges")}
-                className="px-space-xl py-space-sm bg-primary-container text-on-primary font-label-md text-label-md rounded-full hover:bg-primary transition-all cursor-pointer"
+                className="wz-btn-primary px-space-xl py-space-sm text-sm"
               >
                 Request Filter Refill
               </button>
@@ -145,7 +115,7 @@ export default function ProductsCatalog() {
                 <button
                   type="button"
                   onClick={closeModal}
-                  className="px-space-lg py-2 rounded-full bg-primary-container text-on-primary font-label-md text-label-md cursor-pointer"
+                  className="wz-btn-primary px-space-lg py-2 text-xs"
                 >
                   Close
                 </button>
@@ -208,7 +178,7 @@ export default function ProductsCatalog() {
                     />
                   </div>
                   <button
-                    className="w-full py-3 bg-primary-container text-on-primary font-label-md text-label-md rounded-full shadow-[0_4px_16px_rgba(0,105,110,0.2)] hover:bg-primary transition-all mt-space-xs cursor-pointer"
+                    className="wz-btn-primary w-full py-3 text-sm mt-space-xs"
                     type="submit"
                   >
                     Submit Enquiry to Water Zone Lab

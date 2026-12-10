@@ -2,6 +2,16 @@
 
 import { useState } from "react";
 
+const INTEREST_TOPICS = [
+  "In-Home TDS Water Test",
+  "Domestic RO Purifier",
+  "Commercial / Industrial Plant",
+  "Technician Support & AMC",
+  "Filter Refill & Spares",
+  "Dealer Partnership",
+  "Other",
+] as const;
+
 const FAQS = [
   {
     q: "How long does an in-home water purity audit take?",
@@ -26,202 +36,187 @@ const FAQS = [
 ];
 
 export function ConsultationForm() {
+  const [selectedTopic, setSelectedTopic] = useState<string>(INTEREST_TOPICS[0]);
   const [submitted, setSubmitted] = useState(false);
 
   return (
     <div
       id="schedule"
-      className="lg:col-span-7 bg-surface-container-lowest p-space-lg lg:p-space-xl rounded-xl shadow-[0_12px_40px_rgba(14,59,67,0.04)] relative scroll-mt-28"
+      className="relative overflow-hidden rounded-3xl bg-white border border-slate-200/80 shadow-[0_20px_55px_rgba(2,49,141,0.07)] p-7 sm:p-11 lg:p-14 scroll-mt-28"
     >
-      <div className="flex items-center justify-between pb-space-md mb-space-md border-b border-slate-100">
-        <div>
-          <span className="font-label-sm text-label-sm uppercase tracking-wider text-primary-blue font-bold block">
-            Direct Consultation Dispatch
-          </span>
-          <h2 className="font-headline-md text-headline-md text-slate-900 font-bold mt-0.5">
-            Schedule or Inquire
-          </h2>
-        </div>
-        <div className="hidden sm:flex items-center gap-2 bg-blue-50 border border-blue-100 px-3 py-1.5 rounded-full">
-          <span className="w-2 h-2 rounded-full bg-primary-blue animate-pulse" />
-          <span className="font-label-sm text-label-sm text-primary-blue font-bold">
-            Priority Queue Active
-          </span>
-        </div>
-      </div>
+      {/* Subtle Top-Right Warm/Blue Atmospheric Glow matching reference UI */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-28 -right-28 w-[420px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(2,49,141,0.12)_0%,rgba(59,130,246,0.06)_45%,transparent_72%)]"
+      />
 
-      <form
-        className={`space-y-space-md transition-opacity ${
-          submitted ? "opacity-40 pointer-events-none" : ""
-        }`}
-        onSubmit={(e) => {
-          e.preventDefault();
-          setSubmitted(true);
-        }}
-      >
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
-          <div className="flex flex-col space-y-1">
-            <label
-              className="font-label-md text-label-md text-primary"
-              htmlFor="fullName"
-            >
-              Full Legal Name *
-            </label>
-            <input
-              className="w-full px-space-md py-3 rounded-xl border border-slate-200 bg-slate-50/60 text-on-surface font-body-md text-body-md placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-primary-blue transition-all"
-              id="fullName"
-              placeholder="Dr. Arvind Senthil"
-              required
-              type="text"
-            />
-          </div>
-          <div className="flex flex-col space-y-1">
-            <label
-              className="font-label-md text-label-md text-primary"
-              htmlFor="phoneNumber"
-            >
-              Phone Number *
-            </label>
-            <input
-              className="w-full px-space-md py-3 rounded-xl border border-slate-200 bg-slate-50/60 text-on-surface font-body-md text-body-md placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-primary-blue transition-all"
-              id="phoneNumber"
-              placeholder="+91 98430 17435"
-              required
-              type="tel"
-            />
-          </div>
-        </div>
+      <div className="relative z-10 max-w-4xl">
+        {/* Title & Intro */}
+        <h2 className="text-3xl sm:text-5xl font-bold text-[#041436] tracking-tight">
+          Contact US
+        </h2>
+        <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+          Got a question, or want to schedule a free TDS check with Water Zone?
+          Choose your topic of interest, fill in your details below, and our
+          Coimbatore team will get back to you promptly.
+        </p>
 
-        <div className="flex flex-col space-y-1">
-          <label
-            className="font-label-md text-label-md text-primary"
-            htmlFor="emailAddress"
-          >
-            Email Address *
-          </label>
-          <input
-            className="w-full px-space-md py-3 rounded-xl border border-slate-200 bg-slate-50/60 text-on-surface font-body-md text-body-md placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-primary-blue transition-all"
-            id="emailAddress"
-            placeholder="name@company.com"
-            required
-            type="email"
-          />
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
-          <div className="flex flex-col space-y-1">
-            <label
-              className="font-label-md text-label-md text-primary"
-              htmlFor="serviceCategory"
-            >
-              Service of Interest
-            </label>
-            <select
-              className="w-full px-space-md py-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container transition-all cursor-pointer"
-              id="serviceCategory"
-            >
-              <option value="test">In-Home Water Testing &amp; Audit</option>
-              <option value="consult">Product Architecture Consultation</option>
-              <option value="tech">Technician Support &amp; Calibration</option>
-              <option value="commercial">
-                Commercial &amp; Architectural Systems
-              </option>
-              <option value="filters">Membrane &amp; Mineral Filter Refill</option>
-            </select>
-          </div>
-          <div className="flex flex-col space-y-1">
-            <label
-              className="font-label-md text-label-md text-primary"
-              htmlFor="waterSource"
-            >
-              Current Water Source
-            </label>
-            <select
-              className="w-full px-space-md py-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container transition-all cursor-pointer"
-              id="waterSource"
-            >
-              <option value="city">City Municipal Water</option>
-              <option value="well">Private Mountain/Deep Well</option>
-              <option value="borewell">Borewell &amp; Ground Basin</option>
-              <option value="rain">Rainwater Harvesting / Other</option>
-            </select>
-          </div>
-        </div>
-
-        <div className="flex flex-col space-y-1">
-          <label
-            className="font-label-md text-label-md text-primary"
-            htmlFor="messageBody"
-          >
-            Describe Your Residence or Filtration Goals
-          </label>
-          <textarea
-            className="w-full px-space-md py-3 rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md placeholder:text-outline focus:outline-none focus:bg-surface-container transition-all resize-none"
-            id="messageBody"
-            placeholder="Detail any existing hardness, chlorine scent, piping issues, or specific architectural requirements (e.g. under-sink, whole-estate, point-of-entry)..."
-            rows={4}
-          />
-        </div>
-
-        <div className="p-space-md rounded-lg bg-surface-container-low/70 flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
-          <div className="flex items-center gap-space-sm">
-            <span className="material-symbols-outlined text-secondary">
-              science
-            </span>
-            <div>
-              <p className="font-label-md text-label-md text-primary">
-                Complimentary Test Kit Included
-              </p>
-              <p className="font-body-sm text-body-sm text-on-surface-variant">
-                Includes 16-parameter heavy metal &amp; dissolved solids strip
-                test.
-              </p>
+        <form
+          className={`mt-8 sm:mt-10 space-y-8 transition-opacity ${
+            submitted ? "opacity-35 pointer-events-none" : ""
+          }`}
+          onSubmit={(e) => {
+            e.preventDefault();
+            setSubmitted(true);
+          }}
+        >
+          {/* Topic Pill Selector ("I'm interested in ...") */}
+          <div>
+            <p className="text-base sm:text-lg font-semibold text-[#041436] mb-3.5">
+              I&apos;m interested in ...
+            </p>
+            <div className="flex flex-wrap gap-2.5 sm:gap-3">
+              {INTEREST_TOPICS.map((topic) => {
+                const isActive = selectedTopic === topic;
+                return (
+                  <button
+                    key={topic}
+                    type="button"
+                    onClick={() => setSelectedTopic(topic)}
+                    className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium border transition-all cursor-pointer ${
+                      isActive
+                        ? "bg-[#041436] text-white border-[#041436] shadow-sm"
+                        : "bg-white text-slate-600 border-slate-300 hover:border-primary-blue hover:text-primary-blue"
+                    }`}
+                  >
+                    {topic}
+                  </button>
+                );
+              })}
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <input
-              defaultChecked
-              className="w-4 h-4 rounded text-primary-container focus:ring-0 cursor-pointer"
-              id="kitRequest"
-              type="checkbox"
-            />
-            <label
-              className="font-label-sm text-label-sm text-primary cursor-pointer select-none"
-              htmlFor="kitRequest"
-            >
-              Ship to my address
-            </label>
-          </div>
-        </div>
 
-        <button
-          className="w-full py-4 px-space-lg rounded-full bg-primary-container hover:bg-primary text-on-primary font-headline-sm text-headline-sm transition-all shadow-[0_8px_24px_rgba(14,59,67,0.18)] flex items-center justify-center gap-3 cursor-pointer"
-          type="submit"
-        >
-          <span>Send Message &amp; Request Free Test Kit</span>
-          <span className="material-symbols-outlined">east</span>
-        </button>
-      </form>
+          {/* Conversational Inline Underline Inputs */}
+          <div className="space-y-6 text-base sm:text-xl font-medium text-[#041436]">
+            {/* Line 1: Hello, my name is ___ */}
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-2">
+              <label htmlFor="fullName" className="shrink-0">
+                Hello, my name is
+              </label>
+              <input
+                id="fullName"
+                type="text"
+                required
+                placeholder="Full name *"
+                className="flex-1 min-w-[200px] sm:min-w-[280px] border-b border-slate-300 focus:border-primary-blue bg-transparent px-1 py-1.5 text-base sm:text-lg font-normal text-slate-900 placeholder:text-slate-400 focus:outline-none transition-colors"
+              />
+              <span className="hidden sm:inline text-slate-400">,</span>
+            </div>
+
+            {/* Line 2: my phone is ___ using ___ water */}
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-2">
+              <label htmlFor="phoneNumber" className="shrink-0">
+                My contact number is
+              </label>
+              <input
+                id="phoneNumber"
+                type="tel"
+                required
+                placeholder="+91 98430 17435 *"
+                className="flex-1 min-w-[180px] sm:min-w-[220px] border-b border-slate-300 focus:border-primary-blue bg-transparent px-1 py-1.5 text-base sm:text-lg font-normal text-slate-900 placeholder:text-slate-400 focus:outline-none transition-colors"
+              />
+              <label htmlFor="waterSource" className="shrink-0">
+                for
+              </label>
+              <select
+                id="waterSource"
+                className="min-w-[180px] sm:min-w-[210px] border-b border-slate-300 focus:border-primary-blue bg-transparent px-1 py-1.5 text-base sm:text-lg font-normal text-slate-800 focus:outline-none cursor-pointer transition-colors"
+              >
+                <option value="city">City Municipal Water</option>
+                <option value="borewell">Borewell &amp; Ground Water</option>
+                <option value="well">Private Deep Well</option>
+                <option value="rain">Rainwater / Other</option>
+              </select>
+              <span className="hidden sm:inline text-slate-400">.</span>
+            </div>
+
+            {/* Line 3: You can reach me at ___ */}
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-2">
+              <label htmlFor="emailAddress" className="shrink-0">
+                You can reach me at
+              </label>
+              <input
+                id="emailAddress"
+                type="email"
+                required
+                placeholder="Email Address *"
+                className="flex-1 min-w-[220px] sm:min-w-[300px] border-b border-slate-300 focus:border-primary-blue bg-transparent px-1 py-1.5 text-base sm:text-lg font-normal text-slate-900 placeholder:text-slate-400 focus:outline-none transition-colors"
+              />
+            </div>
+
+            {/* Line 4: Additional Notes */}
+            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-2">
+              <label htmlFor="messageBody" className="shrink-0">
+                Water &amp; property notes:
+              </label>
+              <input
+                id="messageBody"
+                type="text"
+                placeholder="Tell us your area in Coimbatore, TDS issues, or preferred callback time"
+                className="flex-1 min-w-[240px] border-b border-slate-300 focus:border-primary-blue bg-transparent px-1 py-1.5 text-base sm:text-lg font-normal text-slate-900 placeholder:text-slate-400 focus:outline-none transition-colors"
+              />
+            </div>
+          </div>
+
+          {/* Bottom Bar: Complimentary Kit Toggle & Leaf-Cut Submit CTA */}
+          <div className="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <label
+              htmlFor="kitRequest"
+              className="inline-flex items-center gap-2.5 text-xs sm:text-sm text-slate-700 font-medium cursor-pointer select-none"
+            >
+              <input
+                defaultChecked
+                id="kitRequest"
+                type="checkbox"
+                className="w-4 h-4 rounded border-slate-300 text-primary-blue focus:ring-0 cursor-pointer"
+              />
+              <span>
+                Include complimentary 16-parameter TDS &amp; hardness check
+              </span>
+            </label>
+
+            <button
+              type="submit"
+              className="wz-btn-primary px-8 py-3.5 text-sm cursor-pointer"
+            >
+              <span>Send Enquiry</span>
+              <span className="material-symbols-outlined text-[18px]">
+                east
+              </span>
+            </button>
+          </div>
+        </form>
+      </div>
 
       {submitted && (
-        <div className="absolute inset-0 bg-surface-container-lowest/95 backdrop-blur-md rounded-xl flex flex-col items-center justify-center text-center p-space-xl z-20">
-          <div className="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center mb-space-sm text-on-secondary-container">
+        <div className="absolute inset-0 bg-white/95 backdrop-blur-md rounded-3xl flex flex-col items-center justify-center text-center p-8 z-20">
+          <div className="w-16 h-16 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center mb-4 text-primary-blue">
             <span className="material-symbols-outlined text-3xl">
               check_circle
             </span>
           </div>
-          <h3 className="font-headline-md text-headline-md text-primary mb-2">
-            Request Transmitted
+          <h3 className="text-2xl font-bold text-[#041436] mb-2">
+            Enquiry Submitted
           </h3>
-          <p className="font-body-md text-body-md text-on-surface-variant max-w-md mb-space-md">
-            Our senior water engineer in your regional zone has received your
-            specifications. You will receive an SMS confirmation and digital
-            dispatch tracking within 15 minutes.
+          <p className="text-sm sm:text-base text-slate-600 max-w-md mb-6 leading-relaxed">
+            Your <span className="font-semibold text-primary-blue">{selectedTopic}</span>{" "}
+            request has been logged with our Coimbatore technical desk. A
+            Water Zone engineer will contact you shortly.
           </p>
           <button
             type="button"
             onClick={() => setSubmitted(false)}
-            className="px-space-lg py-2 rounded-full bg-primary text-on-primary font-label-md text-label-md cursor-pointer"
+            className="wz-btn-primary px-7 py-2.5 text-xs cursor-pointer"
           >
             Dismiss
           </button>
