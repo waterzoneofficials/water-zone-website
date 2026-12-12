@@ -25,12 +25,12 @@ export interface DataTableProps<T> {
 }
 
 const AVATAR_PALETTES = [
-  "bg-blue-100 text-blue-700",
-  "bg-emerald-100 text-emerald-700",
-  "bg-purple-100 text-purple-700",
-  "bg-amber-100 text-amber-700",
-  "bg-cyan-100 text-cyan-700",
-  "bg-rose-100 text-rose-700",
+  "wz-dt-av-blue",
+  "wz-dt-av-emerald",
+  "wz-dt-av-purple",
+  "wz-dt-av-amber",
+  "wz-dt-av-cyan",
+  "wz-dt-av-rose",
 ];
 
 function getInitials(name: string): string {
@@ -51,28 +51,20 @@ export function DataTableAvatar({
 }) {
   const palette = AVATAR_PALETTES[index % AVATAR_PALETTES.length];
   return (
-    <div className="flex items-center gap-3.5">
-      <div
-        className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold shrink-0 ${palette}`}
-      >
-        {getInitials(name)}
-      </div>
-      <div className="min-w-0">
-        <span className="font-semibold text-slate-900 block truncate">
-          {name}
-        </span>
-        {subtitle ? (
-          <span className="text-xs text-slate-400 block truncate">{subtitle}</span>
-        ) : null}
+    <div className="wz-dt-av-row">
+      <div className={`wz-dt-av-circle ${palette}`}>{getInitials(name)}</div>
+      <div className="wz-dt-av-meta">
+        <span className="wz-dt-av-name">{name}</span>
+        {subtitle ? <span className="wz-dt-av-sub">{subtitle}</span> : null}
       </div>
     </div>
   );
 }
 
 const ALIGN_CLASSES: Record<"left" | "center" | "right", string> = {
-  left: "text-left",
-  center: "text-center",
-  right: "text-right",
+  left: "wz-dt-align-left",
+  center: "wz-dt-align-center",
+  right: "wz-dt-align-right",
 };
 
 export default function DataTable<T>({
@@ -100,20 +92,19 @@ export default function DataTable<T>({
     : data;
 
   return (
-    <div
-      className={`bg-white rounded-2xl border border-slate-200/70 shadow-[0_2px_16px_rgba(15,23,42,0.03)] overflow-hidden ${className}`}
-    >
-      <div className="overflow-x-auto">
-        <table className={`w-full border-collapse ${minWidthClassName}`}>
+    <div className={`wz-dt-card ${className}`}>
+      <div className="wz-dt-scroll">
+        <table className={`wz-dt-table ${minWidthClassName}`}>
           <thead>
-            <tr className="bg-white border-b border-slate-100">
+            <tr className="wz-dt-thead-row">
               {columns.map((col) => {
                 const alignClass = ALIGN_CLASSES[col.align || "left"];
                 return (
                   <th
                     key={col.key}
-                    className={`py-3.5 px-3.5 sm:py-4 sm:px-5 text-[12.5px] sm:text-[13px] font-semibold text-slate-700 whitespace-nowrap ${alignClass} ${col.headerClassName || ""
-                      }`}
+                    className={`wz-dt-th ${alignClass} ${
+                      col.headerClassName || ""
+                    }`}
                   >
                     {col.header}
                   </th>
@@ -122,22 +113,18 @@ export default function DataTable<T>({
             </tr>
           </thead>
 
-          <tbody className="divide-y divide-slate-100/90 text-sm text-slate-700">
+          <tbody className="wz-dt-tbody">
             {visibleData.length === 0 ? (
               <tr>
-                <td colSpan={columns.length} className="py-14 px-6 text-center">
-                  <div className="flex flex-col items-center justify-center max-w-xs mx-auto">
-                    <div className="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-200/70 text-slate-400 flex items-center justify-center mb-3">
-                      <span className="material-symbols-outlined text-2xl">
+                <td colSpan={columns.length} className="wz-dt-empty-td">
+                  <div className="wz-dt-empty-box">
+                    <div className="wz-dt-empty-icon">
+                      <span className="material-symbols-outlined wz-ic-24">
                         {emptyIcon}
                       </span>
                     </div>
-                    <p className="text-sm font-semibold text-slate-800">
-                      {emptyTitle}
-                    </p>
-                    <p className="text-xs text-slate-500 mt-1">
-                      {emptyDescription}
-                    </p>
+                    <p className="wz-dt-empty-title">{emptyTitle}</p>
+                    <p className="wz-dt-empty-desc">{emptyDescription}</p>
                   </div>
                 </td>
               </tr>
@@ -148,16 +135,16 @@ export default function DataTable<T>({
                   <tr
                     key={keyExtractor(row, absoluteIndex)}
                     onClick={onRowClick ? () => onRowClick(row) : undefined}
-                    className={`transition-colors hover:bg-slate-50/70 ${onRowClick ? "cursor-pointer" : ""
-                      }`}
+                    className={`wz-dt-tr ${onRowClick ? "wz-dt-tr-click" : ""}`}
                   >
                     {columns.map((col) => {
                       const alignClass = ALIGN_CLASSES[col.align || "left"];
                       return (
                         <td
                           key={col.key}
-                          className={`py-3.5 px-3.5 sm:py-4 sm:px-5 whitespace-nowrap ${alignClass} ${col.className || ""
-                            }`}
+                          className={`wz-dt-td ${alignClass} ${
+                            col.className || ""
+                          }`}
                         >
                           {col.render(row, absoluteIndex)}
                         </td>
@@ -172,40 +159,30 @@ export default function DataTable<T>({
       </div>
 
       {pageSize && totalItems > pageSize && (
-        <div className="px-5 py-3.5 border-t border-slate-100 bg-slate-50/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-500">
+        <div className="wz-dt-pager">
           <span>
-            Showing{" "}
-            <strong className="font-semibold text-slate-800">
-              {startIndex + 1}
-            </strong>{" "}
-            to{" "}
-            <strong className="font-semibold text-slate-800">
-              {Math.min(startIndex + pageSize, totalItems)}
-            </strong>{" "}
-            of{" "}
-            <strong className="font-semibold text-slate-800">
-              {totalItems}
-            </strong>{" "}
-            entries
+            Showing <strong>{startIndex + 1}</strong> to{" "}
+            <strong>{Math.min(startIndex + pageSize, totalItems)}</strong> of{" "}
+            <strong>{totalItems}</strong> entries
           </span>
 
-          <div className="flex items-center gap-1.5">
+          <div className="wz-dt-pager-btns">
             <button
               type="button"
               disabled={safePage <= 1}
               onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-              className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 font-semibold hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+              className="wz-dt-pager-btn"
             >
               Previous
             </button>
-            <span className="px-2.5 font-semibold text-slate-700">
+            <span className="wz-dt-pager-page">
               Page {safePage} of {totalPages}
             </span>
             <button
               type="button"
               disabled={safePage >= totalPages}
               onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-              className="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 font-semibold hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
+              className="wz-dt-pager-btn"
             >
               Next
             </button>

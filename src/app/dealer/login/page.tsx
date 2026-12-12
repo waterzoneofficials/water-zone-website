@@ -4,7 +4,7 @@ import { DealerLoginView } from "../layout";
 
 export default function DealerLoginPage() {
   return (
-    <div className="min-h-screen w-full">
+    <div className="df-login-page">
       <DealerLoginView
         onSuccess={() => {
           sessionStorage.setItem("wz_dealer_auth", "true");

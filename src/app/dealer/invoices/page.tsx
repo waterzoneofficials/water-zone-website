@@ -14,9 +14,9 @@ import {
 } from "./invoiceStorage";
 
 const STATUS_BADGE_MAP: Record<InvoiceRecord["status"], string> = {
-  Paid: "bg-emerald-50 text-emerald-700",
-  Pending: "bg-amber-50 text-amber-700",
-  Overdue: "bg-rose-50 text-rose-700",
+  Paid: "df-pill-emerald",
+  Pending: "df-pill-amber",
+  Overdue: "df-pill-rose",
 };
 
 function parseAmount(amountStr: string): number {
@@ -88,26 +88,26 @@ export default function DealerInvoicesPage() {
       key: "sno",
       header: "S.No",
       align: "center",
-      className: "text-slate-500 font-medium w-16",
-      headerClassName: "w-16",
+      className: "df-col-sno",
+      headerClassName: "df-col-sno",
       render: (_row, index) => index + 1,
     },
     {
       key: "actions",
       header: "Actions",
       align: "center",
-      className: "w-28",
-      headerClassName: "w-28",
+      className: "df-col-actions",
+      headerClassName: "df-col-actions",
       render: (inv) => (
-        <div className="inline-flex items-center justify-center gap-1.5">
+        <div className="df-table-actions">
           <button
             type="button"
             title="View Invoice"
             aria-label={`View invoice ${inv.invoiceNo}`}
             onClick={() => setSelectedInvoice(inv)}
-            className="w-7 h-7 rounded-lg inline-flex items-center justify-center bg-sky-50/90 border border-sky-200/80 text-sky-600 hover:bg-sky-600 hover:text-white hover:border-sky-600 shadow-2xs transition-all duration-150 cursor-pointer"
+            className="df-action-btn df-action-view"
           >
-            <span className="material-symbols-outlined text-[14px]! leading-none">
+            <span className="material-symbols-outlined df-ic-14">
               visibility
             </span>
           </button>
@@ -116,11 +116,9 @@ export default function DealerInvoicesPage() {
             href={`/dealer/invoices/new?id=${encodeURIComponent(inv.id)}`}
             title="Edit Invoice"
             aria-label={`Edit invoice ${inv.invoiceNo}`}
-            className="w-7 h-7 rounded-lg inline-flex items-center justify-center bg-blue-50/90 border border-blue-200/80 text-primary-blue hover:bg-primary-blue hover:text-white hover:border-primary-blue shadow-2xs transition-all duration-150"
+            className="df-action-btn df-action-edit"
           >
-            <span className="material-symbols-outlined text-[14px]! leading-none">
-              edit
-            </span>
+            <span className="material-symbols-outlined df-ic-14">edit</span>
           </Link>
 
           <button
@@ -128,11 +126,9 @@ export default function DealerInvoicesPage() {
             title="Delete Invoice"
             aria-label={`Delete invoice ${inv.invoiceNo}`}
             onClick={() => handleDelete(inv)}
-            className="w-7 h-7 rounded-lg inline-flex items-center justify-center bg-rose-50/90 border border-rose-200/80 text-rose-500 hover:bg-rose-500 hover:text-white hover:border-rose-500 shadow-2xs transition-all duration-150 cursor-pointer"
+            className="df-action-btn df-action-delete"
           >
-            <span className="material-symbols-outlined text-[14px]! leading-none">
-              delete
-            </span>
+            <span className="material-symbols-outlined df-ic-14">delete</span>
           </button>
         </div>
       ),
@@ -142,10 +138,8 @@ export default function DealerInvoicesPage() {
       header: "Invoice No",
       render: (inv) => (
         <div>
-          <span className="font-bold text-primary-blue block">
-            {inv.invoiceNo}
-          </span>
-          <span className="text-xs text-slate-400">{inv.date}</span>
+          <span className="df-cell-inv-no">{inv.invoiceNo}</span>
+          <span className="df-cell-inv-date">{inv.date}</span>
         </div>
       ),
     },
@@ -163,19 +157,19 @@ export default function DealerInvoicesPage() {
     {
       key: "description",
       header: "Billed Items & AMC",
-      className: "text-slate-700 font-medium",
+      className: "df-cell-medium",
       render: (inv) => inv.description,
     },
     {
       key: "amount",
       header: "Amount",
-      className: "font-bold text-slate-900",
+      className: "df-cell-bold",
       render: (inv) => inv.amount,
     },
     {
       key: "dueDate",
       header: "Due Date",
-      className: "text-slate-600",
+      className: "df-cell-muted",
       render: (inv) => inv.dueDate,
     },
     {
@@ -184,8 +178,8 @@ export default function DealerInvoicesPage() {
       align: "center",
       render: (inv) => (
         <span
-          className={`inline-flex items-center justify-center px-3.5 py-1 rounded-full text-xs font-semibold ${
-            STATUS_BADGE_MAP[inv.status] || "bg-slate-100 text-slate-700"
+          className={`df-pill ${
+            STATUS_BADGE_MAP[inv.status] || "df-pill-slate"
           }`}
         >
           {inv.status}
@@ -199,42 +193,37 @@ export default function DealerInvoicesPage() {
       label: "Total Invoiced",
       value: `₹${totalAmount.toLocaleString("en-IN")}`,
       icon: "account_balance_wallet",
-      iconWrap: "bg-blue-50 text-blue-600",
+      iconWrap: "df-tone-blue",
     },
     {
       label: "Settled & Paid",
       value: `₹${paidAmount.toLocaleString("en-IN")}`,
       icon: "check_circle",
-      iconWrap: "bg-emerald-50 text-emerald-600",
+      iconWrap: "df-tone-emerald",
     },
     {
       label: "Pending Due",
       value: `₹${pendingAmount.toLocaleString("en-IN")}`,
       icon: "schedule",
-      iconWrap: "bg-amber-50 text-amber-600",
+      iconWrap: "df-tone-amber",
     },
     {
       label: "Overdue",
       value: `₹${overdueAmount.toLocaleString("en-IN")}`,
       icon: "warning",
-      iconWrap: "bg-rose-50 text-rose-500",
+      iconWrap: "df-tone-rose",
     },
   ];
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto">
-      {/* Header & Add Invoice Button */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200/70 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
+    <div className="df-page">
+      <div className="df-header-card">
         <div>
-          <div className="flex items-center gap-2.5 flex-wrap">
-            <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
-              Invoices &amp; Billing Records
-            </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-primary-blue">
-              GST Compliant
-            </span>
+          <div className="df-header-title-row">
+            <h1 className="df-header-title">Invoices &amp; Billing Records</h1>
+            <span className="df-header-badge">GST Compliant</span>
           </div>
-          <p className="text-sm text-slate-500 mt-0.5">
+          <p className="df-header-subtitle">
             Customer tax invoices, AMC renewal billings, and payment transaction
             logs.
           </p>
@@ -242,50 +231,39 @@ export default function DealerInvoicesPage() {
 
         <Link
           href="/dealer/invoices/new"
-          className="wz-btn-primary px-4 py-2.5 text-sm inline-flex items-center gap-1.5 self-start sm:self-auto"
+          className="df-btn-primary df-btn-header-action"
         >
-          <span className="material-symbols-outlined text-[18px]">receipt</span>
+          <span className="material-symbols-outlined df-ic-18">receipt</span>
           <span>Add Invoice</span>
         </Link>
       </div>
 
-      {/* 4 Financial Summary Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      <div className="df-stats-grid">
         {SUMMARY_CARDS.map((card) => (
-          <div
-            key={card.label}
-            className="bg-white rounded-2xl border border-slate-200/70 shadow-[0_2px_12px_rgba(15,23,42,0.03)] p-5 flex flex-col justify-between gap-4"
-          >
-            <div
-              className={`w-10 h-10 rounded-xl flex items-center justify-center ${card.iconWrap}`}
-            >
-              <span className="material-symbols-outlined text-[21px]">
+          <div key={card.label} className="df-stat-card">
+            <div className={`df-stat-icon ${card.iconWrap}`}>
+              <span className="material-symbols-outlined df-ic-21">
                 {card.icon}
               </span>
             </div>
 
             <div>
-              <p className="text-xs font-medium text-slate-500">{card.label}</p>
-              <p className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1">
-                {card.value}
-              </p>
+              <p className="df-stat-label">{card.label}</p>
+              <p className="df-stat-value">{card.value}</p>
             </div>
           </div>
         ))}
       </div>
 
-      {/* Filter & Search Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs font-semibold">
+      <div className="df-toolbar">
+        <div className="df-filter-tabs">
           {["All", "Paid", "Pending", "Overdue"].map((status) => (
             <button
               key={status}
               type="button"
               onClick={() => setStatusFilter(status)}
-              className={`px-4 py-2 rounded-xl transition-all cursor-pointer whitespace-nowrap ${
-                statusFilter === status
-                  ? "bg-primary-blue text-white shadow-xs"
-                  : "bg-white text-slate-600 hover:bg-slate-50 border border-slate-200"
+              className={`df-filter-tab ${
+                statusFilter === status ? "df-filter-tab-active" : ""
               }`}
             >
               {status}
@@ -293,8 +271,8 @@ export default function DealerInvoicesPage() {
           ))}
         </div>
 
-        <div className="relative w-full sm:w-72">
-          <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base">
+        <div className="df-search-wrap">
+          <span className="material-symbols-outlined df-search-icon">
             search
           </span>
           <input
@@ -302,12 +280,11 @@ export default function DealerInvoicesPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search invoice #, customer, item..."
-            className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-primary-blue focus:ring-2 focus:ring-blue-500/15 shadow-2xs"
+            className="df-search-input"
           />
         </div>
       </div>
 
-      {/* Global Reusable DataTable */}
       <DataTable
         data={filteredInvoices}
         columns={columns}
@@ -317,17 +294,16 @@ export default function DealerInvoicesPage() {
         emptyDescription="Create an invoice or refine your status filter."
       />
 
-      {/* Quick View Invoice Modal */}
       {selectedInvoice && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4"
+          className="df-modal-backdrop"
           onClick={() => setSelectedInvoice(null)}
         >
           <div
-            className="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full p-6 space-y-5"
+            className="df-modal-card df-modal-card-sm"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4">
+            <div className="df-modal-head">
               <DataTableAvatar
                 name={selectedInvoice.customer}
                 subtitle={selectedInvoice.invoiceNo}
@@ -335,60 +311,53 @@ export default function DealerInvoicesPage() {
               <button
                 type="button"
                 onClick={() => setSelectedInvoice(null)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+                className="df-modal-close"
               >
-                <span className="material-symbols-outlined text-xl">close</span>
+                <span className="material-symbols-outlined df-ic-20">close</span>
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 text-sm pt-3 border-t border-slate-100">
-              <div className="col-span-2">
-                <span className="text-xs text-slate-400 block">
-                  Billed Items &amp; AMC
-                </span>
-                <span className="font-semibold text-slate-800">
+            <div className="df-modal-grid">
+              <div className="df-modal-col-2">
+                <span className="df-modal-label">Billed Items &amp; AMC</span>
+                <span className="df-modal-val">
                   {selectedInvoice.description}
                 </span>
               </div>
               <div>
-                <span className="text-xs text-slate-400 block">Amount</span>
-                <span className="font-bold text-lg text-slate-900">
+                <span className="df-modal-label">Amount</span>
+                <span className="df-modal-val-lg">
                   {selectedInvoice.amount}
                 </span>
               </div>
               <div>
-                <span className="text-xs text-slate-400 block">Status</span>
+                <span className="df-modal-label">Status</span>
                 <span
-                  className={`inline-flex mt-0.5 px-2.5 py-0.5 rounded-full text-xs font-semibold ${
-                    STATUS_BADGE_MAP[selectedInvoice.status] ||
-                    "bg-slate-100 text-slate-700"
+                  className={`df-pill-modal ${
+                    STATUS_BADGE_MAP[selectedInvoice.status] || "df-pill-slate"
                   }`}
                 >
                   {selectedInvoice.status}
                 </span>
               </div>
               <div>
-                <span className="text-xs text-slate-400 block">Issue Date</span>
-                <span className="font-medium text-slate-800">
-                  {selectedInvoice.date}
-                </span>
+                <span className="df-modal-label">Issue Date</span>
+                <span className="df-modal-val">{selectedInvoice.date}</span>
               </div>
               <div>
-                <span className="text-xs text-slate-400 block">Due Date</span>
-                <span className="font-medium text-slate-800">
-                  {selectedInvoice.dueDate}
-                </span>
+                <span className="df-modal-label">Due Date</span>
+                <span className="df-modal-val">{selectedInvoice.dueDate}</span>
               </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-end gap-2.5">
+            <div className="df-modal-footer">
               {selectedInvoice.status !== "Paid" && (
                 <button
                   type="button"
                   onClick={() => handleMarkPaid(selectedInvoice)}
-                  className="wz-btn-outline px-3.5 py-2 text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                  className="df-btn-outline df-btn-sm"
                 >
-                  <span className="material-symbols-outlined text-sm">
+                  <span className="material-symbols-outlined df-ic-15">
                     check_circle
                   </span>
                   Mark Paid
@@ -398,9 +367,9 @@ export default function DealerInvoicesPage() {
                 href={`/dealer/invoices/new?id=${encodeURIComponent(
                   selectedInvoice.id
                 )}`}
-                className="wz-btn-primary px-4 py-2 text-xs inline-flex items-center gap-1.5"
+                className="df-btn-primary df-btn-sm"
               >
-                <span className="material-symbols-outlined text-sm">edit</span>
+                <span className="material-symbols-outlined df-ic-15">edit</span>
                 Edit Invoice
               </Link>
             </div>

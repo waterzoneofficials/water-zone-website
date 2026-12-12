@@ -68,66 +68,51 @@ export default function RealMapView() {
   const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodedQuery}`;
 
   return (
-    <section
-      id="map-view"
-      className="w-full max-w-[1240px] mx-auto px-4 md:px-6 lg:px-10 py-10 sm:py-14 scroll-mt-24"
-    >
-      <div className="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#041436] via-[#071f52] to-[#02318d] text-white p-6 sm:p-9 lg:p-11 shadow-[0_24px_60px_rgba(4,20,54,0.22)]">
+    <section id="map-view" className="wz-map-sec">
+      <div className="wz-map-shell">
         {/* Atmospheric Ambient Glows */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-blue-400/20 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-sky-400/10 blur-3xl"
-        />
+        <div aria-hidden="true" className="wz-map-glow-tr" />
+        <div aria-hidden="true" className="wz-map-glow-bl" />
 
         {/* Header Row + Map Style Switcher */}
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-7">
-          <div className="max-w-xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-blue-200 mb-3">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              <span className="text-[11px] uppercase tracking-[0.16em] font-bold">
+        <div className="wz-map-head">
+          <div className="wz-map-head-left">
+            <div className="wz-map-pill">
+              <span className="wz-map-pill-dot" />
+              <span className="wz-map-pill-txt">
                 Live Coimbatore Service Map
               </span>
             </div>
-            <h2 className="text-2xl sm:text-4xl font-bold text-white tracking-tight">
+            <h2 className="wz-map-h2">
               Visit Our Headquarters &amp; Service Hubs
             </h2>
-            <p className="text-xs sm:text-sm text-blue-100/85 mt-2 leading-relaxed">
+            <p className="wz-map-sub">
               Select a Coimbatore hub to preview live map coordinates, dispatch
               windows, and turn-by-turn directions.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="wz-map-controls">
             {/* Map / Satellite Frosted Switch */}
-            <div className="inline-flex items-center p-1 rounded-full bg-white/10 border border-white/15 backdrop-blur-md">
+            <div className="wz-map-switch">
               <button
                 type="button"
                 onClick={() => setMapType("m")}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-                  mapType === "m"
-                    ? "bg-white text-[#041436] shadow-xs"
-                    : "text-blue-100 hover:text-white"
+                className={`wz-map-tab ${
+                  mapType === "m" ? "wz-map-tab-active" : ""
                 }`}
               >
-                <span className="material-symbols-outlined text-[15px]">
-                  map
-                </span>
+                <span className="material-symbols-outlined wz-ic-15">map</span>
                 <span>Map</span>
               </button>
               <button
                 type="button"
                 onClick={() => setMapType("k")}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 ${
-                  mapType === "k"
-                    ? "bg-white text-[#041436] shadow-xs"
-                    : "text-blue-100 hover:text-white"
+                className={`wz-map-tab ${
+                  mapType === "k" ? "wz-map-tab-active" : ""
                 }`}
               >
-                <span className="material-symbols-outlined text-[15px]">
+                <span className="material-symbols-outlined wz-ic-15">
                   satellite_alt
                 </span>
                 <span>Satellite</span>
@@ -138,9 +123,9 @@ export default function RealMapView() {
               href={directionsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="wz-btn-inverse px-5 py-2.5 text-xs"
+              className="wz-btn-inverse wz-map-dir-btn"
             >
-              <span className="material-symbols-outlined text-[16px]">
+              <span className="material-symbols-outlined wz-ic-16">
                 directions
               </span>
               <span>Get Directions</span>
@@ -149,9 +134,9 @@ export default function RealMapView() {
         </div>
 
         {/* Interactive Split: Left Hub Selector Stack + Right Framed Live Map */}
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        <div className="wz-map-split">
           {/* Hub Selector Cards Stack */}
-          <div className="lg:col-span-4 flex flex-col gap-3">
+          <div className="wz-map-hubs">
             {HUB_LOCATIONS.map((hub) => {
               const isSelected = hub.id === selectedHub.id;
               return (
@@ -159,43 +144,37 @@ export default function RealMapView() {
                   key={hub.id}
                   type="button"
                   onClick={() => setSelectedHub(hub)}
-                  className={`text-left p-4 rounded-2xl border transition-all cursor-pointer ${
-                    isSelected
-                      ? "bg-white text-slate-900 border-white shadow-[0_14px_34px_rgba(0,0,0,0.22)]"
-                      : "bg-white/[0.07] hover:bg-white/[0.12] text-white border-white/15"
+                  className={`wz-map-hub-btn ${
+                    isSelected ? "wz-map-hub-btn-active" : ""
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 mb-1">
+                  <div className="wz-map-hub-top">
                     <span
-                      className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
-                        isSelected
-                          ? "bg-blue-50 text-primary-blue border border-blue-100"
-                          : "bg-white/10 text-blue-200"
+                      className={`wz-map-hub-badge ${
+                        isSelected ? "wz-map-hub-badge-active" : ""
                       }`}
                     >
                       {hub.badge}
                     </span>
                     <span
-                      className={`material-symbols-outlined text-[18px] ${
-                        isSelected ? "text-primary-blue" : "text-blue-200"
+                      className={`material-symbols-outlined wz-ic-18 ${
+                        isSelected ? "wz-ic-primary" : "wz-ic-blue-light"
                       }`}
                     >
                       {isSelected ? "my_location" : "location_on"}
                     </span>
                   </div>
-                  <h3 className="text-sm font-bold leading-snug">{hub.name}</h3>
+                  <h3 className="wz-map-hub-name">{hub.name}</h3>
                   <p
-                    className={`text-[11px] mt-1 line-clamp-2 leading-relaxed ${
-                      isSelected ? "text-slate-600" : "text-blue-100/75"
+                    className={`wz-map-hub-addr ${
+                      isSelected ? "wz-map-hub-addr-active" : ""
                     }`}
                   >
                     {hub.address}
                   </p>
                   <div
-                    className={`mt-2 pt-2 border-t flex items-center justify-between text-[11px] font-semibold ${
-                      isSelected
-                        ? "border-slate-100 text-emerald-700"
-                        : "border-white/10 text-emerald-300"
+                    className={`wz-map-hub-foot ${
+                      isSelected ? "wz-map-hub-foot-active" : ""
                     }`}
                   >
                     <span>{hub.eta}</span>
@@ -207,44 +186,38 @@ export default function RealMapView() {
           </div>
 
           {/* Stylish Embedded Google Map Container */}
-          <div className="lg:col-span-8 relative min-h-[340px] sm:min-h-[450px] rounded-2xl overflow-hidden border border-white/20 bg-slate-900 shadow-2xl">
+          <div className="wz-map-frame-wrap">
             <iframe
               key={`${selectedHub.id}-${mapType}`}
               title={`Water Zone Map - ${selectedHub.name}`}
               src={embedSrc}
-              className="w-full h-full min-h-[340px] sm:min-h-[450px] border-0"
+              className="wz-map-iframe"
               loading="lazy"
               allowFullScreen
               referrerPolicy="no-referrer-when-downgrade"
             />
 
             {/* Floating Active Hub Details Pill Overlay (Desktop) */}
-            <div className="hidden sm:flex flex-col gap-2.5 absolute bottom-4 left-4 right-4 md:right-auto md:max-w-sm bg-white/95 backdrop-blur-xl text-slate-900 p-4 rounded-2xl border border-slate-200/90 shadow-2xl">
-              <div className="flex items-start justify-between gap-3">
+            <div className="wz-map-float-card">
+              <div className="wz-map-float-top">
                 <div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-primary-blue">
+                  <div className="wz-map-float-live">
+                    <span className="wz-map-float-dot" />
+                    <span className="wz-map-float-badge">
                       {selectedHub.badge}
                     </span>
                   </div>
-                  <h4 className="text-sm font-bold text-slate-900 mt-0.5">
-                    {selectedHub.name}
-                  </h4>
+                  <h4 className="wz-map-float-title">{selectedHub.name}</h4>
                 </div>
-                <span className="text-[11px] font-bold text-emerald-700 shrink-0">
-                  {selectedHub.eta}
-                </span>
+                <span className="wz-map-float-eta">{selectedHub.eta}</span>
               </div>
-              <p className="text-[11px] text-slate-600 leading-relaxed">
-                {selectedHub.hours}
-              </p>
-              <div className="flex items-center gap-2 pt-1">
+              <p className="wz-map-float-hours">{selectedHub.hours}</p>
+              <div className="wz-map-float-actions">
                 <a
                   href={`tel:${selectedHub.phone.replace(/\s+/g, "")}`}
-                  className="wz-btn-outline flex-1 py-1.5 px-3 text-xs"
+                  className="wz-btn-outline wz-map-float-btn"
                 >
-                  <span className="material-symbols-outlined text-[14px] text-primary-blue">
+                  <span className="material-symbols-outlined wz-ic-14 wz-ic-primary">
                     call
                   </span>
                   <span>Call Hub</span>
@@ -253,9 +226,9 @@ export default function RealMapView() {
                   href={directionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="wz-btn-primary flex-1 py-1.5 px-3 text-xs"
+                  className="wz-btn-primary wz-map-float-btn"
                 >
-                  <span className="material-symbols-outlined text-[14px]">
+                  <span className="material-symbols-outlined wz-ic-14">
                     open_in_new
                   </span>
                   <span>Open Map</span>
@@ -266,38 +239,22 @@ export default function RealMapView() {
         </div>
 
         {/* Bottom Coverage Bar */}
-        <div className="relative z-10 grid grid-cols-2 md:grid-cols-4 gap-5 mt-8 pt-6 border-t border-white/15">
+        <div className="wz-map-coverage">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-blue-200/80 block">
-              Service Coverage
-            </span>
-            <span className="text-xl sm:text-2xl font-bold text-white mt-0.5 block">
-              14+ Zones
-            </span>
+            <span className="wz-map-cov-lbl">Service Coverage</span>
+            <span className="wz-map-cov-val">14+ Zones</span>
           </div>
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-blue-200/80 block">
-              Water Profiling
-            </span>
-            <span className="text-xl sm:text-2xl font-bold text-white mt-0.5 block">
-              12,000+ TDS Logs
-            </span>
+            <span className="wz-map-cov-lbl">Water Profiling</span>
+            <span className="wz-map-cov-val">12,000+ TDS Logs</span>
           </div>
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-blue-200/80 block">
-              First-Visit Fix
-            </span>
-            <span className="text-xl sm:text-2xl font-bold text-emerald-300 mt-0.5 block">
-              98.4%
-            </span>
+            <span className="wz-map-cov-lbl">First-Visit Fix</span>
+            <span className="wz-map-cov-val wz-map-cov-val-emerald">98.4%</span>
           </div>
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-widest text-blue-200/80 block">
-              Response SLA
-            </span>
-            <span className="text-xl sm:text-2xl font-bold text-white mt-0.5 block">
-              24-Hr Dispatch
-            </span>
+            <span className="wz-map-cov-lbl">Response SLA</span>
+            <span className="wz-map-cov-val">24-Hr Dispatch</span>
           </div>
         </div>
       </div>

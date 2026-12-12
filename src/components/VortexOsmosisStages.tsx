@@ -140,9 +140,9 @@ export default function VortexOsmosisStages() {
   const activeStage = STAGES.find((s) => s.id === activeId) ?? STAGES[0];
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop items-start">
+    <div className="wz-vortex-grid">
       {/* Interactive Stage Selector / List */}
-      <div className="lg:col-span-7 flex flex-col gap-space-xs">
+      <div className="wz-vortex-list">
         {STAGES.map((stage) => {
           const isActive = stage.id === activeId;
           return (
@@ -150,35 +150,25 @@ export default function VortexOsmosisStages() {
               key={stage.id}
               type="button"
               onClick={() => setActiveId(stage.id)}
-              className={`w-full text-left p-space-md rounded-2xl shadow-sm cursor-pointer transition-all duration-300 hover:bg-surface-container-low ${
-                isActive
-                  ? "bg-surface-container-low"
-                  : "bg-surface-container-lowest"
+              className={`wz-vortex-btn ${
+                isActive ? "wz-vortex-btn-active" : ""
               }`}
             >
-              <div className="flex items-center justify-between gap-space-sm">
-                <div className="flex items-center gap-space-md">
+              <div className="wz-vortex-row">
+                <div className="wz-vortex-left">
                   <span
-                    className={`w-8 h-8 rounded-full flex items-center justify-center font-label-sm text-label-sm shrink-0 transition-colors ${
-                      isActive
-                        ? "bg-primary-container text-on-primary"
-                        : "bg-surface-container text-primary"
+                    className={`wz-vortex-num ${
+                      isActive ? "wz-vortex-num-active" : ""
                     }`}
                   >
                     {stage.num}
                   </span>
                   <div>
-                    <h4 className="font-headline-sm text-headline-sm text-primary">
-                      {stage.title}
-                    </h4>
-                    <p className="font-body-sm text-body-sm text-on-surface-variant">
-                      {stage.shortDesc}
-                    </p>
+                    <h4 className="wz-vortex-item-title">{stage.title}</h4>
+                    <p className="wz-vortex-item-desc">{stage.shortDesc}</p>
                   </div>
                 </div>
-                <span className="font-label-sm text-label-sm text-secondary uppercase shrink-0 hidden sm:inline">
-                  {stage.category}
-                </span>
+                <span className="wz-vortex-cat">{stage.category}</span>
               </div>
             </button>
           );
@@ -186,38 +176,32 @@ export default function VortexOsmosisStages() {
       </div>
 
       {/* Stage Detailed Telemetry Preview Panel (Sticky) */}
-      <div className="lg:col-span-5 lg:sticky lg:top-28">
-        <div className="p-5 sm:p-space-lg lg:p-space-xl rounded-3xl bg-surface-container-lowest shadow-xl flex flex-col gap-5 sm:gap-space-lg">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-space-xs">
-              <span className="w-2.5 h-2.5 rounded-full bg-secondary animate-pulse" />
-              <span className="font-label-sm text-label-sm text-outline uppercase">
+      <div className="wz-vortex-sticky">
+        <div className="wz-vortex-panel">
+          <div className="wz-vortex-panel-top">
+            <div className="wz-vortex-live-wrap">
+              <span className="wz-vortex-live-dot" />
+              <span className="wz-vortex-live-txt">
                 Active Stage Inspection
               </span>
             </div>
-            <span className="px-space-md py-1 rounded-full bg-secondary-container/30 font-label-sm text-label-sm text-secondary font-semibold">
-              {activeStage.badge}
-            </span>
+            <span className="wz-vortex-badge">{activeStage.badge}</span>
           </div>
 
-          <div className="flex flex-col gap-space-xs">
-            <h3 className="font-headline-md text-headline-md text-primary">
-              {activeStage.title}
-            </h3>
-            <p className="font-body-md text-body-md text-on-surface-variant">
-              {activeStage.desc}
-            </p>
+          <div className="wz-vortex-panel-copy">
+            <h3 className="wz-vortex-panel-title">{activeStage.title}</h3>
+            <p className="wz-vortex-panel-desc">{activeStage.desc}</p>
           </div>
 
           {/* Molecular Visualization SVG */}
-          <div className="w-full h-36 sm:h-48 rounded-2xl bg-surface-container-low/60 flex items-center justify-center p-4 sm:p-space-md relative overflow-hidden">
+          <div className="wz-vortex-svg-stage">
             <svg
               key={activeStage.id}
-              className="w-full h-full text-secondary transition-all duration-500"
+              className="wz-vortex-svg"
               viewBox="0 0 300 120"
             >
               <circle
-                className="animate-spin"
+                className="wz-vortex-ring"
                 cx="150"
                 cy="60"
                 fill="none"
@@ -225,10 +209,6 @@ export default function VortexOsmosisStages() {
                 stroke="currentColor"
                 strokeDasharray="4 4"
                 strokeWidth="2"
-                style={{
-                  animationDuration: "12s",
-                  transformOrigin: "center",
-                }}
               />
               <circle
                 cx="150"
@@ -259,32 +239,22 @@ export default function VortexOsmosisStages() {
             </svg>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-sm pt-space-xs">
-            <div className="p-space-md rounded-xl bg-surface flex flex-col">
-              <span className="font-label-sm text-label-sm text-outline uppercase">
-                Micron Rating
-              </span>
-              <span className="font-headline-sm text-headline-sm text-primary">
-                {activeStage.micron}
-              </span>
+          <div className="wz-vortex-metrics">
+            <div className="wz-vortex-metric-box">
+              <span className="wz-vortex-metric-lbl">Micron Rating</span>
+              <span className="wz-vortex-metric-val">{activeStage.micron}</span>
             </div>
-            <div className="p-space-md rounded-xl bg-surface flex flex-col">
-              <span className="font-label-sm text-label-sm text-outline uppercase">
-                Efficiency Rate
-              </span>
-              <span className="font-headline-sm text-headline-sm text-secondary">
+            <div className="wz-vortex-metric-box">
+              <span className="wz-vortex-metric-lbl">Efficiency Rate</span>
+              <span className="wz-vortex-metric-val wz-vortex-metric-val-blue">
                 {activeStage.eff}
               </span>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-space-xs">
-            <span className="font-label-sm text-label-sm text-outline uppercase">
-              Certified Protocol:
-            </span>
-            <span className="font-label-md text-label-md text-primary">
-              {activeStage.cert}
-            </span>
+          <div className="wz-vortex-cert-row">
+            <span className="wz-vortex-metric-lbl">Certified Protocol:</span>
+            <span className="wz-vortex-cert-val">{activeStage.cert}</span>
           </div>
         </div>
       </div>

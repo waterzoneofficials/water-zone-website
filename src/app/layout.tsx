@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html lang="en" className="wz-html">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -28,11 +28,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
       </head>
-      <body className="bg-surface font-body-md text-body-md text-on-surface antialiased min-h-full flex flex-col">
+      <body className="wz-body">
         <Header />
-        <main className="w-full bg-surface min-h-screen flex-1">
-          {children}
-        </main>
+        <main className="wz-main">{children}</main>
         <Footer />
       </body>
     </html>

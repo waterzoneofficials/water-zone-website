@@ -48,7 +48,7 @@ const ROW_1_TESTIMONIALS: TestimonialCardItem[] = [
     id: "sarah-jenkins",
     avatar:
       "https://lh3.googleusercontent.com/aida-public/AB6AXuAEP0WJAxPIxXon-VrqtJFoSI0ls5J6zX6eIo6LttM1wU65ZXwmrOmbQlaU3aFizAbSxliiLwq1r4-7BBnDJ0EoHVgm411bZACfF3g8d1LmTW97rCZKwy3FS0ZormUIxu3dz8Apbr6B9lZ_NmD-_9ubTMGbUk9aFOzFG2cW5OKP531N1xO67MqlapTx9FReY7lyN1dqUDeQjvc18EkMEPu1FQwiIrl8zEpbrTvv6Io",
-    avatarBg: "bg-blue-100",
+    avatarBg: "wz-av-blue",
     name: "Sarah Jenkins",
     role: "Interior Architect • RS Puram",
     quote:
@@ -59,7 +59,7 @@ const ROW_1_TESTIMONIALS: TestimonialCardItem[] = [
     id: "david-k",
     avatar:
       "https://lh3.googleusercontent.com/aida-public/AB6AXuBJbjr4hdVw-Pjhxf7fTv73X5GSRJby-sMuGS_RkvnoH9hM5NEXr3gDAFGJ3jkAImk4l46sqdlixCtZ62_jS6UfHcpcpJSGTpa2urCOqKjXGLNxn8Wc4N3Fsk7HER8bg66dN5SUFx3hSIvl5AtLgRKGPaWNH73HlzsICHyLMuDZaQNH0fCQydXOPNkG6zKNJg8ZuckGlHcWZ6OzKU6A_TGS8jvy6_AP6NGLQSdjYXY",
-    avatarBg: "bg-emerald-100",
+    avatarBg: "wz-av-emerald",
     name: "Karthik Natarajan",
     role: "Homeowner • Race Course",
     quote:
@@ -70,7 +70,7 @@ const ROW_1_TESTIMONIALS: TestimonialCardItem[] = [
     id: "antonio-rossi",
     avatar:
       "https://lh3.googleusercontent.com/aida-public/AB6AXuBJO5SLux4R_MvWAv7-53HXvPiJuQyudfafOW2GQA9QK42D-A629dt8D10HyIHHTuk6PZwHDiguedlCF62zVGnkJhjWEUymC8gaheFy3O0QjvExk0iM_x0B3be8Y_Edbe6DCS8vHHnPRAaVP9Q4GVs9JPCoBTFXUaYesPVkgB45Eh_iTZiNAmEDCcxUa0TriwYZ1n4hNR2yHZhmrRBzNZ0Bp3Ekytu7zowYd1gAfxY",
-    avatarBg: "bg-sky-100",
+    avatarBg: "wz-av-sky",
     name: "Chef Antonio Rossi",
     role: "Specialty Roaster & Kitchen",
     quote:
@@ -81,7 +81,7 @@ const ROW_1_TESTIMONIALS: TestimonialCardItem[] = [
     id: "robert-miller",
     avatar:
       "https://lh3.googleusercontent.com/aida-public/AB6AXuBLhCa-Fk4A6SKg2QkrvOxfFSwt1IcF03rZpO8zo0ezGguGTxATbK9yLYLe6oX9WPJqXv_0zrGXS87mUhabi3gPCVI-KbgbCc7_qkH7dTo7XCdX54QmOLoZ2Hyi41Egwpc5vRkD2QICigHsROltOGlbiepSwDFlQq3_doYOHgl71_RDw_alIZVxhAv4j3qKzMkPr-3rIhWtbEcff5JSD5diVpB0W21E8SgR_tbih2U",
-    avatarBg: "bg-indigo-100",
+    avatarBg: "wz-av-indigo",
     name: "Dr. Robert Miller",
     role: "Pediatrician • Peelamedu",
     quote:
@@ -95,7 +95,7 @@ const ROW_2_TESTIMONIALS: TestimonialCardItem[] = [
     id: "lakshmi-priya",
     avatar:
       "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=160&auto=format&fit=crop",
-    avatarBg: "bg-rose-100",
+    avatarBg: "wz-av-rose",
     name: "Lakshmi Priya",
     role: "Villa Owner • Vadavalli",
     quote:
@@ -106,7 +106,7 @@ const ROW_2_TESTIMONIALS: TestimonialCardItem[] = [
     id: "arvind-senthil",
     avatar:
       "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=160&auto=format&fit=crop",
-    avatarBg: "bg-blue-100",
+    avatarBg: "wz-av-blue",
     name: "Arvind Senthil",
     role: "Plant Manager • Sulur",
     quote:
@@ -117,7 +117,7 @@ const ROW_2_TESTIMONIALS: TestimonialCardItem[] = [
     id: "meera-krishnan",
     avatar:
       "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=160&auto=format&fit=crop",
-    avatarBg: "bg-amber-100",
+    avatarBg: "wz-av-amber",
     name: "Meera Krishnan",
     role: "Resident • Saravanampatti",
     quote:
@@ -128,7 +128,7 @@ const ROW_2_TESTIMONIALS: TestimonialCardItem[] = [
     id: "prakash-raj",
     avatar:
       "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=160&auto=format&fit=crop",
-    avatarBg: "bg-teal-100",
+    avatarBg: "wz-av-teal",
     name: "Prakash Raj",
     role: "Café Founder • Tatabad",
     quote:
@@ -178,42 +178,33 @@ const VIDEO_TESTIMONIALS: VideoTestimonialItem[] = [
 
 function TestimonialMarqueeCard({ item }: { item: TestimonialCardItem }) {
   return (
-    <article className="w-[300px] sm:w-[350px] shrink-0 rounded-2xl bg-white p-5 sm:p-6 border border-slate-100 shadow-[0_8px_28px_rgba(2,49,141,0.06)] flex flex-col justify-between gap-4">
-      <div className="space-y-3.5">
+    <article className="wz-tcard">
+      <div className="wz-tcard-top">
         {/* Avatar + Name & Role */}
-        <div className="flex items-center gap-3.5">
-          <div
-            className={`w-11 h-11 rounded-full overflow-hidden shrink-0 p-0.5 ${item.avatarBg}`}
-          >
+        <div className="wz-tcard-user">
+          <div className={`wz-tcard-avatar-ring ${item.avatarBg}`}>
             <img
               src={item.avatar}
               alt={item.name}
-              className="w-full h-full rounded-full object-cover"
+              className="wz-tcard-avatar-img"
             />
           </div>
-          <div className="min-w-0">
-            <h3 className="text-sm sm:text-[15px] font-bold text-slate-900 truncate">
-              {item.name}
-            </h3>
-            <p className="text-[11px] sm:text-xs text-slate-500 font-medium truncate">
-              {item.role}
-            </p>
+          <div className="wz-tcard-user-meta">
+            <h3 className="wz-tcard-name">{item.name}</h3>
+            <p className="wz-tcard-role">{item.role}</p>
           </div>
         </div>
 
         {/* Review Copy */}
-        <p className="text-xs sm:text-[13px] text-slate-600 leading-relaxed line-clamp-3">
-          {item.quote}
-        </p>
+        <p className="wz-tcard-quote">{item.quote}</p>
       </div>
 
       {/* 5 Star Rating Row */}
-      <div className="flex items-center gap-0.5 text-amber-400 pt-1">
+      <div className="wz-tcard-stars">
         {[...Array(item.rating)].map((_, idx) => (
           <span
             key={idx}
-            className="material-symbols-outlined text-[16px]"
-            style={{ fontVariationSettings: "'FILL' 1" }}
+            className="material-symbols-outlined wz-ic-16 wz-ms-fill"
           >
             star
           </span>
@@ -282,39 +273,31 @@ export default function TestimonialsClient() {
              Row 1: Auto-slides Left -> Right
              Row 2: Auto-slides Right -> Left
           ═══════════════════════════════════════════ */}
-      <section className="relative w-full py-14 sm:py-18 overflow-hidden bg-gradient-to-b from-[#f4f8ff] via-white to-[#f4f8ff] border-y border-slate-200/70">
+      <section className="wz-marquee-sec">
         {/* Soft Atmospheric Radial Glows behind cards */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 left-1/4 -translate-y-1/2 w-[420px] h-[320px] rounded-full bg-blue-200/35 blur-[90px]"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/2 right-1/4 -translate-y-1/2 w-[420px] h-[320px] rounded-full bg-amber-100/45 blur-[90px]"
-        />
+        <div aria-hidden="true" className="wz-marquee-glow-l" />
+        <div aria-hidden="true" className="wz-marquee-glow-r" />
 
-        <div className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10 mb-10 text-center relative z-10">
-          <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-primary-blue block mb-1.5">
+        <div className="wz-marquee-head">
+          <span className="wz-pdetail-related-kicker">
             Real Customer Records
           </span>
-          <h2 className="text-2xl sm:text-4xl font-bold text-[#041436] tracking-tight">
-            Life Before &amp; After Water Zone
-          </h2>
+          <h2 className="wz-marquee-h2">Life Before &amp; After Water Zone</h2>
         </div>
 
         {/* Full-bleed Counter-Sliding Rows with soft edge fade */}
-        <div className="relative z-10 space-y-5 sm:space-y-6">
+        <div className="wz-marquee-rows">
           {/* Row 1: Left -> Right Auto-Slide */}
-          <div className="group relative overflow-hidden">
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-24 bg-gradient-to-r from-[#f4f8ff] to-transparent z-10" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-24 bg-gradient-to-l from-[#f4f8ff] to-transparent z-10" />
-            <div className="flex w-max animate-wz-marquee-ltr group-hover:[animation-play-state:paused]">
-              <div className="flex shrink-0 gap-5 pr-5">
+          <div className="wz-marquee-row-box">
+            <div className="wz-marquee-fade-l" />
+            <div className="wz-marquee-fade-r" />
+            <div className="wz-marquee-track-ltr">
+              <div className="wz-marquee-half">
                 {ROW_1_TESTIMONIALS.map((item) => (
                   <TestimonialMarqueeCard key={`r1-a-${item.id}`} item={item} />
                 ))}
               </div>
-              <div className="flex shrink-0 gap-5 pr-5" aria-hidden="true">
+              <div className="wz-marquee-half" aria-hidden="true">
                 {ROW_1_TESTIMONIALS.map((item) => (
                   <TestimonialMarqueeCard key={`r1-b-${item.id}`} item={item} />
                 ))}
@@ -323,16 +306,16 @@ export default function TestimonialsClient() {
           </div>
 
           {/* Row 2: Right -> Left Auto-Slide */}
-          <div className="group relative overflow-hidden">
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-10 sm:w-24 bg-gradient-to-r from-[#f4f8ff] to-transparent z-10" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-10 sm:w-24 bg-gradient-to-l from-[#f4f8ff] to-transparent z-10" />
-            <div className="flex w-max animate-wz-marquee-rtl group-hover:[animation-play-state:paused]">
-              <div className="flex shrink-0 gap-5 pr-5">
+          <div className="wz-marquee-row-box">
+            <div className="wz-marquee-fade-l" />
+            <div className="wz-marquee-fade-r" />
+            <div className="wz-marquee-track-rtl">
+              <div className="wz-marquee-half">
                 {ROW_2_TESTIMONIALS.map((item) => (
                   <TestimonialMarqueeCard key={`r2-a-${item.id}`} item={item} />
                 ))}
               </div>
-              <div className="flex shrink-0 gap-5 pr-5" aria-hidden="true">
+              <div className="wz-marquee-half" aria-hidden="true">
                 {ROW_2_TESTIMONIALS.map((item) => (
                   <TestimonialMarqueeCard key={`r2-b-${item.id}`} item={item} />
                 ))}
@@ -345,34 +328,29 @@ export default function TestimonialsClient() {
       {/* ═══════════════════════════════════════════
           2. VIDEO TESTIMONIALS — PORTRAIT CARDS (Video Name + Video URL)
           ═══════════════════════════════════════════ */}
-      <section className="w-full bg-white py-14 sm:py-18 border-b border-slate-200/80">
-        <div className="max-w-[1320px] mx-auto px-4 md:px-6 lg:px-10">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#041436] tracking-tight mb-8">
-            Hear what our customers are saying
-          </h2>
+      <section className="wz-vtest-sec">
+        <div className="wz-container-1320">
+          <h2 className="wz-vtest-h2">Hear what our customers are saying</h2>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="wz-vtest-grid">
             {VIDEO_TESTIMONIALS.map((video) => (
-              <div key={video.id} className="flex flex-col">
+              <div key={video.id} className="wz-vtest-item">
                 <button
                   type="button"
                   onClick={() => setActiveVideo(video)}
-                  className="group relative rounded-2xl overflow-hidden aspect-[3/4] bg-slate-900 shadow-md hover:shadow-xl transition-all duration-300 cursor-pointer text-left"
+                  className="wz-vtest-thumb-btn"
                 >
                   <img
                     src={video.thumbnail}
                     alt={video.videoName}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="wz-vtest-img"
                   />
-                  <div className="absolute inset-0 bg-black/15 group-hover:bg-black/25 transition-colors" />
+                  <div className="wz-vtest-scrim" />
 
                   {/* Center Translucent Frosted Play Button */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="w-14 h-14 rounded-full bg-white/70 backdrop-blur-md flex items-center justify-center text-[#041436] shadow-lg group-hover:scale-110 group-hover:bg-white transition-all">
-                      <span
-                        className="material-symbols-outlined text-3xl translate-x-0.5"
-                        style={{ fontVariationSettings: "'FILL' 1" }}
-                      >
+                  <div className="wz-vtest-play-wrap">
+                    <div className="wz-vtest-play-circle">
+                      <span className="material-symbols-outlined wz-ic-30 wz-vtest-play-icon wz-ms-fill">
                         play_arrow
                       </span>
                     </div>
@@ -380,20 +358,18 @@ export default function TestimonialsClient() {
                 </button>
 
                 {/* Avatar + Video Name Footer Row */}
-                <div className="mt-3 flex items-center justify-between gap-2.5 px-0.5">
+                <div className="wz-vtest-foot">
                   <button
                     type="button"
                     onClick={() => setActiveVideo(video)}
-                    className="flex items-center gap-2.5 min-w-0 text-left cursor-pointer group/name"
+                    className="wz-vtest-name-btn"
                   >
                     <img
                       src={video.avatar}
                       alt={video.videoName}
-                      className="w-7 h-7 rounded-full object-cover border border-slate-200 shrink-0"
+                      className="wz-vtest-avatar"
                     />
-                    <span className="text-xs sm:text-[13px] font-semibold text-slate-800 group-hover/name:text-primary-blue truncate transition-colors">
-                      {video.videoName}
-                    </span>
+                    <span className="wz-vtest-name">{video.videoName}</span>
                   </button>
 
                   <a
@@ -401,9 +377,9 @@ export default function TestimonialsClient() {
                     target="_blank"
                     rel="noopener noreferrer"
                     title={`Open ${video.videoName}`}
-                    className="text-slate-400 hover:text-primary-blue shrink-0 transition-colors"
+                    className="wz-vtest-ext"
                   >
-                    <span className="material-symbols-outlined text-[16px]">
+                    <span className="material-symbols-outlined wz-ic-16">
                       open_in_new
                     </span>
                   </a>
@@ -417,19 +393,19 @@ export default function TestimonialsClient() {
       {/* ═══════════════════════════════════════════
           3. REAL-TIME GOOGLE REVIEWS SECTION
           ═══════════════════════════════════════════ */}
-      <section className="w-full bg-[#f4f8ff] py-16">
-        <div className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10">
+      <section className="wz-grev-sec">
+        <div className="wz-container">
           {/* Header Bar */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div className="wz-grev-head">
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-blue-50 border border-blue-100 text-primary-blue text-[11px] font-bold uppercase tracking-widest mb-2.5">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+              <div className="wz-grev-feed-pill">
+                <span className="wz-grev-feed-dot" />
                 <span>Real-Time Google Places Feed</span>
               </div>
-              <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight flex items-center gap-3">
+              <h2 className="wz-grev-h2">
                 {/* Official Google G Emblem */}
                 <svg
-                  className="w-7 h-7 shrink-0"
+                  className="wz-grev-g-svg"
                   viewBox="0 0 24 24"
                   aria-hidden="true"
                 >
@@ -452,36 +428,34 @@ export default function TestimonialsClient() {
                 </svg>
                 <span>Live Google Customer Reviews</span>
               </h2>
-              <p className="text-sm sm:text-base text-slate-600 mt-1.5 max-w-2xl">
+              <p className="wz-grev-sub">
                 Synced directly from Google Places API using verified Place ID
                 records.
               </p>
             </div>
 
             {/* Live Rating Summary & Actions */}
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="wz-grev-actions">
               {googleData?.configured && !googleError && (
-                <div className="flex items-center gap-3 px-4 py-2 rounded-2xl bg-white border border-slate-200/80">
-                  <span className="text-xl font-bold text-slate-900">
+                <div className="wz-grev-summary-pill">
+                  <span className="wz-grev-summary-num">
                     {googleData.rating.toFixed(1)}
                   </span>
-                  <div className="flex items-center text-amber-400">
+                  <div className="wz-grev-summary-stars">
                     {[...Array(5)].map((_, idx) => (
                       <span
                         key={idx}
-                        className="material-symbols-outlined text-[16px]"
-                        style={{
-                          fontVariationSettings:
-                            idx < Math.round(googleData.rating)
-                              ? "'FILL' 1"
-                              : "'FILL' 0",
-                        }}
+                        className={`material-symbols-outlined wz-ic-16 ${
+                          idx < Math.round(googleData.rating)
+                            ? "wz-ms-fill"
+                            : "wz-ms-outline"
+                        }`}
                       >
                         star
                       </span>
                     ))}
                   </div>
-                  <span className="text-xs font-semibold text-slate-500">
+                  <span className="wz-grev-summary-cnt">
                     ({googleData.totalReviews.toLocaleString()} Google reviews)
                   </span>
                 </div>
@@ -496,11 +470,11 @@ export default function TestimonialsClient() {
                   )
                 }
                 disabled={googleLoading}
-                className="wz-btn-primary px-4 py-2.5 text-xs disabled:opacity-60"
+                className="wz-btn-primary wz-grev-btn"
               >
                 <span
-                  className={`material-symbols-outlined text-[16px] ${
-                    googleLoading ? "animate-spin" : ""
+                  className={`material-symbols-outlined wz-ic-16 ${
+                    googleLoading ? "wz-spin" : ""
                   }`}
                 >
                   refresh
@@ -511,9 +485,9 @@ export default function TestimonialsClient() {
               <button
                 type="button"
                 onClick={() => setShowConfigForm((prev) => !prev)}
-                className="wz-btn-outline px-4 py-2.5 text-xs"
+                className="wz-btn-outline wz-grev-btn"
               >
-                <span className="material-symbols-outlined text-[16px] text-primary-blue">
+                <span className="material-symbols-outlined wz-ic-16 wz-ic-primary">
                   key
                 </span>
                 <span>
@@ -526,10 +500,10 @@ export default function TestimonialsClient() {
                   href={googleData.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="wz-btn-outline px-4 py-2.5 text-xs"
+                  className="wz-btn-outline wz-grev-btn"
                 >
                   <span>View on Google</span>
-                  <span className="material-symbols-outlined text-[15px]">
+                  <span className="material-symbols-outlined wz-ic-15">
                     open_in_new
                   </span>
                 </a>
@@ -539,29 +513,27 @@ export default function TestimonialsClient() {
 
           {/* Optional Live Place ID + Google API Key Connection Bar */}
           {(showConfigForm || (googleData && !googleData.configured)) && (
-            <div className="mb-8 p-6 rounded-2xl bg-white border border-blue-200/80 shadow-xs">
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+            <div className="wz-grev-config-card">
+              <div className="wz-grev-config-head">
                 <div>
-                  <h3 className="text-base font-bold text-slate-900">
+                  <h3 className="wz-grev-config-h3">
                     Connect Google Place ID &amp; Places API Key
                   </h3>
-                  <p className="text-xs text-slate-600 mt-0.5">
+                  <p className="wz-grev-config-p">
                     Set{" "}
-                    <code className="px-1.5 py-0.5 rounded bg-slate-50 border border-slate-200 text-primary-blue">
-                      GOOGLE_PLACE_ID
-                    </code>{" "}
+                    <code className="wz-grev-code-badge">GOOGLE_PLACE_ID</code>{" "}
                     and{" "}
-                    <code className="px-1.5 py-0.5 rounded bg-slate-50 border border-slate-200 text-primary-blue">
+                    <code className="wz-grev-code-badge">
                       GOOGLE_PLACES_API_KEY
                     </code>{" "}
-                    in <code className="text-slate-800">.env.local</code>, or
-                    test live right here:
+                    in <code className="wz-grev-code-plain">.env.local</code>,
+                    or test live right here:
                   </p>
                 </div>
               </div>
 
               <form
-                className="grid grid-cols-1 md:grid-cols-12 gap-3"
+                className="wz-grev-config-form"
                 onSubmit={(e) => {
                   e.preventDefault();
                   fetchLiveGoogleReviews(customPlaceId, customApiKey);
@@ -573,7 +545,7 @@ export default function TestimonialsClient() {
                   value={customPlaceId}
                   onChange={(e) => setCustomPlaceId(e.target.value)}
                   placeholder="Google Place ID (e.g. ChIJ...)"
-                  className="md:col-span-4 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-primary-blue"
+                  className="wz-col-span-4 wz-grev-input"
                 />
                 <input
                   type="password"
@@ -581,12 +553,12 @@ export default function TestimonialsClient() {
                   value={customApiKey}
                   onChange={(e) => setCustomApiKey(e.target.value)}
                   placeholder="Google Places API Key (AIza...)"
-                  className="md:col-span-5 px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:outline-none focus:bg-white focus:border-primary-blue"
+                  className="wz-col-span-5 wz-grev-input"
                 />
                 <button
                   type="submit"
                   disabled={googleLoading}
-                  className="wz-btn-primary md:col-span-3 py-2.5 px-5 text-xs disabled:opacity-60"
+                  className="wz-btn-primary wz-col-span-3 wz-grev-submit"
                 >
                   Fetch Live Reviews
                 </button>
@@ -596,8 +568,8 @@ export default function TestimonialsClient() {
 
           {/* Error Banner */}
           {googleError && (
-            <div className="mb-8 p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs sm:text-sm font-medium flex items-center gap-2.5">
-              <span className="material-symbols-outlined text-lg shrink-0">
+            <div className="wz-grev-error">
+              <span className="material-symbols-outlined wz-ic-18 wz-shrink-0">
                 error
               </span>
               <span>Google Places API Error: {googleError}</span>
@@ -606,23 +578,20 @@ export default function TestimonialsClient() {
 
           {/* Loading Skeleton */}
           {googleLoading && (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="wz-grev-grid">
               {[...Array(3)].map((_, idx) => (
-                <div
-                  key={idx}
-                  className="p-6 rounded-2xl bg-white border border-slate-200/80 animate-pulse space-y-4"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-full bg-slate-200" />
-                    <div className="space-y-1.5 flex-1">
-                      <div className="h-3.5 bg-slate-200 rounded w-1/2" />
-                      <div className="h-2.5 bg-slate-200 rounded w-1/3" />
+                <div key={idx} className="wz-grev-skeleton">
+                  <div className="wz-skel-top">
+                    <div className="wz-skel-avatar" />
+                    <div className="wz-skel-meta">
+                      <div className="wz-skel-line wz-skel-w50" />
+                      <div className="wz-skel-line wz-skel-w33" />
                     </div>
                   </div>
-                  <div className="space-y-2">
-                    <div className="h-3 bg-slate-200 rounded w-full" />
-                    <div className="h-3 bg-slate-200 rounded w-5/6" />
-                    <div className="h-3 bg-slate-200 rounded w-2/3" />
+                  <div className="wz-skel-lines">
+                    <div className="wz-skel-line wz-skel-w100" />
+                    <div className="wz-skel-line wz-skel-w83" />
+                    <div className="wz-skel-line wz-skel-w66" />
                   </div>
                 </div>
               ))}
@@ -634,72 +603,63 @@ export default function TestimonialsClient() {
             googleData?.configured &&
             googleData.reviews.length > 0 && (
               <>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="wz-grev-grid">
                   {googleData.reviews.map((rev) => (
-                    <article
-                      key={rev.id}
-                      className="flex flex-col justify-between p-6 rounded-2xl bg-white border border-slate-200/80 hover:border-primary-blue/40 hover:shadow-lg transition-all"
-                    >
-                      <div className="space-y-3.5">
-                        <div className="flex items-center justify-between gap-3">
-                          <div className="flex items-center gap-3 min-w-0">
+                    <article key={rev.id} className="wz-grev-card">
+                      <div className="wz-grev-card-body">
+                        <div className="wz-grev-card-head">
+                          <div className="wz-grev-user">
                             {rev.authorPhoto ? (
                               <img
                                 src={rev.authorPhoto}
                                 alt={rev.authorName}
-                                className="w-11 h-11 rounded-full object-cover border border-white shadow-xs shrink-0"
+                                className="wz-grev-user-photo"
                                 referrerPolicy="no-referrer"
                               />
                             ) : (
-                              <div className="w-11 h-11 rounded-full bg-primary-blue text-white flex items-center justify-center font-bold text-sm shrink-0">
+                              <div className="wz-grev-user-init">
                                 {rev.authorName.charAt(0).toUpperCase()}
                               </div>
                             )}
-                            <div className="min-w-0">
-                              <h4 className="text-sm font-bold text-slate-900 truncate">
+                            <div className="wz-dt-av-meta">
+                              <h4 className="wz-grev-user-name">
                                 {rev.authorName}
                               </h4>
-                              <span className="text-[11px] text-slate-500 font-medium block">
+                              <span className="wz-grev-user-time">
                                 {rev.relativeTime}
                               </span>
                             </div>
                           </div>
 
-                          <span className="px-2.5 py-1 rounded-full bg-slate-50 border border-slate-200 text-[10px] font-bold text-slate-600 shrink-0">
-                            Google
-                          </span>
+                          <span className="wz-grev-source-pill">Google</span>
                         </div>
 
-                        <div className="flex items-center gap-0.5 text-amber-400">
+                        <div className="wz-grev-stars">
                           {[...Array(5)].map((_, i) => (
                             <span
                               key={i}
-                              className="material-symbols-outlined text-[17px]"
-                              style={{
-                                fontVariationSettings:
-                                  i < rev.rating ? "'FILL' 1" : "'FILL' 0",
-                              }}
+                              className={`material-symbols-outlined wz-ic-17 ${
+                                i < rev.rating ? "wz-ms-fill" : "wz-ms-outline"
+                              }`}
                             >
                               star
                             </span>
                           ))}
                         </div>
 
-                        <p className="text-sm text-slate-700 leading-relaxed line-clamp-5">
-                          {rev.text}
-                        </p>
+                        <p className="wz-grev-text">{rev.text}</p>
                       </div>
 
                       {rev.authorUrl && (
-                        <div className="pt-4 mt-4 border-t border-slate-100">
+                        <div className="wz-grev-card-foot">
                           <a
                             href={rev.authorUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-xs font-bold text-primary-blue hover:underline inline-flex items-center gap-1"
+                            className="wz-grev-card-link"
                           >
                             <span>View Review on Google</span>
-                            <span className="material-symbols-outlined text-[14px]">
+                            <span className="material-symbols-outlined wz-ic-14">
                               arrow_outward
                             </span>
                           </a>
@@ -709,12 +669,8 @@ export default function TestimonialsClient() {
                   ))}
                 </div>
 
-                <p className="mt-5 text-[11px] text-slate-400 font-medium text-right">
-                  Place:{" "}
-                  <strong className="text-slate-600">
-                    {googleData.placeName}
-                  </strong>{" "}
-                  • Last synced:{" "}
+                <p className="wz-grev-sync-meta">
+                  Place: <strong>{googleData.placeName}</strong> • Last synced:{" "}
                   {new Date(googleData.fetchedAt).toLocaleString()}
                 </p>
               </>
@@ -724,7 +680,7 @@ export default function TestimonialsClient() {
             googleData?.configured &&
             !googleError &&
             googleData.reviews.length === 0 && (
-              <div className="p-8 rounded-2xl bg-white border border-slate-200 text-center text-sm text-slate-600">
+              <div className="wz-grev-empty">
                 Connected to <strong>{googleData.placeName}</strong>, no public
                 Google reviews were returned for this Place ID yet.
               </div>
@@ -735,21 +691,21 @@ export default function TestimonialsClient() {
       {/* Video Player Modal */}
       {activeVideo && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md"
+          className="wz-vtest-modal-backdrop"
           onClick={() => setActiveVideo(null)}
         >
           <div
-            className="relative w-full max-w-3xl bg-white rounded-2xl overflow-hidden shadow-2xl border border-slate-200"
+            className="wz-vtest-modal-card"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-5 py-4 bg-[#041436] text-white flex items-center justify-between gap-4">
-              <div className="flex items-center gap-2.5 min-w-0">
+            <div className="wz-vtest-modal-head">
+              <div className="wz-vtest-modal-left">
                 <img
                   src={activeVideo.avatar}
                   alt={activeVideo.videoName}
-                  className="w-7 h-7 rounded-full object-cover border border-white/25 shrink-0"
+                  className="wz-vtest-modal-av"
                 />
-                <h3 className="text-sm sm:text-base font-bold truncate">
+                <h3 className="wz-vtest-modal-title">
                   {activeVideo.videoName}
                 </h3>
               </div>
@@ -757,19 +713,19 @@ export default function TestimonialsClient() {
                 type="button"
                 aria-label="Close video modal"
                 onClick={() => setActiveVideo(null)}
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                className="wz-vtest-modal-close"
               >
-                <span className="material-symbols-outlined text-[18px]">
+                <span className="material-symbols-outlined wz-ic-18">
                   close
                 </span>
               </button>
             </div>
 
-            <div className="relative aspect-video w-full bg-black">
+            <div className="wz-vmodal-player">
               <iframe
                 src={activeVideo.videoUrl}
                 title={activeVideo.videoName}
-                className="w-full h-full border-0"
+                className="wz-vmodal-iframe"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
               />

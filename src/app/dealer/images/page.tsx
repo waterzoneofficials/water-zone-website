@@ -7,10 +7,10 @@ import { DEALER_IMAGES_DATA, type DealerImageItem } from "../dealerData";
 import { deleteStoredImage, getStoredImages } from "./imageStorage";
 
 const CATEGORY_BADGE_MAP: Record<DealerImageItem["category"], string> = {
-  Installations: "bg-blue-50 text-blue-700",
-  Products: "bg-emerald-50 text-emerald-700",
-  Spares: "bg-amber-50 text-amber-700",
-  Certificates: "bg-purple-50 text-purple-700",
+  Installations: "df-pill-blue",
+  Products: "df-pill-emerald",
+  Spares: "df-pill-amber",
+  Certificates: "df-pill-purple",
 };
 
 export default function DealerImagesPage() {
@@ -66,26 +66,26 @@ export default function DealerImagesPage() {
       key: "sno",
       header: "S.No",
       align: "center",
-      className: "text-slate-500 font-medium w-16",
-      headerClassName: "w-16",
+      className: "df-col-sno",
+      headerClassName: "df-col-sno",
       render: (_row, index) => index + 1,
     },
     {
       key: "actions",
       header: "Actions",
       align: "center",
-      className: "w-28",
-      headerClassName: "w-28",
+      className: "df-col-actions",
+      headerClassName: "df-col-actions",
       render: (img) => (
-        <div className="inline-flex items-center justify-center gap-1.5">
+        <div className="df-table-actions">
           <button
             type="button"
             title="Preview Image"
             aria-label={`Preview ${img.title}`}
             onClick={() => setSelectedImage(img)}
-            className="w-7 h-7 rounded-lg inline-flex items-center justify-center bg-sky-50/90 border border-sky-200/80 text-sky-600 hover:bg-sky-600 hover:text-white hover:border-sky-600 shadow-2xs transition-all duration-150 cursor-pointer"
+            className="df-action-btn df-action-view"
           >
-            <span className="material-symbols-outlined text-[14px]! leading-none">
+            <span className="material-symbols-outlined df-ic-14">
               visibility
             </span>
           </button>
@@ -94,11 +94,9 @@ export default function DealerImagesPage() {
             href={`/dealer/images/new?id=${encodeURIComponent(img.id)}`}
             title="Edit Asset"
             aria-label={`Edit ${img.title}`}
-            className="w-7 h-7 rounded-lg inline-flex items-center justify-center bg-blue-50/90 border border-blue-200/80 text-primary-blue hover:bg-primary-blue hover:text-white hover:border-primary-blue shadow-2xs transition-all duration-150"
+            className="df-action-btn df-action-edit"
           >
-            <span className="material-symbols-outlined text-[14px]! leading-none">
-              edit
-            </span>
+            <span className="material-symbols-outlined df-ic-14">edit</span>
           </Link>
 
           <button
@@ -106,11 +104,9 @@ export default function DealerImagesPage() {
             title="Delete Asset"
             aria-label={`Delete ${img.title}`}
             onClick={() => handleDelete(img)}
-            className="w-7 h-7 rounded-lg inline-flex items-center justify-center bg-rose-50/90 border border-rose-200/80 text-rose-500 hover:bg-rose-500 hover:text-white hover:border-rose-500 shadow-2xs transition-all duration-150 cursor-pointer"
+            className="df-action-btn df-action-delete"
           >
-            <span className="material-symbols-outlined text-[14px]! leading-none">
-              delete
-            </span>
+            <span className="material-symbols-outlined df-ic-14">delete</span>
           </button>
         </div>
       ),
@@ -119,11 +115,11 @@ export default function DealerImagesPage() {
       key: "asset",
       header: "Asset Title",
       render: (img) => (
-        <div className="flex items-center gap-3.5">
+        <div className="df-media-row">
           <button
             type="button"
             onClick={() => setSelectedImage(img)}
-            className="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200/70 p-1 flex items-center justify-center shrink-0 overflow-hidden cursor-pointer hover:border-primary-blue/50 transition-colors"
+            className="df-media-thumb-btn"
           >
             <img
               src={img.imageUrl}
@@ -131,14 +127,12 @@ export default function DealerImagesPage() {
               onError={(e) => {
                 e.currentTarget.src = "/water-zone.png";
               }}
-              className="max-w-full max-h-full object-contain"
+              className="df-media-thumb-img"
             />
           </button>
-          <div className="min-w-0">
-            <span className="font-semibold text-slate-900 block">
-              {img.title}
-            </span>
-            <span className="text-xs text-slate-400">{img.id}</span>
+          <div className="df-media-meta">
+            <span className="df-media-title">{img.title}</span>
+            <span className="df-media-id">{img.id}</span>
           </div>
         </div>
       ),
@@ -149,8 +143,8 @@ export default function DealerImagesPage() {
       align: "center",
       render: (img) => (
         <span
-          className={`inline-flex items-center justify-center px-3.5 py-1 rounded-full text-xs font-semibold ${
-            CATEGORY_BADGE_MAP[img.category] || "bg-slate-100 text-slate-700"
+          className={`df-pill ${
+            CATEGORY_BADGE_MAP[img.category] || "df-pill-slate"
           }`}
         >
           {img.category}
@@ -160,13 +154,13 @@ export default function DealerImagesPage() {
     {
       key: "location",
       header: "Location",
-      className: "text-slate-600",
+      className: "df-cell-muted",
       render: (img) => img.location,
     },
     {
       key: "date",
       header: "Upload Date",
-      className: "text-slate-600",
+      className: "df-cell-muted",
       render: (img) => img.date,
     },
   ];
@@ -176,42 +170,37 @@ export default function DealerImagesPage() {
       label: "Total Media Assets",
       value: totalCount,
       icon: "photo_library",
-      iconWrap: "bg-blue-50 text-blue-600",
+      iconWrap: "df-tone-blue",
     },
     {
       label: "Installations",
       value: installationCount,
       icon: "engineering",
-      iconWrap: "bg-emerald-50 text-emerald-600",
+      iconWrap: "df-tone-emerald",
     },
     {
       label: "Products & Spares",
       value: productSpareCount,
       icon: "inventory_2",
-      iconWrap: "bg-amber-50 text-amber-600",
+      iconWrap: "df-tone-amber",
     },
     {
       label: "Certificates",
       value: certCount,
       icon: "verified",
-      iconWrap: "bg-rose-50 text-rose-500",
+      iconWrap: "df-tone-rose",
     },
   ];
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto">
-      {/* Header & Upload Image Button */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200/70 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
+    <div className="df-page">
+      <div className="df-header-card">
         <div>
-          <div className="flex items-center gap-2.5 flex-wrap">
-            <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
-              Product &amp; Installation Media
-            </h1>
-            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-50 text-primary-blue">
-              Verified Assets
-            </span>
+          <div className="df-header-title-row">
+            <h1 className="df-header-title">Product &amp; Installation Media</h1>
+            <span className="df-header-badge">Verified Assets</span>
           </div>
-          <p className="text-sm text-slate-500 mt-0.5">
+          <p className="df-header-subtitle">
             Field engineer installation records, purifier showroom shots, spare
             components, and authorized certificates.
           </p>
@@ -219,53 +208,42 @@ export default function DealerImagesPage() {
 
         <Link
           href="/dealer/images/new"
-          className="wz-btn-primary px-4 py-2.5 text-sm inline-flex items-center gap-1.5 self-start sm:self-auto"
+          className="df-btn-primary df-btn-header-action"
         >
-          <span className="material-symbols-outlined text-[18px]">
+          <span className="material-symbols-outlined df-ic-18">
             cloud_upload
           </span>
           <span>Upload Image</span>
         </Link>
       </div>
 
-      {/* 4 Summary Metric Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      <div className="df-stats-grid">
         {SUMMARY_CARDS.map((card) => (
-          <div
-            key={card.label}
-            className="bg-white rounded-2xl border border-slate-200/70 shadow-[0_2px_12px_rgba(15,23,42,0.03)] p-5 flex flex-col justify-between gap-4"
-          >
-            <div
-              className={`w-10 h-10 rounded-xl flex items-center justify-center ${card.iconWrap}`}
-            >
-              <span className="material-symbols-outlined text-[21px]">
+          <div key={card.label} className="df-stat-card">
+            <div className={`df-stat-icon ${card.iconWrap}`}>
+              <span className="material-symbols-outlined df-ic-21">
                 {card.icon}
               </span>
             </div>
 
             <div>
-              <p className="text-xs font-medium text-slate-500">{card.label}</p>
-              <p className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1">
-                {card.value}
-              </p>
+              <p className="df-stat-label">{card.label}</p>
+              <p className="df-stat-value">{card.value}</p>
             </div>
           </div>
         ))}
       </div>
 
-      {/* Category Filter Pills & Search */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs font-semibold">
+      <div className="df-toolbar">
+        <div className="df-filter-tabs">
           {["All", "Installations", "Products", "Spares", "Certificates"].map(
             (cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-xl transition-all cursor-pointer whitespace-nowrap ${
-                  activeCategory === cat
-                    ? "bg-primary-blue text-white shadow-xs"
-                    : "bg-white text-slate-600 hover:bg-slate-50 border border-slate-200"
+                className={`df-filter-tab ${
+                  activeCategory === cat ? "df-filter-tab-active" : ""
                 }`}
               >
                 {cat}
@@ -274,8 +252,8 @@ export default function DealerImagesPage() {
           )}
         </div>
 
-        <div className="relative w-full sm:w-72">
-          <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base">
+        <div className="df-search-wrap">
+          <span className="material-symbols-outlined df-search-icon">
             search
           </span>
           <input
@@ -283,12 +261,11 @@ export default function DealerImagesPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search asset title, location..."
-            className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-primary-blue focus:ring-2 focus:ring-blue-500/15 shadow-2xs"
+            className="df-search-input"
           />
         </div>
       </div>
 
-      {/* Global Reusable DataTable */}
       <DataTable
         data={filteredImages}
         columns={columns}
@@ -298,62 +275,59 @@ export default function DealerImagesPage() {
         emptyDescription="Upload a new image or adjust your category filter."
       />
 
-      {/* Preview Modal */}
       {selectedImage && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4"
+          className="df-modal-backdrop"
           onClick={() => setSelectedImage(null)}
         >
           <div
-            className="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-6 shadow-2xl space-y-4 relative"
+            className="df-modal-preview-card"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h3 className="text-base font-bold text-slate-900">
-                  {selectedImage.title}
-                </h3>
-                <span className="text-xs text-slate-500">
-                  {selectedImage.location} • {selectedImage.date}
-                </span>
-              </div>
+            <div className="df-preview-stage">
               <button
                 type="button"
                 onClick={() => setSelectedImage(null)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+                className="df-preview-close"
               >
-                <span className="material-symbols-outlined text-xl">close</span>
+                <span className="material-symbols-outlined df-ic-20">close</span>
               </button>
-            </div>
-
-            <div className="h-72 w-full flex items-center justify-center p-4 bg-slate-50 rounded-xl border border-slate-100">
               <img
                 src={selectedImage.imageUrl}
                 alt={selectedImage.title}
                 onError={(e) => {
                   e.currentTarget.src = "/water-zone.png";
                 }}
-                className="max-h-full max-w-full object-contain"
+                className="df-preview-img"
               />
             </div>
 
-            <div className="flex items-center justify-between pt-2">
-              <span
-                className={`px-3 py-1 rounded-full text-xs font-semibold ${
-                  CATEGORY_BADGE_MAP[selectedImage.category] ||
-                  "bg-slate-100 text-slate-700"
-                }`}
-              >
-                {selectedImage.category}
-              </span>
-              <div className="flex items-center gap-2">
+            <div className="df-preview-footer">
+              <div>
+                <div className="df-preview-badge-wrap">
+                  <span
+                    className={`df-pill-sm ${
+                      CATEGORY_BADGE_MAP[selectedImage.category] ||
+                      "df-pill-slate"
+                    }`}
+                  >
+                    {selectedImage.category}
+                  </span>
+                </div>
+                <h3 className="df-preview-title">{selectedImage.title}</h3>
+                <p className="df-preview-meta">
+                  {selectedImage.location} • {selectedImage.date}
+                </p>
+              </div>
+
+              <div className="df-preview-actions">
                 <Link
                   href={`/dealer/images/new?id=${encodeURIComponent(
                     selectedImage.id
                   )}`}
-                  className="wz-btn-outline px-4 py-2 text-xs inline-flex items-center gap-1.5"
+                  className="df-btn-outline df-btn-sm"
                 >
-                  <span className="material-symbols-outlined text-sm">
+                  <span className="material-symbols-outlined df-ic-15">
                     edit
                   </span>
                   Edit
@@ -361,7 +335,7 @@ export default function DealerImagesPage() {
                 <button
                   type="button"
                   onClick={() => setSelectedImage(null)}
-                  className="wz-btn-primary px-4 py-2 text-xs cursor-pointer"
+                  className="df-btn-primary df-btn-sm"
                 >
                   Close
                 </button>

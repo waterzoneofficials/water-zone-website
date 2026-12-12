@@ -2,137 +2,193 @@ import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About Us | Water Zone — Who We Are & Our Company",
+  title: "About Us | Water Zone — Delivering Better Water",
   description:
-    "Discover Water Zone in Coimbatore — our journey story, Mission and Vision, multi-manufacturer RO engineering, turnkey solutions, and 24-hour doorstep service.",
+    "Water Zone in Coimbatore delivers reliable, efficient, and innovative water purification and treatment systems for residential, commercial, and industrial requirements.",
 };
 
-const JOURNEY_STEPS = [
+interface AboutSectionStep {
+  icon: string;
+  badgeTint: string;
+  title: string;
+  paragraphs: string[];
+  bullets?: { label: string; desc: string }[];
+  image: string;
+  alt: string;
+  isLocal: boolean;
+}
+
+const ABOUT_STEPS: AboutSectionStep[] = [
   {
     icon: "water_drop",
-    badgeTint: "bg-blue-50 text-primary-blue border-blue-100",
-    title: "From Humble Beginnings",
-    desc: "Founded in 2012 in Coimbatore with a focused workshop and a clear mission: bringing reliable reverse osmosis purification and honest TDS testing to local homes. Through word-of-mouth trust and disciplined engineering, Water Zone grew into a city-wide residential, commercial, and industrial partner.",
+    badgeTint: "wz-tint-blue",
+    title: "Who We Are",
+    paragraphs: [
+      "Water Zone specialises in the design, supply, installation and support of a comprehensive range of water purification and treatment systems.",
+      "Our product portfolio includes domestic and commercial RO water purifiers, industrial RO plants, UV water purifiers, water softeners, water conditioners, sewage treatment plants and effluent treatment plants.",
+      "We understand that every water source and application comes with different requirements. That's why we focus on understanding customer needs and recommending suitable treatment solutions that deliver dependable results.",
+    ],
     image: "/water-purifier-plant.jpg",
-    alt: "Water Zone RO water purifier and turnkey plant hardware",
+    alt: "Water Zone RO water purifiers and water treatment systems",
     isLocal: true,
   },
   {
-    icon: "verified",
-    badgeTint: "bg-sky-50 text-primary-blue border-sky-100",
-    title: "Milestones and Achievements",
-    desc: "Water Zone designs, supplies, and commissions robust RO systems paired with advanced pre-treatment and multimedia mixed-bed formulations. Across 3,465+ homes and 4,908+ completed water projects, every unit is verified for mineral balance and long-term reliability.",
-    image:
-      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=900&auto=format&fit=crop",
-    alt: "Water Zone certified engineering and TDS calibration inspection",
-    isLocal: false,
-  },
-  {
     icon: "precision_manufacturing",
-    badgeTint: "bg-blue-50 text-primary-blue border-blue-100",
-    title: "Innovation and Growth",
-    desc: "Unlike single-franchise dealers, Water Zone partners independently with multiple leading membrane and component manufacturers. As filtration science advances, we integrate next-generation UV-C, copper-alkaline, and high-recovery modules immediately—without franchise lock-in.",
+    badgeTint: "wz-tint-sky",
+    title: "What We Do",
+    paragraphs: [
+      "We provide end-to-end water treatment solutions for homes, businesses, institutions and industries. Our solutions cover:",
+    ],
+    bullets: [
+      {
+        label: "Residential Water Purification",
+        desc: "Advanced RO, UV and other purification systems for everyday drinking water needs.",
+      },
+      {
+        label: "Commercial Water Treatment",
+        desc: "Reliable purification systems for offices, hotels, restaurants and commercial establishments.",
+      },
+      {
+        label: "Industrial RO Plants",
+        desc: "Customised water purification systems designed for industrial applications and varying water requirements.",
+      },
+      {
+        label: "Water Softening & Conditioning",
+        desc: "Solutions to address hardness and other water quality concerns.",
+      },
+      {
+        label: "Wastewater Treatment",
+        desc: "Sewage and effluent treatment solutions that support responsible water management.",
+      },
+      {
+        label: "Water Management Solutions",
+        desc: "Specialised systems including rainwater harvesting and demineralisation.",
+      },
+    ],
     image:
       "https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?q=80&w=900&auto=format&fit=crop",
-    alt: "Commercial water treatment plant piping and installation engineering",
+    alt: "Commercial and industrial water treatment systems",
     isLocal: false,
   },
   {
-    icon: "apartment",
-    badgeTint: "bg-indigo-50 text-primary-blue border-indigo-100",
-    title: "Residential & Industrial Reach",
-    desc: "Water Zone operates as a single-window technical hub delivering design, supply, commissioning, and chemicals across Residential, Commercial, Processing, Food, Pharma, Chemical, and Packaged Drinking Water sectors throughout Coimbatore.",
+    icon: "verified",
+    badgeTint: "wz-tint-indigo",
+    title: "Our Commitment to Quality",
+    paragraphs: [
+      "Quality is at the centre of everything we do. We focus on providing dependable products, appropriate treatment technologies and professional installation practices.",
+      "From product selection to system implementation, we aim to maintain consistent standards and deliver solutions that meet the specific requirements of every customer.",
+    ],
     image:
-      "https://images.unsplash.com/photo-1584774347714-a95796df993d?q=80&w=900&auto=format&fit=crop",
-    alt: "Pure mineralized drinking water for homes, cafes, and facilities",
+      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=900&auto=format&fit=crop",
+    alt: "Water Zone quality standards and installation inspection",
     isLocal: false,
   },
   {
     icon: "support_agent",
-    badgeTint: "bg-blue-50 text-primary-blue border-blue-100",
-    title: "Looking Ahead — 24-Hour Care",
-    desc: "Our promise remains anchored in rapid after-sales care: a 24-hour guaranteed turnaround time for doorstep service, well-stocked OEM branch centers, and sustainable filtration architecture empowering plastic-free hydration.",
+    badgeTint: "wz-tint-blue",
+    title: "Customer Support & After-Sales Service",
+    paragraphs: [
+      "Our relationship with customers does not end with installation.",
+      "We believe that reliable after-sales support is just as important as the product itself. Our trained service team is committed to providing installation assistance, maintenance support, troubleshooting and timely service to help keep water treatment systems operating efficiently.",
+      "Customer satisfaction remains one of our primary priorities.",
+    ],
     image:
       "https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=80&w=900&auto=format&fit=crop",
-    alt: "Crystal clear pure drinking water recovery and future outlook",
+    alt: "Clean treated water and dedicated after-sales service",
     isLocal: false,
   },
 ];
 
-const TEAM_DIVISIONS = [
+const WHY_CHOOSE_ITEMS = [
   {
-    title: "Field Installation Engineers",
-    role: "Turnkey Commissioning & Plumbing",
-    image:
-      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=900&auto=format&fit=crop",
-    alt: "Water Zone field installation engineering team",
+    icon: "inventory_2",
+    text: "Comprehensive range of water purification and treatment solutions.",
   },
   {
-    title: "OEM Service Specialists",
-    role: "Genuine Membranes & Well-Stocked Centers",
-    image: "/water-purifier-plant.jpg",
-    alt: "Water Zone OEM purifier spare assemblies and RO hardware",
+    icon: "domain",
+    text: "Solutions for residential, commercial and industrial applications.",
   },
   {
-    title: "24-Hour Doorstep Care Desk",
-    role: "TDS Diagnostics & Scheduled AMC",
-    image:
-      "https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?q=80&w=900&auto=format&fit=crop",
-    alt: "Water Zone rapid industrial and residential maintenance team",
+    icon: "tune",
+    text: "Customised systems based on water quality and customer requirements.",
+  },
+  {
+    icon: "verified",
+    text: "Focus on product quality and reliable performance.",
+  },
+  {
+    icon: "engineering",
+    text: "Professional installation and technical support.",
+  },
+  {
+    icon: "support_agent",
+    text: "Dedicated after-sales service and customer assistance.",
   },
 ];
 
 export default function AboutUsPage() {
   return (
-    <div className="flex flex-col w-full bg-white text-neutral-900">
+    <div className="wz-page-col-white">
       {/* ═══════════════════════════════════════════
           1. CENTERED HERO TITLE & WIDE BANNER IMAGE
           ═══════════════════════════════════════════ */}
-      <section className="w-full bg-white pt-10 pb-12 sm:pt-14 sm:pb-16">
-        <div className="max-w-[1200px] mx-auto px-4 md:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto space-y-4">
-            <span className="inline-block text-xs font-semibold uppercase tracking-[0.16em] text-primary-blue">
+      <section className="wz-about-hero">
+        <div className="wz-container-1200">
+          <div className="wz-about-hero-head">
+            <span className="wz-about-eyebrow">
               About Water Zone • Coimbatore
             </span>
 
-            <h1 className="text-3xl sm:text-5xl lg:text-[48px] font-bold text-neutral-900 tracking-tight leading-[1.15]">
-              Discover Water Zone –{" "}
-              <span className="block text-primary-blue mt-1">
-                Where Purity Meets Engineering
+            <h1 className="wz-about-h1">
+              Delivering Better Water.{" "}
+              <span className="wz-about-h1-sub">
+                Building a Healthier Tomorrow.
               </span>
             </h1>
 
-            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed max-w-2xl mx-auto">
-              Trusted since 2012 for residential, commercial, and industrial RO
-              purification systems, turnkey water plants, and 24-hour doorstep
-              care across Coimbatore.
-            </p>
+            <div className="wz-about-intro-stack">
+              <p className="wz-about-intro">
+                At Water Zone, we believe that access to clean and safe water is
+                essential for a healthier life and a sustainable future. We are a
+                water purification and treatment solutions provider based in
+                Coimbatore, committed to delivering reliable, efficient and
+                innovative water treatment systems for residential, commercial and
+                industrial requirements.
+              </p>
+              <p className="wz-about-intro">
+                With expertise across water purification technologies, we offer
+                solutions designed to address different water quality challenges.
+                From everyday drinking water purification to large-scale
+                industrial water treatment, our focus is on delivering solutions
+                that combine quality, performance and long-term reliability.
+              </p>
+            </div>
           </div>
 
           {/* Wide Centered Showcase Image */}
-          <div className="mt-8 sm:mt-10 rounded-2xl sm:rounded-3xl overflow-hidden border border-neutral-200/80 shadow-[0_14px_40px_rgba(2,49,141,0.08)] bg-neutral-100">
-            <div className="relative h-[230px] sm:h-[360px] lg:h-[430px] w-full">
+          <div className="wz-about-banner-card">
+            <div className="wz-about-banner-frame">
               <img
-                src="https://images.unsplash.com/photo-1548839140-29a749e1bc4e?q=80&w=1400&auto=format&fit=crop"
-                alt="Fresh mineral-balanced drinking water by Water Zone"
-                className="w-full h-full object-cover"
+                src="https://ionexchangeglobal.com/images/footer-industrial-bg.jpg"
+                alt="Clean and safe drinking water by Water Zone"
+                className="wz-about-banner-img"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#041436]/55 via-transparent to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-8 sm:right-8 flex flex-wrap items-end justify-between gap-3 text-white">
+              <div className="wz-about-banner-scrim" />
+              <div className="wz-about-banner-overlay">
                 <div>
-                  <span className="text-[11px] font-semibold uppercase tracking-widest text-blue-200 block">
-                    Coimbatore&apos;s Pure Water Partner
+                  <span className="wz-about-banner-tag">
+                    Water Zone • Coimbatore
                   </span>
-                  <p className="text-sm sm:text-lg font-semibold">
-                    3,465+ Homes • 4,908+ Water Projects • 24-Hour Service SLA
+                  <p className="wz-about-banner-stats">
+                    Residential, Commercial &amp; Industrial Water Treatment Solutions
                   </p>
                 </div>
                 <Link
-                  href="/contact-us#schedule"
-                  className="wz-btn-primary px-5 py-2.5 text-xs sm:text-sm"
+                  href="/contact-us"
+                  className="wz-btn-primary wz-about-banner-cta"
                 >
-                  <span>Schedule Free Water Test</span>
-                  <span className="material-symbols-outlined text-[16px]">
+                  <span>Get in Touch</span>
+                  <span className="material-symbols-outlined wz-ic-16">
                     arrow_forward
                   </span>
                 </Link>
@@ -145,111 +201,97 @@ export default function AboutUsPage() {
       {/* ═══════════════════════════════════════════
           2. MISSION & VISION CARDS
           ═══════════════════════════════════════════ */}
-      <section className="w-full bg-[#F7F9FF] py-12 sm:py-16 border-y border-blue-100/80">
-        <div className="max-w-[1200px] mx-auto px-4 md:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10">
-            <span className="text-xs font-semibold text-primary-blue uppercase tracking-[0.16em] block mb-2">
-              Purpose &amp; Direction
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-bold text-neutral-900 tracking-tight">
-              Our Mission &amp; Our Vision
-            </h2>
-            <p className="text-sm sm:text-base text-neutral-600 mt-2.5">
-              Guided by engineering integrity, measurable water purity, and
-              long-term care for every household and facility we serve.
+      <section className="wz-mv-sec">
+        <div className="wz-container-1200">
+          <div className="wz-mv-head">
+            <span className="wz-eyebrow">Purpose &amp; Direction</span>
+            <h2 className="wz-mv-h2">Our Mission &amp; Our Vision</h2>
+            <p className="wz-mv-sub">
+              Delivering sustainable, efficient, and dependable water treatment
+              solutions tailored to every requirement.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+          <div className="wz-mv-grid">
             {/* Our Mission Card */}
-            <div className="rounded-3xl bg-white border border-neutral-200/90 p-7 sm:p-9 shadow-[0_8px_28px_rgba(2,49,141,0.05)] hover:shadow-[0_14px_36px_rgba(2,49,141,0.09)] transition-shadow flex flex-col justify-between">
+            <div className="wz-mv-card-mission">
               <div>
-                <div className="flex items-center justify-between mb-6">
-                  <div className="w-12 h-12 rounded-full bg-blue-50 border border-blue-100 text-primary-blue flex items-center justify-center">
-                    <span className="material-symbols-outlined text-[22px]">
+                <div className="wz-mv-top">
+                  <div className="wz-mv-icon-outline">
+                    <span className="material-symbols-outlined wz-ic-22">
                       flag
                     </span>
                   </div>
-                  <span className="text-xs font-semibold px-3.5 py-1 rounded-full bg-[#F7F9FF] text-primary-blue border border-blue-100">
-                    Mission Statement
-                  </span>
+                  <span className="wz-mv-pill-soft">Mission Statement</span>
                 </div>
 
-                <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mb-3">
-                  Our Mission
-                </h3>
-                <p className="text-sm sm:text-base text-neutral-600 leading-relaxed mb-6">
-                  To deliver reliable, high-precision Reverse Osmosis, UV-C
-                  sterilization, and water softening systems tailored to every
-                  home and industrial facility—backed by transparent TDS
-                  testing, genuine spare parts, and 24-hour doorstep service.
+                <h3 className="wz-mv-title">Our Mission</h3>
+                <p className="wz-mv-desc">
+                  To make quality water purification and treatment solutions
+                  accessible through reliable products, innovative technologies
+                  and customer-focused service.
                 </p>
 
-                <ul className="space-y-3 text-sm text-neutral-800 pt-5 border-t border-neutral-100">
-                  <li className="flex items-center gap-3">
-                    <span className="material-symbols-outlined text-[18px] text-primary-blue">
+                <ul className="wz-mv-list">
+                  <li className="wz-mv-li">
+                    <span className="material-symbols-outlined wz-ic-18 wz-ic-primary">
                       check_circle
                     </span>
-                    <span>Pure, mineral-balanced drinking water at every tap</span>
+                    <span>Reliable water purification &amp; treatment products</span>
                   </li>
-                  <li className="flex items-center gap-3">
-                    <span className="material-symbols-outlined text-[18px] text-primary-blue">
+                  <li className="wz-mv-li">
+                    <span className="material-symbols-outlined wz-ic-18 wz-ic-primary">
                       check_circle
                     </span>
-                    <span>Transparent pre- and post-installation TDS audits</span>
+                    <span>Innovative technologies for varied water qualities</span>
                   </li>
-                  <li className="flex items-center gap-3">
-                    <span className="material-symbols-outlined text-[18px] text-primary-blue">
+                  <li className="wz-mv-li">
+                    <span className="material-symbols-outlined wz-ic-18 wz-ic-primary">
                       check_circle
                     </span>
-                    <span>Responsive 24-hour engineering &amp; AMC support</span>
+                    <span>Customer-focused installation &amp; ongoing support</span>
                   </li>
                 </ul>
               </div>
             </div>
 
             {/* Our Vision Card */}
-            <div className="rounded-3xl bg-white border border-primary-blue/25 p-7 sm:p-9 shadow-[0_8px_28px_rgba(2,49,141,0.07)] hover:shadow-[0_14px_36px_rgba(2,49,141,0.11)] transition-shadow flex flex-col justify-between">
+            <div className="wz-mv-card-vision">
               <div>
-                <div className="flex items-center justify-between mb-6">
-                  <div className="w-12 h-12 rounded-full bg-primary-blue text-white flex items-center justify-center shadow-sm">
-                    <span className="material-symbols-outlined text-[22px]">
+                <div className="wz-mv-top">
+                  <div className="wz-mv-icon-solid">
+                    <span className="material-symbols-outlined wz-ic-22">
                       visibility
                     </span>
                   </div>
-                  <span className="text-xs font-semibold px-3.5 py-1 rounded-full bg-blue-50 text-primary-blue border border-blue-200">
-                    Future Outlook
-                  </span>
+                  <span className="wz-mv-pill-blue">Vision Statement</span>
                 </div>
 
-                <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mb-3">
-                  Our Vision
-                </h3>
-                <p className="text-sm sm:text-base text-neutral-600 leading-relaxed mb-6">
-                  To be the most trusted water purification engineering partner
-                  across Coimbatore and India—empowering households, cafés,
-                  hospitals, and industries to replace packaged plastic water
-                  with sustainable, zero-compromise filtration architecture.
+                <h3 className="wz-mv-title">Our Vision</h3>
+                <p className="wz-mv-desc">
+                  To become a trusted name in the water treatment industry by
+                  delivering sustainable, efficient and dependable solutions that
+                  contribute to healthier communities and better water management.
                 </p>
 
-                <ul className="space-y-3 text-sm text-neutral-800 pt-5 border-t border-neutral-100">
-                  <li className="flex items-center gap-3">
-                    <span className="material-symbols-outlined text-[18px] text-primary-blue">
+                <ul className="wz-mv-list">
+                  <li className="wz-mv-li">
+                    <span className="material-symbols-outlined wz-ic-18 wz-ic-primary">
                       verified
                     </span>
-                    <span>Plastic-free pure hydration for homes &amp; offices</span>
+                    <span>Sustainable and efficient treatment systems</span>
                   </li>
-                  <li className="flex items-center gap-3">
-                    <span className="material-symbols-outlined text-[18px] text-primary-blue">
+                  <li className="wz-mv-li">
+                    <span className="material-symbols-outlined wz-ic-18 wz-ic-primary">
                       verified
                     </span>
-                    <span>Best-in-class multi-brand membrane innovation</span>
+                    <span>Dependable solutions across residential &amp; industrial sites</span>
                   </li>
-                  <li className="flex items-center gap-3">
-                    <span className="material-symbols-outlined text-[18px] text-primary-blue">
+                  <li className="wz-mv-li">
+                    <span className="material-symbols-outlined wz-ic-18 wz-ic-primary">
                       verified
                     </span>
-                    <span>Eco-conscious water recovery across every plant</span>
+                    <span>Healthier communities through responsible water management</span>
                   </li>
                 </ul>
               </div>
@@ -259,106 +301,112 @@ export default function AboutUsPage() {
       </section>
 
       {/* ═══════════════════════════════════════════
-          3. THE WATER ZONE JOURNEY STORY (SERPENTINE S-CURVE TIMELINE)
+          3. WHO WE ARE, WHAT WE DO, QUALITY & SUPPORT (SERPENTINE S-CURVE TIMELINE)
           ═══════════════════════════════════════════ */}
-      <section className="w-full bg-white py-14 sm:py-20">
-        <div className="max-w-[1160px] mx-auto px-4 md:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-            <span className="text-xs font-semibold text-neutral-500 uppercase tracking-[0.14em] block mb-2">
-              Water Zone Crafting
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-bold text-neutral-900 tracking-tight">
-              The Water Zone Journey Story
-            </h2>
-            <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mt-3 max-w-xl mx-auto">
-              The Water Zone journey: transforming raw water sources with RO
-              engineering, multi-brand filtration, and dedicated after-sales
-              service for every residential and industrial need.
+      <section className="wz-journey-sec">
+        <div className="wz-container-1160">
+          <div className="wz-journey-head">
+            <span className="wz-journey-eyebrow">End-to-End Water Treatment</span>
+            <h2 className="wz-mv-h2">Who We Are &amp; What We Do</h2>
+            <p className="wz-journey-desc">
+              Design, supply, installation, and after-sales support for homes,
+              businesses, institutions, and industries across Coimbatore.
             </p>
           </div>
 
           {/* Alternating Serpentine Story Blocks */}
-          <div className="flex flex-col gap-6 md:gap-0">
-            {JOURNEY_STEPS.map((item, idx) => {
+          <div className="wz-journey-list">
+            {ABOUT_STEPS.map((item, idx) => {
               const isLeftImage = idx % 2 === 0;
-              const isLast = idx === JOURNEY_STEPS.length - 1;
+              const isLast = idx === ABOUT_STEPS.length - 1;
 
               return (
                 <div
                   key={item.title}
-                  className={`relative rounded-2xl border border-blue-100 bg-white p-5 shadow-xs md:shadow-none md:border-0 md:rounded-none md:bg-transparent md:p-0 ${
-                    idx > 0 ? "md:-mt-[4px]" : ""
-                  }`}
+                  className={`wz-journey-step ${idx > 0 ? "wz-journey-step-overlap" : ""
+                    }`}
                 >
                   {/* Desktop Serpentine U-Turn Curve */}
                   <div
                     aria-hidden="true"
-                    className={`hidden md:block pointer-events-none absolute inset-y-0 w-[46%] border-[#02318d] border-t-[4px] border-b-[4px] ${
-                      isLeftImage
-                        ? "left-0 border-l-[4px] rounded-l-full"
-                        : "right-0 border-r-[4px] rounded-r-full"
-                    }`}
+                    className={`wz-journey-uturn ${isLeftImage
+                      ? "wz-journey-uturn-left"
+                      : "wz-journey-uturn-right"
+                      }`}
                   />
 
                   {/* Desktop Horizontal Bridge Between Consecutive U-Turns (or Trailing Tail on Last Row) */}
                   <div
                     aria-hidden="true"
-                    className={`hidden md:block pointer-events-none absolute bottom-0 h-[4px] bg-[#02318d] ${
-                      isLast
-                        ? isLeftImage
-                          ? "left-[46%] right-0 rounded-r-full"
-                          : "right-[46%] left-0 rounded-l-full"
-                        : "left-[46%] right-[46%]"
-                    }`}
+                    className={`wz-journey-bridge ${isLast
+                      ? isLeftImage
+                        ? "wz-journey-bridge-end-l"
+                        : "wz-journey-bridge-end-r"
+                      : "wz-journey-bridge-mid"
+                      }`}
                   />
 
                   {/* Row Content Grid */}
                   <div
-                    className={`relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-6 md:gap-10 md:py-8 ${
-                      isLeftImage
-                        ? "md:pl-20 lg:pl-24 md:pr-6"
-                        : "md:pr-20 lg:pr-24 md:pl-6"
-                    }`}
+                    className={`wz-journey-row ${isLeftImage
+                      ? "wz-journey-row-left"
+                      : "wz-journey-row-right"
+                      }`}
                   >
                     {/* Image Column */}
                     <div
-                      className={`md:col-span-5 ${
-                        isLeftImage ? "md:order-1" : "md:order-2"
-                      }`}
+                      className={`wz-journey-img-col ${isLeftImage ? "wz-order-1" : "wz-order-2"
+                        }`}
                     >
-                      <div className="aspect-[16/10] w-full rounded-2xl overflow-hidden bg-neutral-100 border border-neutral-200/80 shadow-sm flex items-center justify-center">
+                      <div className="wz-journey-img-frame">
                         <img
                           src={item.image}
                           alt={item.alt}
-                          className={`w-full h-full ${
+                          className={
                             item.isLocal
-                              ? "object-contain bg-white p-2"
-                              : "object-cover"
-                          }`}
+                              ? "wz-journey-img-contain"
+                              : "wz-journey-img-cover"
+                          }
                         />
                       </div>
                     </div>
 
                     {/* Text & Circular Icon Badge Column */}
                     <div
-                      className={`md:col-span-7 ${
-                        isLeftImage ? "md:order-2" : "md:order-1"
-                      }`}
+                      className={`wz-journey-txt-col ${isLeftImage ? "wz-order-2" : "wz-order-1"
+                        }`}
                     >
-                      <div className="max-w-lg mx-auto md:mx-0">
-                        <div
-                          className={`w-10 h-10 rounded-full border flex items-center justify-center mb-4 ${item.badgeTint}`}
-                        >
-                          <span className="material-symbols-outlined text-[20px]">
+                      <div className="wz-journey-txt-box">
+                        <div className={`wz-journey-badge ${item.badgeTint}`}>
+                          <span className="material-symbols-outlined wz-ic-20">
                             {item.icon}
                           </span>
                         </div>
-                        <h3 className="text-xl sm:text-2xl font-bold text-neutral-900 mb-2.5 tracking-tight">
-                          {item.title}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
-                          {item.desc}
-                        </p>
+                        <h3 className="wz-journey-title">{item.title}</h3>
+                        <div className="wz-journey-copy-stack">
+                          {item.paragraphs.map((paragraph) => (
+                            <p key={paragraph} className="wz-journey-copy">
+                              {paragraph}
+                            </p>
+                          ))}
+                        </div>
+                        {item.bullets && (
+                          <ul className="wz-journey-bullets">
+                            {item.bullets.map((bullet) => (
+                              <li key={bullet.label} className="wz-journey-bullet">
+                                <span className="material-symbols-outlined wz-ic-16 wz-ic-primary wz-shrink-0">
+                                  check_circle
+                                </span>
+                                <div>
+                                  <span className="wz-journey-bullet-label">
+                                    {bullet.label}
+                                  </span>
+                                  <span>{bullet.desc}</span>
+                                </div>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -370,70 +418,61 @@ export default function AboutUsPage() {
       </section>
 
       {/* ═══════════════════════════════════════════
-          4. OUR DEDICATED ENGINEERING TEAM & SUPPORT
+          4. WHY CHOOSE WATER ZONE & SOLUTION CTA
           ═══════════════════════════════════════════ */}
-      <section className="w-full bg-[#F8FAFC] py-14 sm:py-18 border-t border-neutral-200/80">
-        <div className="max-w-[1160px] mx-auto px-4 md:px-6 lg:px-8">
-          <div className="text-center max-w-xl mx-auto mb-10">
-            <span className="text-xs font-semibold text-primary-blue uppercase tracking-[0.16em] block mb-2">
-              Service Excellence
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-neutral-900 tracking-tight">
-              Our Dedicated Engineering Team
-            </h2>
+      <section className="wz-team-sec">
+        <div className="wz-container-1160">
+          <div className="wz-team-head">
+            <span className="wz-eyebrow">Trusted Water Partner</span>
+            <h2 className="wz-team-h2">Why Choose Water Zone?</h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {TEAM_DIVISIONS.map((member) => (
-              <div
-                key={member.title}
-                className="rounded-2xl overflow-hidden bg-white border border-neutral-200/80 shadow-[0_8px_24px_rgba(2,49,141,0.05)] flex flex-col"
-              >
-                <div className="h-56 w-full bg-neutral-100 overflow-hidden flex items-center justify-center">
-                  <img
-                    src={member.image}
-                    alt={member.alt}
-                    className={`w-full h-full ${
-                      member.image.startsWith("/")
-                        ? "object-contain bg-white p-4"
-                        : "object-cover"
-                    }`}
-                  />
-                </div>
-                <div className="bg-primary-blue text-white px-5 py-4 flex items-center justify-between gap-3">
-                  <div>
-                    <h3 className="text-sm sm:text-base font-bold leading-snug">
-                      {member.title}
-                    </h3>
-                    <p className="text-[11px] text-blue-100 mt-0.5">
-                      {member.role}
-                    </p>
-                  </div>
-                  <span className="material-symbols-outlined text-[20px] text-blue-200 shrink-0">
-                    verified
+          <div className="wz-team-grid">
+            {WHY_CHOOSE_ITEMS.map((item) => (
+              <div key={item.text} className="wz-about-why-card">
+                <div className="wz-about-why-icon">
+                  <span className="material-symbols-outlined wz-ic-20">
+                    {item.icon}
                   </span>
                 </div>
+                <p className="wz-about-why-text">{item.text}</p>
               </div>
             ))}
           </div>
 
-          {/* Clean Action Bar */}
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3.5">
-            <Link
-              href="/contact-us#schedule"
-              className="wz-btn-primary px-7 py-3 text-sm"
-            >
-              <span>Schedule Free Water Test</span>
-              <span className="material-symbols-outlined text-[18px]">
-                arrow_forward
-              </span>
-            </Link>
-            <Link
-              href="/our-products"
-              className="wz-btn-outline px-7 py-3 text-sm"
-            >
-              Explore Purifiers
-            </Link>
+          {/* Closing Solution Finder Card */}
+          <div className="wz-about-cta-card">
+            <span className="wz-eyebrow">Get Started</span>
+            <h2 className="wz-about-cta-title">
+              Let&apos;s Find the Right Water Solution for You
+            </h2>
+            <p className="wz-about-cta-copy">
+              Whether you need a water purifier for your home, a commercial
+              purification system or a customised industrial water treatment
+              plant, Water Zone is here to help.
+            </p>
+            <p className="wz-about-cta-copy wz-about-cta-copy-gap">
+              Get in touch with our team to explore the right water treatment
+              solution for your requirements.
+            </p>
+
+            <div className="wz-team-cta-row">
+              <Link
+                href="/contact-us"
+                className="wz-btn-primary wz-about-cta-btn"
+              >
+                <span>Get in Touch</span>
+                <span className="material-symbols-outlined wz-ic-18">
+                  arrow_forward
+                </span>
+              </Link>
+              <Link
+                href="/our-products"
+                className="wz-btn-outline wz-about-cta-btn"
+              >
+                Explore Products
+              </Link>
+            </div>
           </div>
         </div>
       </section>

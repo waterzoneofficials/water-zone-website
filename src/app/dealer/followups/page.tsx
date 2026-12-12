@@ -14,16 +14,16 @@ import {
 } from "./followupStorage";
 
 const PRIORITY_BADGE_MAP: Record<FollowupRecord["priority"], string> = {
-  High: "bg-rose-50 text-rose-700",
-  Medium: "bg-amber-50 text-amber-700",
-  Routine: "bg-blue-50 text-blue-700",
+  High: "df-pill-rose",
+  Medium: "df-pill-amber",
+  Routine: "df-pill-blue",
 };
 
 const STATUS_BADGE_MAP: Record<FollowupRecord["status"], string> = {
-  Completed: "bg-emerald-50 text-emerald-700",
-  "In Progress": "bg-blue-50 text-blue-700",
-  Scheduled: "bg-sky-50 text-sky-700",
-  "Pending Call": "bg-amber-50 text-amber-700",
+  Completed: "df-pill-emerald",
+  "In Progress": "df-pill-blue",
+  Scheduled: "df-pill-sky",
+  "Pending Call": "df-pill-amber",
 };
 
 export default function DealerFollowupsPage() {
@@ -84,26 +84,26 @@ export default function DealerFollowupsPage() {
       key: "sno",
       header: "S.No",
       align: "center",
-      className: "text-slate-500 font-medium w-16",
-      headerClassName: "w-16",
+      className: "df-col-sno",
+      headerClassName: "df-col-sno",
       render: (_row, index) => index + 1,
     },
     {
       key: "actions",
       header: "Actions",
       align: "center",
-      className: "w-28",
-      headerClassName: "w-28",
+      className: "df-col-actions",
+      headerClassName: "df-col-actions",
       render: (item) => (
-        <div className="inline-flex items-center justify-center gap-1.5">
+        <div className="df-table-actions">
           <button
             type="button"
             title="View Follow-up"
             aria-label={`View follow-up for ${item.customer}`}
             onClick={() => setSelectedFollowup(item)}
-            className="w-7 h-7 rounded-lg inline-flex items-center justify-center bg-sky-50/90 border border-sky-200/80 text-sky-600 hover:bg-sky-600 hover:text-white hover:border-sky-600 shadow-2xs transition-all duration-150 cursor-pointer"
+            className="df-action-btn df-action-view"
           >
-            <span className="material-symbols-outlined text-[14px]! leading-none">
+            <span className="material-symbols-outlined df-ic-14">
               visibility
             </span>
           </button>
@@ -112,11 +112,9 @@ export default function DealerFollowupsPage() {
             href={`/dealer/followups/new?id=${encodeURIComponent(item.id)}`}
             title="Edit Follow-up"
             aria-label={`Edit follow-up for ${item.customer}`}
-            className="w-7 h-7 rounded-lg inline-flex items-center justify-center bg-blue-50/90 border border-blue-200/80 text-primary-blue hover:bg-primary-blue hover:text-white hover:border-primary-blue shadow-2xs transition-all duration-150"
+            className="df-action-btn df-action-edit"
           >
-            <span className="material-symbols-outlined text-[14px]! leading-none">
-              edit
-            </span>
+            <span className="material-symbols-outlined df-ic-14">edit</span>
           </Link>
 
           <button
@@ -124,11 +122,9 @@ export default function DealerFollowupsPage() {
             title="Delete Follow-up"
             aria-label={`Delete follow-up for ${item.customer}`}
             onClick={() => handleDelete(item)}
-            className="w-7 h-7 rounded-lg inline-flex items-center justify-center bg-rose-50/90 border border-rose-200/80 text-rose-500 hover:bg-rose-500 hover:text-white hover:border-rose-500 shadow-2xs transition-all duration-150 cursor-pointer"
+            className="df-action-btn df-action-delete"
           >
-            <span className="material-symbols-outlined text-[14px]! leading-none">
-              delete
-            </span>
+            <span className="material-symbols-outlined df-ic-14">delete</span>
           </button>
         </div>
       ),
@@ -143,19 +139,19 @@ export default function DealerFollowupsPage() {
     {
       key: "type",
       header: "Follow-up Task",
-      className: "text-slate-700 font-medium",
+      className: "df-cell-medium",
       render: (item) => item.type,
     },
     {
       key: "date",
       header: "Due Date",
-      className: "text-slate-600",
+      className: "df-cell-muted",
       render: (item) => item.date,
     },
     {
       key: "area",
       header: "Location",
-      className: "text-slate-600",
+      className: "df-cell-muted",
       render: (item) => item.area,
     },
     {
@@ -164,8 +160,8 @@ export default function DealerFollowupsPage() {
       align: "center",
       render: (item) => (
         <span
-          className={`inline-flex items-center justify-center px-3 py-1 rounded-full text-xs font-semibold ${
-            PRIORITY_BADGE_MAP[item.priority] || "bg-slate-100 text-slate-700"
+          className={`df-pill-sm ${
+            PRIORITY_BADGE_MAP[item.priority] || "df-pill-slate"
           }`}
         >
           {item.priority}
@@ -178,8 +174,8 @@ export default function DealerFollowupsPage() {
       align: "center",
       render: (item) => (
         <span
-          className={`inline-flex items-center justify-center px-3.5 py-1 rounded-full text-xs font-semibold ${
-            STATUS_BADGE_MAP[item.status] || "bg-slate-100 text-slate-700"
+          className={`df-pill ${
+            STATUS_BADGE_MAP[item.status] || "df-pill-slate"
           }`}
         >
           {item.status}
@@ -193,37 +189,36 @@ export default function DealerFollowupsPage() {
       label: "Total Follow-ups",
       value: totalCount,
       icon: "phone_in_talk",
-      iconWrap: "bg-blue-50 text-blue-600",
+      iconWrap: "df-tone-blue",
     },
     {
       label: "Pending & Active",
       value: openCount,
       icon: "pending_actions",
-      iconWrap: "bg-amber-50 text-amber-600",
+      iconWrap: "df-tone-amber",
     },
     {
       label: "High Priority",
       value: highPriorityCount,
       icon: "priority_high",
-      iconWrap: "bg-rose-50 text-rose-500",
+      iconWrap: "df-tone-rose",
     },
     {
       label: "Completed",
       value: completedCount,
       icon: "task_alt",
-      iconWrap: "bg-emerald-50 text-emerald-600",
+      iconWrap: "df-tone-emerald",
     },
   ];
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto">
-      {/* Header & Add Followup Action */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200/70 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
+    <div className="df-page">
+      <div className="df-header-card">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
+          <h1 className="df-header-title">
             Customer Service &amp; AMC Follow-ups
           </h1>
-          <p className="text-sm text-slate-500 mt-0.5">
+          <p className="df-header-subtitle">
             Track scheduled membrane replacements, AMC renewals, and periodic
             TDS service calls.
           </p>
@@ -231,53 +226,40 @@ export default function DealerFollowupsPage() {
 
         <Link
           href="/dealer/followups/new"
-          className="wz-btn-primary px-4 py-2.5 text-sm inline-flex items-center gap-1.5 self-start sm:self-auto"
+          className="df-btn-primary df-btn-header-action"
         >
-          <span className="material-symbols-outlined text-[18px]">
-            add_task
-          </span>
+          <span className="material-symbols-outlined df-ic-18">add_task</span>
           <span>Add Followup</span>
         </Link>
       </div>
 
-      {/* 4 Summary Metric Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      <div className="df-stats-grid">
         {SUMMARY_CARDS.map((card) => (
-          <div
-            key={card.label}
-            className="bg-white rounded-2xl border border-slate-200/70 shadow-[0_2px_12px_rgba(15,23,42,0.03)] p-5 flex flex-col justify-between gap-4"
-          >
-            <div
-              className={`w-10 h-10 rounded-xl flex items-center justify-center ${card.iconWrap}`}
-            >
-              <span className="material-symbols-outlined text-[21px]">
+          <div key={card.label} className="df-stat-card">
+            <div className={`df-stat-icon ${card.iconWrap}`}>
+              <span className="material-symbols-outlined df-ic-21">
                 {card.icon}
               </span>
             </div>
 
             <div>
-              <p className="text-xs font-medium text-slate-500">{card.label}</p>
-              <p className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1">
-                {card.value}
-              </p>
+              <p className="df-stat-label">{card.label}</p>
+              <p className="df-stat-value">{card.value}</p>
             </div>
           </div>
         ))}
       </div>
 
-      {/* Filter & Search Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs font-semibold">
+      <div className="df-toolbar">
+        <div className="df-filter-tabs">
           {["All", "Pending Call", "Scheduled", "In Progress", "Completed"].map(
             (f) => (
               <button
                 key={f}
                 type="button"
                 onClick={() => setStatusFilter(f)}
-                className={`px-4 py-2 rounded-xl transition-all cursor-pointer whitespace-nowrap ${
-                  statusFilter === f
-                    ? "bg-primary-blue text-white shadow-xs"
-                    : "bg-white text-slate-600 hover:bg-slate-50 border border-slate-200"
+                className={`df-filter-tab ${
+                  statusFilter === f ? "df-filter-tab-active" : ""
                 }`}
               >
                 {f}
@@ -286,8 +268,8 @@ export default function DealerFollowupsPage() {
           )}
         </div>
 
-        <div className="relative w-full sm:w-72">
-          <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base">
+        <div className="df-search-wrap">
+          <span className="material-symbols-outlined df-search-icon">
             search
           </span>
           <input
@@ -295,12 +277,11 @@ export default function DealerFollowupsPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search customer, task, area..."
-            className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-primary-blue focus:ring-2 focus:ring-blue-500/15 shadow-2xs"
+            className="df-search-input"
           />
         </div>
       </div>
 
-      {/* Global Reusable DataTable */}
       <DataTable
         data={filteredFollowups}
         columns={columns}
@@ -310,17 +291,16 @@ export default function DealerFollowupsPage() {
         emptyDescription="Add a follow-up reminder or refine your status filters."
       />
 
-      {/* Quick View Follow-up Details Modal */}
       {selectedFollowup && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4"
+          className="df-modal-backdrop"
           onClick={() => setSelectedFollowup(null)}
         >
           <div
-            className="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full p-6 space-y-5"
+            className="df-modal-card df-modal-card-sm"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4">
+            <div className="df-modal-head">
               <DataTableAvatar
                 name={selectedFollowup.customer}
                 subtitle={`Follow-up #${selectedFollowup.id}`}
@@ -328,80 +308,74 @@ export default function DealerFollowupsPage() {
               <button
                 type="button"
                 onClick={() => setSelectedFollowup(null)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+                className="df-modal-close"
               >
-                <span className="material-symbols-outlined text-xl">close</span>
+                <span className="material-symbols-outlined df-ic-20">close</span>
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 text-sm pt-3 border-t border-slate-100">
-              <div className="col-span-2">
-                <span className="text-xs text-slate-400 block">
-                  Follow-up Task
-                </span>
-                <span className="font-semibold text-primary-blue">
+            <div className="df-modal-grid">
+              <div className="df-modal-col-2">
+                <span className="df-modal-label">Follow-up Task</span>
+                <span className="df-modal-val-primary">
                   {selectedFollowup.type}
                 </span>
               </div>
               <div>
-                <span className="text-xs text-slate-400 block">Due Date</span>
-                <span className="font-semibold text-slate-800">
-                  {selectedFollowup.date}
-                </span>
+                <span className="df-modal-label">Due Date</span>
+                <span className="df-modal-val">{selectedFollowup.date}</span>
               </div>
               <div>
-                <span className="text-xs text-slate-400 block">Location</span>
-                <span className="font-semibold text-slate-800">
-                  {selectedFollowup.area}
-                </span>
+                <span className="df-modal-label">Location</span>
+                <span className="df-modal-val">{selectedFollowup.area}</span>
               </div>
               <div>
-                <span className="text-xs text-slate-400 block">Priority</span>
+                <span className="df-modal-label">Priority</span>
                 <span
-                  className={`inline-flex mt-0.5 px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+                  className={`df-pill-modal ${
                     PRIORITY_BADGE_MAP[selectedFollowup.priority] ||
-                    "bg-slate-100 text-slate-700"
+                    "df-pill-slate"
                   }`}
                 >
                   {selectedFollowup.priority}
                 </span>
               </div>
               <div>
-                <span className="text-xs text-slate-400 block">Status</span>
+                <span className="df-modal-label">Status</span>
                 <span
-                  className={`inline-flex mt-0.5 px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+                  className={`df-pill-modal ${
                     STATUS_BADGE_MAP[selectedFollowup.status] ||
-                    "bg-slate-100 text-slate-700"
+                    "df-pill-slate"
                   }`}
                 >
                   {selectedFollowup.status}
                 </span>
               </div>
               {selectedFollowup.phone && (
-                <div className="col-span-2">
-                  <span className="text-xs text-slate-400 block">Phone</span>
-                  <span className="font-semibold text-slate-800">
-                    {selectedFollowup.phone}
-                  </span>
+                <div className="df-modal-col-2">
+                  <span className="df-modal-label">Phone</span>
+                  <span className="df-modal-val">{selectedFollowup.phone}</span>
                 </div>
               )}
               {selectedFollowup.notes && (
-                <div className="col-span-2">
-                  <span className="text-xs text-slate-400 block">Notes</span>
-                  <span className="text-slate-600 text-xs leading-relaxed">
+                <div className="df-modal-col-2">
+                  <span className="df-modal-label">Notes</span>
+                  <span className="df-modal-note-block">
                     {selectedFollowup.notes}
                   </span>
                 </div>
               )}
             </div>
 
-            <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-end gap-2.5">
+            <div className="df-modal-footer">
               {selectedFollowup.phone && (
                 <a
                   href={`tel:${selectedFollowup.phone}`}
-                  className="wz-btn-outline px-3.5 py-2 text-xs inline-flex items-center gap-1.5"
+                  className="df-btn-outline df-btn-sm"
                 >
-                  <span className="material-symbols-outlined text-sm">call</span>
+                  <span className="material-symbols-outlined df-ic-15">
+                    call
+                  </span>
                   Call
                 </a>
               )}
@@ -409,9 +383,9 @@ export default function DealerFollowupsPage() {
                 <button
                   type="button"
                   onClick={() => handleMarkCompleted(selectedFollowup)}
-                  className="wz-btn-outline px-3.5 py-2 text-xs inline-flex items-center gap-1.5 cursor-pointer"
+                  className="df-btn-outline df-btn-sm"
                 >
-                  <span className="material-symbols-outlined text-sm">
+                  <span className="material-symbols-outlined df-ic-15">
                     check_circle
                   </span>
                   Mark Completed
@@ -421,9 +395,9 @@ export default function DealerFollowupsPage() {
                 href={`/dealer/followups/new?id=${encodeURIComponent(
                   selectedFollowup.id
                 )}`}
-                className="wz-btn-primary px-4 py-2 text-xs inline-flex items-center gap-1.5"
+                className="df-btn-primary df-btn-sm"
               >
-                <span className="material-symbols-outlined text-sm">edit</span>
+                <span className="material-symbols-outlined df-ic-15">edit</span>
                 Edit Followup
               </Link>
             </div>

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function BlogsPage() {
   return (
-    <div className="flex flex-col w-full">
+    <div className="wz-page-col">
       <BlogsClient />
     </div>
   );

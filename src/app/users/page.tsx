@@ -15,58 +15,55 @@ export default function UsersPortalPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F4F8FF] flex flex-col justify-between">
+    <div className="wz-users-page">
       {/* Top Header */}
-      <div className="w-full bg-[#0F0F0F] border-b border-white/10 px-4 lg:px-10 py-3.5 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-3">
-          <div className="h-9 px-2 bg-white rounded-lg flex items-center justify-center">
+      <div className="wz-users-header">
+        <Link href="/" className="wz-users-brand">
+          <div className="wz-users-logo-box">
             <img
               src="/water-zone.png"
               alt="Water Zone Logo"
-              className="h-6 w-auto object-contain"
+              className="wz-users-logo-img"
             />
           </div>
-          <span className="text-white text-[13px] font-bold tracking-wider uppercase">
+          <span className="wz-users-brand-lbl">
             Customer Self-Service Portal
           </span>
         </Link>
-        <div className="flex items-center gap-4 text-[12px]">
-          <Link
-            href="/dealer"
-            className="text-amber-300 hover:text-white font-semibold transition-colors"
-          >
+        <div className="wz-users-nav">
+          <Link href="/dealer" className="wz-users-dealer-link">
             Dealer Login
           </Link>
-          <span className="text-white/30">|</span>
-          <Link
-            href="/"
-            className="text-neutral-300 hover:text-white transition-colors flex items-center gap-1"
-          >
-            <span className="material-symbols-outlined text-sm">arrow_back</span>
+          <span className="wz-users-sep">|</span>
+          <Link href="/" className="wz-users-home-link">
+            <span className="material-symbols-outlined wz-ic-14">
+              arrow_back
+            </span>
             Back to Home
           </Link>
         </div>
       </div>
 
       {/* Main Container */}
-      <div className="max-w-4xl mx-auto w-full px-4 py-12">
-        <div className="text-center max-w-xl mx-auto mb-10">
-          <div className="w-14 h-14 rounded-2xl bg-[#EBF2FF] text-primary-blue flex items-center justify-center mx-auto mb-4 shadow-xs">
-            <span className="material-symbols-outlined text-3xl">account_circle</span>
+      <div className="wz-users-main">
+        <div className="wz-users-hero">
+          <div className="wz-users-hero-icon">
+            <span className="material-symbols-outlined wz-ic-30">
+              account_circle
+            </span>
           </div>
-          <h1 className="text-[32px] font-bold text-slate-900 tracking-tight">
-            Customer Care &amp; Service Portal
-          </h1>
-          <p className="text-[14px] text-slate-500 mt-2 leading-relaxed">
-            Track your RO installation, check warranty status, or schedule your 24-hour doorstep filter replacement visit.
+          <h1 className="wz-users-h1">Customer Care &amp; Service Portal</h1>
+          <p className="wz-users-hero-p">
+            Track your RO installation, check warranty status, or schedule your
+            24-hour doorstep filter replacement visit.
           </p>
         </div>
 
         {/* Search Card */}
-        <div className="bg-white rounded-3xl p-6 lg:p-8 shadow-md border border-slate-200 mb-8">
-          <form onSubmit={handleCheck} className="flex flex-col sm:flex-row gap-3">
-            <div className="relative flex-1">
-              <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg">
+        <div className="wz-users-card">
+          <form onSubmit={handleCheck} className="wz-users-form">
+            <div className="wz-users-input-wrap">
+              <span className="material-symbols-outlined wz-users-input-icon wz-ic-18">
                 search
               </span>
               <input
@@ -74,20 +71,17 @@ export default function UsersPortalPage() {
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Enter Registered Mobile Number or Customer ID (e.g. 9842111200)"
-                className="w-full pl-10 pr-4 py-3.5 rounded-xl border border-slate-300 text-slate-900 text-[14px] focus:outline-none focus:border-primary-blue"
+                className="wz-users-input"
                 required
               />
             </div>
-            <button
-              type="submit"
-              className="wz-btn-primary px-8 py-3.5 text-[13px] tracking-wide shrink-0"
-            >
+            <button type="submit" className="wz-btn-primary wz-users-submit">
               Check Status
             </button>
           </form>
 
           {/* Quick Demo Hint */}
-          <div className="mt-3 flex items-center gap-2 text-[11px] text-slate-400">
+          <div className="wz-users-demo-row">
             <span>Demo Test: Click</span>
             <button
               type="button"
@@ -95,7 +89,7 @@ export default function UsersPortalPage() {
                 setQuery("+91 98421 11200");
                 setResult(true);
               }}
-              className="text-primary-blue font-bold hover:underline"
+              className="wz-users-demo-btn"
             >
               +91 98421 11200 (Dr. Arvind Senthil)
             </button>
@@ -103,47 +97,50 @@ export default function UsersPortalPage() {
 
           {/* Sample Result Card */}
           {result && (
-            <div className="mt-6 p-6 rounded-2xl bg-[#F4F8FF] border border-blue-200/80 space-y-4">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-blue-100 pb-3">
+            <div className="wz-users-result">
+              <div className="wz-users-res-top">
                 <div>
-                  <h3 className="font-bold text-[16px] text-slate-900">Dr. Arvind Senthil</h3>
-                  <span className="text-[12px] text-slate-500">Customer ID: WZ-CUS-101 • Tatabad, Coimbatore</span>
+                  <h3 className="wz-users-res-name">Dr. Arvind Senthil</h3>
+                  <span className="wz-users-res-sub">
+                    Customer ID: WZ-CUS-101 • Tatabad, Coimbatore
+                  </span>
                 </div>
-                <span className="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 self-start sm:self-center">
+                <span className="wz-users-res-pill">
                   Active 10-Year Warranty
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-[12px]">
+              <div className="wz-users-res-grid">
                 <div>
-                  <span className="text-slate-400 font-bold uppercase text-[10px] block">Installed System</span>
-                  <span className="font-bold text-primary-blue">Aura Pro 9-Stage RO</span>
+                  <span className="wz-users-res-lbl">Installed System</span>
+                  <span className="wz-users-res-primary">
+                    Aura Pro 9-Stage RO
+                  </span>
                 </div>
                 <div>
-                  <span className="text-slate-400 font-bold uppercase text-[10px] block">Last Service Date</span>
-                  <span className="font-medium text-slate-700">14 Jan 2024</span>
+                  <span className="wz-users-res-lbl">Last Service Date</span>
+                  <span className="wz-users-res-val">14 Jan 2024</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 font-bold uppercase text-[10px] block">Next Filter Due</span>
-                  <span className="font-bold text-amber-600">In 42 Days</span>
+                  <span className="wz-users-res-lbl">Next Filter Due</span>
+                  <span className="wz-users-res-amber">In 42 Days</span>
                 </div>
                 <div>
-                  <span className="text-slate-400 font-bold uppercase text-[10px] block">Recorded Purity</span>
-                  <span className="font-bold text-emerald-600">008 PPM (True Pure)</span>
+                  <span className="wz-users-res-lbl">Recorded Purity</span>
+                  <span className="wz-users-res-emerald">
+                    008 PPM (True Pure)
+                  </span>
                 </div>
               </div>
 
-              <div className="pt-2 flex flex-wrap gap-3">
+              <div className="wz-users-res-actions">
                 <Link
                   href="/contact-us#schedule"
-                  className="wz-btn-primary px-5 py-2 text-[12px]"
+                  className="wz-btn-primary wz-users-btn-book"
                 >
                   Book 24-Hr Doorstep Service
                 </Link>
-                <a
-                  href="tel:+917867891999"
-                  className="px-5 py-2 rounded-lg bg-white border border-slate-300 text-slate-800 text-[12px] font-bold hover:bg-slate-50 transition-colors"
-                >
+                <a href="tel:+917867891999" className="wz-users-btn-call">
                   Call Support: +91 7867891999
                 </a>
               </div>
@@ -152,36 +149,46 @@ export default function UsersPortalPage() {
         </div>
 
         {/* 3 Quick User Features */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
-            <span className="material-symbols-outlined text-primary-blue text-3xl mb-3 block">support_agent</span>
-            <h3 className="font-bold text-[16px] text-slate-900 mb-1">24-Hour Doorstep Service</h3>
-            <p className="text-[13px] text-slate-500 leading-relaxed">
-              We resolve any water purifier concern within 24 hours anywhere in Coimbatore.
+        <div className="wz-users-features">
+          <div className="wz-users-feat-card">
+            <span className="material-symbols-outlined wz-users-feat-icon wz-ic-30">
+              support_agent
+            </span>
+            <h3 className="wz-users-feat-h3">24-Hour Doorstep Service</h3>
+            <p className="wz-users-feat-p">
+              We resolve any water purifier concern within 24 hours anywhere in
+              Coimbatore.
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
-            <span className="material-symbols-outlined text-primary-blue text-3xl mb-3 block">water_drop</span>
-            <h3 className="font-bold text-[16px] text-slate-900 mb-1">Free Spectrometer Test</h3>
-            <p className="text-[13px] text-slate-500 leading-relaxed">
-              Request a certified technician to test your raw and filtered water TDS, hardness, and chlorine.
+          <div className="wz-users-feat-card">
+            <span className="material-symbols-outlined wz-users-feat-icon wz-ic-30">
+              water_drop
+            </span>
+            <h3 className="wz-users-feat-h3">Free Spectrometer Test</h3>
+            <p className="wz-users-feat-p">
+              Request a certified technician to test your raw and filtered water
+              TDS, hardness, and chlorine.
             </p>
           </div>
 
-          <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-xs">
-            <span className="material-symbols-outlined text-primary-blue text-3xl mb-3 block">verified</span>
-            <h3 className="font-bold text-[16px] text-slate-900 mb-1">Genuine Filter Refills</h3>
-            <p className="text-[13px] text-slate-500 leading-relaxed">
-              100% authentic 9-stage semi-permeable membranes and biomineral rebalancing canisters.
+          <div className="wz-users-feat-card">
+            <span className="material-symbols-outlined wz-users-feat-icon wz-ic-30">
+              verified
+            </span>
+            <h3 className="wz-users-feat-h3">Genuine Filter Refills</h3>
+            <p className="wz-users-feat-p">
+              100% authentic 9-stage semi-permeable membranes and biomineral
+              rebalancing canisters.
             </p>
           </div>
         </div>
       </div>
 
       {/* Footer */}
-      <div className="w-full py-4 text-center text-[12px] text-slate-500 border-t border-slate-200">
-        Water Zone Customer Care: +91 7867891999 • NO:12, Thirumugam Nilayam, Tatabad, Coimbatore - 641012
+      <div className="wz-users-footer">
+        Water Zone Customer Care: +91 7867891999 • NO:12, Thirumugam Nilayam,
+        Tatabad, Coimbatore - 641012
       </div>
     </div>
   );

@@ -219,7 +219,7 @@ export const RECENT_ORDERS_TABLE = [
     orderId: "WZ-ORD-9410",
     date: "29 Nov 2024",
     status: "Dispatched",
-    statusColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    statusColor: "df-pill df-pill-emerald",
   },
   {
     product: "Arctic Stream Cooler",
@@ -227,7 +227,7 @@ export const RECENT_ORDERS_TABLE = [
     orderId: "WZ-ORD-9411",
     date: "29 Nov 2024",
     status: "In Transit",
-    statusColor: "bg-blue-50 text-blue-700 border-blue-200",
+    statusColor: "df-pill df-pill-blue",
   },
   {
     product: "Water Softener Unit",
@@ -235,7 +235,7 @@ export const RECENT_ORDERS_TABLE = [
     orderId: "WZ-ORD-9412",
     date: "28 Nov 2024",
     status: "Scheduled",
-    statusColor: "bg-amber-50 text-amber-700 border-amber-200",
+    statusColor: "df-pill df-pill-amber",
   },
   {
     product: "UV Ballast 11W Lamp",
@@ -243,7 +243,7 @@ export const RECENT_ORDERS_TABLE = [
     orderId: "WZ-ORD-9408",
     date: "27 Nov 2024",
     status: "Completed",
-    statusColor: "bg-purple-50 text-purple-700 border-purple-200",
+    statusColor: "df-pill df-pill-purple",
   },
 ];
 

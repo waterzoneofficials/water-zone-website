@@ -9,94 +9,79 @@ export const metadata: Metadata = {
 
 export default function TestimonialsPage() {
   return (
-    <div className="flex flex-col w-full">
+    <div className="wz-page-col">
       {/* Atmospheric Glow Effect Background Accents */}
-      <div className="relative w-full overflow-hidden">
-        <div className="absolute -top-32 -left-20 w-96 h-96 rounded-full bg-secondary-fixed/30 blur-3xl pointer-events-none" />
-        <div className="absolute top-1/3 -right-24 w-[32rem] h-[32rem] rounded-full bg-surface-container/60 blur-[120px] pointer-events-none" />
+      <div className="wz-testi-hero-wrap">
+        <div className="wz-testi-glow-l" />
+        <div className="wz-testi-glow-r" />
 
         {/* Hero / Social Proof Overview Section */}
-        <section className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10 pt-12 pb-20 relative z-10">
-          <div className="flex flex-col items-center text-center max-w-4xl mx-auto space-y-6">
-            <span className="font-label-sm text-label-sm text-secondary uppercase tracking-widest font-bold">
+        <section className="wz-testi-hero-sec">
+          <div className="wz-testi-hero-stack">
+            <span className="wz-testi-eyebrow">
               Independent Lab Certified • EPA &amp; NSF Approved
             </span>
 
-            <h1 className="font-display text-display-mobile lg:text-display text-primary tracking-tight max-w-3xl">
+            <h1 className="wz-testi-h1">
               Trusted by Over{" "}
-              <span className="text-secondary font-medium">85,000</span>{" "}
-              Families and Culinary Masters.
+              <span className="wz-testi-h1-accent">85,000</span> Families and
+              Culinary Masters.
             </h1>
 
-            <p className="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+            <p className="wz-testi-hero-sub">
               Read authentic stories from homeowners, pediatricians, and master
               chefs who transitioned to cellular-grade water clarity and
               restorative mineral balance.
             </p>
 
             {/* Metric Floating Bar */}
-            <div className="w-full mt-6 grid grid-cols-1 md:grid-cols-3 gap-6 p-6 rounded-2xl bg-surface-container-lowest shadow-xl shadow-primary-container/5">
-              <div className="flex items-center justify-center gap-4 py-2">
-                <div className="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-secondary">
-                  <span
-                    className="material-symbols-outlined text-2xl"
-                    style={{ fontVariationSettings: "'FILL' 1" }}
-                  >
+            <div className="wz-testi-metrics-bar">
+              <div className="wz-testi-metric-cell">
+                <div className="wz-testi-metric-icon">
+                  <span className="material-symbols-outlined wz-ic-24 wz-ms-fill">
                     star
                   </span>
                 </div>
-                <div className="text-left">
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="font-headline-md text-headline-md text-primary font-bold">
-                      4.9 / 5
-                    </span>
-                    <span className="font-label-sm text-label-sm text-secondary font-semibold">
-                      AVERAGE
-                    </span>
+                <div className="wz-testi-metric-txt">
+                  <div className="wz-testi-metric-top">
+                    <span className="wz-testi-metric-val">4.9 / 5</span>
+                    <span className="wz-testi-metric-tag">AVERAGE</span>
                   </div>
-                  <p className="font-body-sm text-body-sm text-on-surface-variant">
+                  <p className="wz-testi-metric-sub">
                     3,420+ Verified Lab Reviews
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center justify-center gap-4 py-2 border-y md:border-y-0 md:border-x border-surface-container-high/60">
-                <div className="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-secondary">
-                  <span className="material-symbols-outlined text-2xl">
+              <div className="wz-testi-metric-cell wz-testi-metric-cell-mid">
+                <div className="wz-testi-metric-icon">
+                  <span className="material-symbols-outlined wz-ic-24">
                     verified_user
                   </span>
                 </div>
-                <div className="text-left">
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="font-headline-md text-headline-md text-primary font-bold">
-                      99.4%
-                    </span>
-                    <span className="font-label-sm text-label-sm text-secondary font-semibold">
-                      SATISFACTION
-                    </span>
+                <div className="wz-testi-metric-txt">
+                  <div className="wz-testi-metric-top">
+                    <span className="wz-testi-metric-val">99.4%</span>
+                    <span className="wz-testi-metric-tag">SATISFACTION</span>
                   </div>
-                  <p className="font-body-sm text-body-sm text-on-surface-variant">
+                  <p className="wz-testi-metric-sub">
                     Recommended by 9 out of 10 clients
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center justify-center gap-4 py-2">
-                <div className="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-secondary">
-                  <span className="material-symbols-outlined text-2xl">
+              <div className="wz-testi-metric-cell">
+                <div className="wz-testi-metric-icon">
+                  <span className="material-symbols-outlined wz-ic-24">
                     shield
                   </span>
                 </div>
-                <div className="text-left">
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="font-headline-md text-headline-md text-primary font-bold">
-                      0.00%
-                    </span>
-                    <span className="font-label-sm text-label-sm text-secondary font-semibold">
-                      PFAS • LEAD
-                    </span>
+                <div className="wz-testi-metric-txt">
+                  <div className="wz-testi-metric-top">
+                    <span className="wz-testi-metric-val">0.00%</span>
+                    <span className="wz-testi-metric-tag">PFAS • LEAD</span>
                   </div>
-                  <p className="font-body-sm text-body-sm text-on-surface-variant">
+                  <p className="wz-testi-metric-sub">
                     Zero microplastics detected post-filtration
                   </p>
                 </div>

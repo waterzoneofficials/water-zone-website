@@ -34,7 +34,7 @@ export default function ServiceLocationPage({
   return (
     <Suspense
       fallback={
-        <div className="w-full min-h-[60vh] bg-[#f4f8ff] flex items-center justify-center text-sm font-semibold text-slate-500">
+        <div className="wz-suspense-fallback">
           Loading regional water purification details...
         </div>
       }
@@ -97,7 +97,7 @@ async function ServiceLocationContent({
   ];
 
   return (
-    <div className="flex flex-col w-full bg-[#f4f8ff]">
+    <div className="wz-page-col-surface">
       {/* ═══════════════════════════════════════════
           1. SERVICE AREA HERO
           ═══════════════════════════════════════════ */}
@@ -126,8 +126,8 @@ async function ServiceLocationContent({
       {/* ═══════════════════════════════════════════
           2. FLOATING CREDENTIALS RIBBON
           ═══════════════════════════════════════════ */}
-      <section className="relative z-20 max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10 w-full -mt-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 bg-white rounded-2xl border border-slate-200/80 shadow-[0_14px_40px_rgba(2,49,141,0.08)] p-4 sm:p-5">
+      <section className="wz-loc-ribbon-sec">
+        <div className="wz-loc-ribbon-card">
           {[
             {
               icon: "verified",
@@ -150,22 +150,15 @@ async function ServiceLocationContent({
               desc: "Homes, apartments & factories",
             },
           ].map((stat) => (
-            <div
-              key={stat.title}
-              className="flex items-center gap-3.5 p-2 sm:p-3 rounded-xl hover:bg-[#f4f8ff] transition-colors"
-            >
-              <div className="w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 text-primary-blue flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-xl">
+            <div key={stat.title} className="wz-loc-ribbon-item">
+              <div className="wz-loc-ribbon-icon">
+                <span className="material-symbols-outlined wz-ic-20">
                   {stat.icon}
                 </span>
               </div>
-              <div className="min-w-0">
-                <h3 className="text-sm font-bold text-slate-900 truncate">
-                  {stat.title}
-                </h3>
-                <p className="text-[11px] text-slate-500 truncate mt-0.5">
-                  {stat.desc}
-                </p>
+              <div className="wz-dt-av-meta">
+                <h3 className="wz-loc-ribbon-title">{stat.title}</h3>
+                <p className="wz-loc-ribbon-desc">{stat.desc}</p>
               </div>
             </div>
           ))}
@@ -175,61 +168,45 @@ async function ServiceLocationContent({
       {/* ═══════════════════════════════════════════
           3. EDITORIAL SPLIT FEATURE & BENEFITS
           ═══════════════════════════════════════════ */}
-      <section className="w-full py-14">
-        <div className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <section className="wz-loc-split-sec">
+        <div className="wz-container">
+          <div className="wz-loc-split-grid">
             {/* Left Column: Numbered Service & Purity Pillars + Daily Uses */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="wz-loc-left">
               <div>
-                <span className="text-[11px] font-bold text-primary-blue uppercase tracking-widest block mb-1.5">
+                <span className="wz-loc-eyebrow">
                   Why Choose Water Zone in {place}
                 </span>
-                <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
+                <h2 className="wz-loc-h2">
                   Pure Mineralized Drinking Water Delivered to Your Doorstep
                 </h2>
               </div>
 
-              <div className="space-y-4">
+              <div className="wz-loc-pillars">
                 {PILLARS.map((pillar) => (
-                  <div
-                    key={pillar.step}
-                    className="group bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs hover:border-primary-blue/50 hover:shadow-lg transition-all flex items-start gap-5"
-                  >
-                    <div className="w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 text-primary-blue font-bold text-sm flex items-center justify-center shrink-0 group-hover:bg-primary-blue group-hover:text-white transition-colors">
-                      {pillar.step}
-                    </div>
+                  <div key={pillar.step} className="wz-loc-pillar-card">
+                    <div className="wz-loc-pillar-num">{pillar.step}</div>
                     <div>
-                      <h3 className="text-lg font-bold text-slate-900 mb-1.5">
-                        {pillar.title}
-                      </h3>
-                      <p className="text-sm text-slate-600 leading-relaxed">
-                        {pillar.desc}
-                      </p>
+                      <h3 className="wz-loc-pillar-h3">{pillar.title}</h3>
+                      <p className="wz-loc-pillar-p">{pillar.desc}</p>
                     </div>
                   </div>
                 ))}
               </div>
 
               {/* Daily Pure Water Applications */}
-              <div className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs">
-                <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-4">
+              <div className="wz-loc-usage-card">
+                <span className="wz-loc-usage-lbl">
                   Filtered Pure Water Ideal For Every Daily Use in {place}
                 </span>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="wz-loc-usage-grid">
                   {USAGE_APPLICATIONS.map((app) => (
-                    <div
-                      key={app.label}
-                      className="p-3.5 rounded-xl bg-[#f4f8ff] border border-blue-100 flex flex-col items-center text-center"
-                    >
-                      <span className="material-symbols-outlined text-primary-blue text-2xl mb-1.5">
+                    <div key={app.label} className="wz-loc-usage-tile">
+                      <span className="material-symbols-outlined wz-loc-usage-icon">
                         {app.icon}
                       </span>
-                      <span className="text-xs font-bold text-slate-900 leading-snug">
-                        {app.label}
-                      </span>
-                      <span className="text-[10px] font-semibold text-primary-blue mt-1">
-                        {app.sub}
-                      </span>
+                      <span className="wz-loc-usage-name">{app.label}</span>
+                      <span className="wz-loc-usage-sub">{app.sub}</span>
                     </div>
                   ))}
                 </div>
@@ -237,41 +214,38 @@ async function ServiceLocationContent({
             </div>
 
             {/* Right Column: High-Contrast Best Price + Domestic/Industrial Stack */}
-            <div className="lg:col-span-5 space-y-6">
+            <div className="wz-loc-right">
               {/* Best Price Featured Card */}
-              <div className="rounded-3xl bg-gradient-to-br from-[#061124] via-primary-blue to-[#0b2a6d] text-white p-7 sm:p-8 shadow-[0_20px_50px_rgba(2,49,141,0.22)] relative overflow-hidden">
-                <div className="absolute -right-12 -bottom-12 w-52 h-52 bg-blue-400/20 rounded-full blur-3xl pointer-events-none" />
-                <div className="relative z-10 space-y-4">
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-bold uppercase tracking-wider text-blue-100">
-                    <span className="material-symbols-outlined text-sm">
+              <div className="wz-loc-best-card">
+                <div className="wz-loc-best-glow" />
+                <div className="wz-loc-best-inner">
+                  <div className="wz-loc-best-badge">
+                    <span className="material-symbols-outlined wz-ic-14">
                       sell
                     </span>
                     <span>Best Value in {place}</span>
                   </div>
 
-                  <h3 className="text-2xl font-bold text-white leading-snug">
+                  <h3 className="wz-loc-best-h3">
                     Water Purifier at Best Price in {place}
                   </h3>
 
-                  <p className="text-sm text-blue-100 leading-relaxed">
+                  <p className="wz-loc-best-p">
                     As a leader in Water Purifier distribution across
                     Coimbatore, Water Zone brings you the finest quality RO, UV,
                     and conditioning systems at transparent, competitive pricing.
                   </p>
 
-                  <div className="pt-2 flex flex-wrap items-center gap-3">
-                    <Link
-                      href="/our-products"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-primary-blue text-xs font-bold hover:bg-blue-50 transition-colors shadow-sm"
-                    >
+                  <div className="wz-loc-best-actions">
+                    <Link href="/our-products" className="wz-loc-best-cta">
                       <span>Explore All Models</span>
-                      <span className="material-symbols-outlined text-sm">
+                      <span className="material-symbols-outlined wz-ic-14">
                         arrow_forward
                       </span>
                     </Link>
                     <Link
                       href="/contact-us#schedule"
-                      className="text-xs font-bold text-white underline underline-offset-4 hover:text-blue-200"
+                      className="wz-loc-best-quote"
                     >
                       Get Quote Now
                     </Link>
@@ -280,26 +254,24 @@ async function ServiceLocationContent({
               </div>
 
               {/* Domestic & Industrial Card */}
-              <div className="rounded-3xl bg-white border border-slate-200/80 p-7 sm:p-8 shadow-xs space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-slate-100">
-                  <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 text-primary-blue flex items-center justify-center shrink-0">
-                      <span className="material-symbols-outlined">
-                        precision_manufacturing
-                      </span>
-                    </div>
-                    <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-primary-blue block">
-                        Residential &amp; Commercial
-                      </span>
-                      <h3 className="text-lg font-bold text-slate-900">
-                        Domestic &amp; Industrial RO in {place}
-                      </h3>
-                    </div>
+              <div className="wz-loc-ind-card">
+                <div className="wz-loc-ind-head">
+                  <div className="wz-loc-ind-icon">
+                    <span className="material-symbols-outlined">
+                      precision_manufacturing
+                    </span>
+                  </div>
+                  <div>
+                    <span className="wz-loc-ind-kicker">
+                      Residential &amp; Commercial
+                    </span>
+                    <h3 className="wz-loc-ind-h3">
+                      Domestic &amp; Industrial RO in {place}
+                    </h3>
                   </div>
                 </div>
 
-                <p className="text-sm text-slate-600 leading-relaxed">
+                <p className="wz-loc-ind-p">
                   {place} is a growing hub facing evolving groundwater and
                   drinking water purity challenges. Water Zone recommends
                   combining Reverse Osmosis (RO) to remove maximum dissolved
@@ -307,12 +279,9 @@ async function ServiceLocationContent({
                   your home or industrial facility healthy, mineralized water.
                 </p>
 
-                <div className="flex flex-wrap gap-2 pt-1">
+                <div className="wz-loc-tags">
                   {SOLUTIONS_TAGS.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-3 py-1.5 rounded-full bg-[#f4f8ff] border border-blue-100 text-primary-blue text-[11px] font-bold"
-                    >
+                    <span key={tag} className="wz-loc-tag">
                       {tag}
                     </span>
                   ))}
@@ -326,14 +295,12 @@ async function ServiceLocationContent({
       {/* ═══════════════════════════════════════════
           4. SPLIT COVERAGE MAP & SERVICE AREAS DIRECTORY
           ═══════════════════════════════════════════ */}
-      <section className="w-full bg-white border-y border-slate-200/80 py-14">
-        <div className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <section className="wz-loc-map-sec">
+        <div className="wz-container">
+          <div className="wz-loc-map-head">
             <div>
-              <span className="text-[11px] font-bold text-primary-blue uppercase tracking-widest block mb-1">
-                Coimbatore Service Mesh
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+              <span className="wz-eyebrow">Coimbatore Service Mesh</span>
+              <h2 className="wz-loc-map-h2">
                 Live Map Coverage &amp; Service Directory: {place}
               </h2>
             </div>
@@ -342,54 +309,52 @@ async function ServiceLocationContent({
               href={directionsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="wz-btn-primary px-5 py-2.5 text-xs w-fit"
+              className="wz-btn-primary wz-loc-map-btn"
             >
-              <span className="material-symbols-outlined text-[16px]">
+              <span className="material-symbols-outlined wz-ic-16">
                 directions
               </span>
               <span>Open {place} in Google Maps</span>
             </a>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+          <div className="wz-loc-map-grid">
             {/* Interactive Map Column */}
-            <div className="lg:col-span-7 relative h-[380px] lg:h-auto min-h-[400px] rounded-3xl overflow-hidden border border-slate-200 bg-slate-100 shadow-sm">
+            <div className="wz-loc-map-col">
               <iframe
                 title={`Water Zone Service Map - ${place}`}
                 src={mapEmbedUrl}
-                className="w-full h-full border-0"
+                className="wz-loc-map-iframe"
                 loading="lazy"
                 allowFullScreen
                 referrerPolicy="no-referrer-when-downgrade"
               />
-              <div className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-slate-200 shadow-md flex items-center gap-2 text-xs font-bold text-slate-900">
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <div className="wz-loc-map-pill">
+                <span className="wz-map-float-dot" />
                 <span>Active Service Zone: {place}</span>
               </div>
             </div>
 
             {/* Service Locations Switcher Panel */}
-            <div className="lg:col-span-5 bg-[#f4f8ff] rounded-3xl border border-slate-200/80 p-6 sm:p-7 flex flex-col justify-between gap-6">
+            <div className="wz-loc-areas-col">
               <div>
-                <h3 className="text-lg font-bold text-slate-900 mb-1">
+                <h3 className="wz-loc-areas-h3">
                   RO Water Purifiers Across Coimbatore
                 </h3>
-                <p className="text-xs text-slate-500 mb-4">
+                <p className="wz-loc-areas-sub">
                   Select any neighborhood to explore Water Zone&apos;s doorstep
                   RO installation and maintenance availability:
                 </p>
 
-                <div className="flex flex-wrap gap-2">
+                <div className="wz-loc-area-chips">
                   {SERVICE_AREAS.map((item) => {
                     const isCurrent = item.slug === area.slug;
                     return (
                       <Link
                         key={item.slug}
                         href={`/ro-water-purifier/${item.slug}`}
-                        className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                          isCurrent
-                            ? "bg-primary-blue text-white shadow-sm"
-                            : "bg-white border border-slate-200 hover:border-primary-blue text-slate-700 hover:text-primary-blue"
+                        className={`wz-loc-area-chip ${
+                          isCurrent ? "wz-loc-area-chip-active" : ""
                         }`}
                       >
                         {item.name}
@@ -399,19 +364,19 @@ async function ServiceLocationContent({
                 </div>
               </div>
 
-              <div className="pt-5 border-t border-slate-200/80 space-y-2 text-xs text-slate-600">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-primary-blue block">
+              <div className="wz-loc-hub-footer">
+                <span className="wz-loc-ind-kicker">
                   Coimbatore Central Dispatch Hub
                 </span>
-                <p className="font-medium text-slate-800">
+                <p className="wz-loc-hub-addr">
                   NO: 12, Thirumugam Nilayam, West Power House Road, Tatabad,
                   Coimbatore - 641012
                 </p>
-                <div className="flex flex-wrap items-center gap-4 pt-1 font-bold text-slate-900">
-                  <a href="tel:+917867891999" className="hover:text-primary-blue">
+                <div className="wz-loc-hub-links">
+                  <a href="tel:+917867891999" className="wz-loc-hub-tel">
                     Customer Care: +91 7867891999
                   </a>
-                  <a href="mailto:info@waterzone.in" className="text-primary-blue hover:underline">
+                  <a href="mailto:info@waterzone.in" className="wz-loc-hub-mail">
                     info@waterzone.in
                   </a>
                 </div>
@@ -424,32 +389,32 @@ async function ServiceLocationContent({
       {/* ═══════════════════════════════════════════
           5. FLOATING ARCHITECTURAL CTA BANNER
           ═══════════════════════════════════════════ */}
-      <section className="w-full py-12">
-        <div className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10">
-          <div className="relative rounded-3xl bg-gradient-to-br from-[#061124] via-primary-blue to-[#0b2a6d] text-white p-8 sm:p-10 lg:p-12 overflow-hidden shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6">
-            <div className="absolute -right-20 -bottom-20 w-80 h-80 rounded-full bg-blue-400/20 blur-3xl pointer-events-none" />
-            <div className="relative z-10 text-center lg:text-left max-w-xl">
-              <span className="text-[11px] font-bold text-blue-200 uppercase tracking-widest block mb-2">
+      <section className="wz-loc-cta-sec">
+        <div className="wz-container">
+          <div className="wz-loc-cta-banner">
+            <div className="wz-loc-cta-glow" />
+            <div className="wz-loc-cta-copy">
+              <span className="wz-cta-eyebrow">
                 Door-Step Installation &amp; Free Water Check
               </span>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight leading-tight mb-2">
+              <h2 className="wz-loc-cta-h2">
                 Book Your RO Water Purifier in {place} Today
               </h2>
-              <p className="text-sm text-blue-100 leading-relaxed">
+              <p className="wz-loc-cta-p">
                 Schedule a complimentary TDS water audit at your home or
                 industrial facility in {place} with 24-hour doorstep support.
               </p>
             </div>
-            <div className="relative z-10 flex flex-col sm:flex-row gap-3 shrink-0 w-full sm:w-auto">
+            <div className="wz-loc-cta-btns">
               <Link
                 href="/contact-us#schedule"
-                className="wz-btn-inverse px-7 py-3.5 text-xs sm:text-sm text-center"
+                className="wz-btn-inverse wz-loc-cta-btn"
               >
                 Schedule Free TDS Test
               </Link>
               <a
                 href="tel:+917867891999"
-                className="wz-btn-inverse-outline px-7 py-3.5 text-xs sm:text-sm text-center"
+                className="wz-btn-inverse-outline wz-loc-cta-btn"
               >
                 Call +91 7867891999
               </a>

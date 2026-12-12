@@ -44,108 +44,95 @@ export default function ShowcaseHero({
 }: ShowcaseHeroProps) {
   return (
     <section
-      className={`relative w-full bg-gradient-to-b from-[#eaf2ff] via-[#f4f8ff] to-[#f4f8ff] border-b border-slate-200/70 pt-10 lg:pt-14 ${
-        extraBottomPadding ? "pb-20 lg:pb-24" : "pb-12 lg:pb-16"
+      className={`wz-showcase-sec ${
+        extraBottomPadding ? "wz-showcase-sec-pad-lg" : ""
       }`}
     >
-      <div className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10">
+      <div className="wz-showcase-inner">
         {breadcrumbCurrent && (
-          <nav
-            aria-label="Breadcrumb"
-            className="flex items-center gap-2 text-xs text-slate-500 font-medium mb-6"
-          >
-            <Link href="/" className="hover:text-primary-blue transition-colors">
+          <nav aria-label="Breadcrumb" className="wz-showcase-breadcrumb">
+            <Link href="/" className="wz-showcase-bc-link">
               Home
             </Link>
-            <span className="text-slate-300">/</span>
+            <span className="wz-showcase-bc-sep">/</span>
             <span>RO Water Purifiers in</span>
-            <span className="text-slate-300">/</span>
-            <span className="text-slate-900 font-semibold">
-              {breadcrumbCurrent}
-            </span>
+            <span className="wz-showcase-bc-sep">/</span>
+            <span className="wz-showcase-bc-cur">{breadcrumbCurrent}</span>
           </nav>
         )}
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="wz-showcase-grid">
           {/* Left Column: Clean Typography, Actions & Key Figures */}
-          <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-blue-200/80 shadow-xs text-primary-blue">
-              <span className="w-1.5 h-1.5 rounded-full bg-primary-blue" />
-              <span className="text-[11px] uppercase tracking-wider font-bold">
-                {badgeText}
-              </span>
+          <div className="wz-showcase-left">
+            <div className="wz-showcase-badge">
+              <span className="wz-showcase-badge-dot" />
+              <span className="wz-showcase-badge-txt">{badgeText}</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-[50px] font-bold text-slate-900 tracking-tight leading-[1.12]">
+            <h1 className="wz-showcase-h1">
               {titlePrefix}{" "}
-              <span className="text-primary-blue">{titleHighlight}</span>
+              <span className="wz-showcase-h1-accent">{titleHighlight}</span>
               {titleSuffix ? (
                 <>
-                  <br className="hidden sm:inline" /> {titleSuffix}
+                  <br className="wz-br-sm" /> {titleSuffix}
                 </>
               ) : null}
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
-              {subtitle}
-            </p>
+            <p className="wz-showcase-sub">{subtitle}</p>
 
-            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 pt-1">
+            <div className="wz-showcase-actions">
               <Link
                 href={primaryCtaHref}
-                className="wz-btn-primary px-6 py-3 text-sm"
+                className="wz-btn-primary wz-btn-md"
               >
                 <span>{primaryCtaLabel}</span>
-                <span className="material-symbols-outlined text-[18px]">
+                <span className="material-symbols-outlined wz-ic-18">
                   arrow_forward
                 </span>
               </Link>
 
               <Link
                 href={secondaryCtaHref}
-                className="wz-btn-outline px-6 py-3 text-sm"
+                className="wz-btn-outline wz-btn-md"
               >
                 {secondaryCtaLabel}
               </Link>
             </div>
 
             {/* Clean Divider Key Stats */}
-            <div className="pt-6 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-lg">
+            <div className="wz-showcase-stats">
               {stats.map((stat) => (
                 <div key={stat.label}>
-                  <span className="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight block">
-                    {stat.value}
-                  </span>
-                  <span className="text-xs text-slate-500 font-medium block mt-0.5">
-                    {stat.label}
-                  </span>
+                  <span className="wz-showcase-stat-val">{stat.value}</span>
+                  <span className="wz-showcase-stat-lbl">{stat.label}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Right Column: Clean Product & Plant Showcase Frame */}
-          <div className="lg:col-span-5">
-            <div className="bg-white rounded-2xl border border-slate-200/80 shadow-[0_14px_40px_rgba(2,49,141,0.06)] p-5 sm:p-8">
-              <div className="flex items-center justify-center bg-white rounded-xl py-2">
+          <div className="wz-showcase-right">
+            <div className="wz-showcase-frame">
+              <div className="wz-showcase-img-wrap">
                 <img
                   src={imageSrc}
                   alt={imageAlt}
-                  className="w-full max-w-[360px] h-[220px] sm:h-[330px] object-contain mx-auto"
+                  className="wz-showcase-img"
                 />
               </div>
 
-              <div className="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+              <div className="wz-showcase-caption-row">
                 <div>
-                  <span className="text-sm font-bold text-slate-900 block">
+                  <span className="wz-showcase-cap-title">
                     {imageCaptionTitle}
                   </span>
-                  <span className="text-xs text-slate-500 block mt-0.5">
+                  <span className="wz-showcase-cap-sub">
                     {imageCaptionSub}
                   </span>
                 </div>
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-primary-blue text-[11px] font-bold shrink-0">
-                  <span className="material-symbols-outlined text-[14px]">
+                <span className="wz-showcase-iso-pill">
+                  <span className="material-symbols-outlined wz-ic-14">
                     verified
                   </span>
                   ISO Standard

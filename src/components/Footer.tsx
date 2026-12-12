@@ -18,24 +18,24 @@ const EXPLORE_LINKS = [
 export default function Footer() {
   const pathname = usePathname();
 
-  // Hide footer completely on Dealer pages (login & panel board)
-  if (pathname?.startsWith("/dealer")) {
+  // Hide footer completely on Dealer & Franchise pages (login & panel board)
+  if (pathname?.startsWith("/dealer") || pathname?.startsWith("/franchise")) {
     return null;
   }
 
   return (
-    <footer className="w-full bg-[#f4f8ff] text-slate-900">
+    <footer className="wz-footer">
       {/* Interactive Pushpin Tear Poster Footer in Water Zone Brand Colors */}
       <PushpinTearFooter
         brand="water zone."
-        name="Water Zone • Water Treatment Solutions"
+        name="Water Zone – Your Partner in Pure Water & Smart Water Treatment Solutions."
         logoHref="/"
         logo={
-          <span className="inline-flex items-center gap-2 px-2.5 py-1 rounded-lg bg-white shadow-xs">
+          <span className="wz-footer-logo-badge">
             <img
               alt="Water Zone Logo"
               src="/water-zone.png"
-              className="h-5 sm:h-6 w-auto object-contain"
+              className="wz-footer-logo-img"
             />
           </span>
         }
@@ -94,6 +94,7 @@ export default function Footer() {
         ]}
         sideLinks={[
           { icon: "shield", label: "dealers", href: "/dealer" },
+          { icon: "shield", label: "franchise", href: "/franchise/login" },
           { icon: "doc", label: "contact", href: "/contact-us" },
         ]}
         chat={{ label: "book test", href: "/contact-us#schedule" }}
@@ -102,33 +103,31 @@ export default function Footer() {
       />
 
       {/* Seamless Continuation Strip on #f4f8ff Paper Surface: Office HQ & Service Areas Directory */}
-      <div className="w-full bg-[#f4f8ff] border-t border-blue-200/70 py-8">
-        <div className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10 space-y-6">
+      <div className="wz-footer-strip">
+        <div className="wz-footer-strip-inner">
           {/* Office HQ & Quick Book Row */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-blue-200/60">
-            <div className="space-y-1">
-              <span className="text-[11px] font-bold uppercase tracking-widest text-primary-blue block">
+          <div className="wz-footer-hq-row">
+            <div className="wz-footer-hq-info">
+              <span className="wz-footer-hq-eyebrow">
                 OFFICE (Head Quarters)
               </span>
-              <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <p className="wz-footer-hq-addr">
                 NO:12, Thirumugam Nilayam, West Power House Road, Near Post
                 Office, Tatabad, Coimbatore - 641012.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="wz-footer-hq-actions">
               <a
                 href="tel:+917867891999"
-                className="wz-btn-outline px-4 py-2 text-xs"
+                className="wz-btn-outline wz-footer-btn-call"
               >
-                <span className="material-symbols-outlined text-[15px]">
-                  call
-                </span>
+                <span className="material-symbols-outlined wz-ic-15">call</span>
                 <span>+91 7867891999</span>
               </a>
               <Link
                 href="/contact-us#schedule"
-                className="wz-btn-primary px-5 py-2 text-xs"
+                className="wz-btn-primary wz-footer-btn-book"
               >
                 Book Water Test
               </Link>
@@ -137,20 +136,20 @@ export default function Footer() {
 
           {/* RO Water Purifiers in: Service Areas */}
           <div>
-            <span className="text-[11px] text-primary-blue uppercase tracking-widest font-bold block mb-3">
+            <span className="wz-footer-areas-label">
               RO Water Purifiers in:
             </span>
-            <div className="flex flex-wrap gap-x-2.5 gap-y-2">
+            <div className="wz-footer-areas-list">
               {SERVICE_AREAS.map((area, i) => (
-                <span key={area.slug} className="inline-flex items-center gap-2.5">
+                <span key={area.slug} className="wz-footer-area-item">
                   <Link
                     href={`/ro-water-purifier/${area.slug}`}
-                    className="text-xs text-slate-600 hover:text-primary-blue font-medium transition-colors"
+                    className="wz-footer-area-link"
                   >
                     {area.name}
                   </Link>
                   {i < SERVICE_AREAS.length - 1 && (
-                    <span className="text-slate-300 text-xs">|</span>
+                    <span className="wz-footer-area-sep">|</span>
                   )}
                 </span>
               ))}

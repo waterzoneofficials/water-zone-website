@@ -34,13 +34,11 @@ export default function ProductsCatalog() {
 
   return (
     <>
-
-
       {/* Product Catalog Grid: Stadium / Arched Capsule Cards */}
-      <section className="w-full max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10 pt-10 pb-16">
+      <section className="wz-catalog-sec">
         <div>
           {filteredProducts.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+            <div className="wz-products-grid">
               {filteredProducts.map((product) => (
                 <ProductCard
                   key={product.id}
@@ -50,16 +48,16 @@ export default function ProductsCatalog() {
               ))}
             </div>
           ) : (
-            <div className="rounded-3xl bg-surface-container-lowest p-space-xl text-center shadow-sm max-w-2xl mx-auto">
-              <div className="w-14 h-14 rounded-full bg-surface-container-low flex items-center justify-center text-secondary mx-auto mb-space-md">
-                <span className="material-symbols-outlined text-3xl">
+            <div className="wz-catalog-empty">
+              <div className="wz-catalog-empty-icon">
+                <span className="material-symbols-outlined wz-ic-30">
                   autorenew
                 </span>
               </div>
-              <h3 className="font-headline-md text-headline-md text-primary mb-2">
+              <h3 className="wz-catalog-empty-h3">
                 Replacement Cartridges &amp; Accessories
               </h3>
-              <p className="font-body-md text-body-md text-on-surface-variant mb-space-lg">
+              <p className="wz-catalog-empty-p">
                 Genuine Water Zone 9-Stage replacement canisters and mineral
                 rebalancing cartridges are matched to your unit&apos;s serial
                 number and local water profile.
@@ -67,7 +65,7 @@ export default function ProductsCatalog() {
               <button
                 type="button"
                 onClick={() => openModal("Replacement Filter Cartridges")}
-                className="wz-btn-primary px-space-xl py-space-sm text-sm"
+                className="wz-btn-primary wz-catalog-empty-btn"
               >
                 Request Filter Refill
               </button>
@@ -78,107 +76,95 @@ export default function ProductsCatalog() {
 
       {/* Interactive Enquiry Modal */}
       {modalProduct && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-primary/40 backdrop-blur-sm p-4"
-          onClick={closeModal}
-        >
-          <div
-            className="bg-surface-container-lowest rounded-3xl p-space-lg lg:p-space-xl max-w-lg w-full shadow-[0_24px_48px_rgba(0,0,0,0.18)] relative"
-            onClick={(e) => e.stopPropagation()}
-          >
+        <div className="wz-modal-backdrop" onClick={closeModal}>
+          <div className="wz-modal-card" onClick={(e) => e.stopPropagation()}>
             <button
               type="button"
               onClick={closeModal}
               aria-label="Close modal"
-              className="absolute top-5 right-5 text-outline hover:text-primary transition-colors cursor-pointer"
+              className="wz-modal-close"
             >
               <span className="material-symbols-outlined">close</span>
             </button>
-            <span className="font-label-sm text-label-sm text-secondary tracking-widest uppercase block mb-1">
+            <span className="wz-modal-kicker">
               Tailored Hydrology Specification
             </span>
-            <h3 className="font-headline-md text-headline-md text-primary">
-              Enquire: {modalProduct}
-            </h3>
+            <h3 className="wz-modal-h3">Enquire: {modalProduct}</h3>
 
             {submitted ? (
-              <div className="py-space-lg text-center">
-                <div className="w-14 h-14 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center mx-auto mb-space-sm">
-                  <span className="material-symbols-outlined text-3xl">
+              <div className="wz-modal-success">
+                <div className="wz-modal-success-icon">
+                  <span className="material-symbols-outlined wz-ic-30">
                     check_circle
                   </span>
                 </div>
-                <p className="font-body-md text-body-md text-primary font-medium mb-space-md">
+                <p className="wz-modal-success-msg">
                   Thank you. A Water Zone Hydrologist has received your custom
                   inquiry and will reach out with a municipal analysis.
                 </p>
                 <button
                   type="button"
                   onClick={closeModal}
-                  className="wz-btn-primary px-space-lg py-2 text-xs"
+                  className="wz-btn-primary wz-btn-sm"
                 >
                   Close
                 </button>
               </div>
             ) : (
               <>
-                <p className="font-body-sm text-body-sm text-on-surface-variant mt-1 mb-space-md">
+                <p className="wz-modal-sub">
                   Connect with our Colorado water laboratory engineers for
                   specific water quality matching and custom installation
                   guidance.
                 </p>
                 <form
-                  className="flex flex-col gap-space-sm"
+                  className="wz-modal-form"
                   onSubmit={(e) => {
                     e.preventDefault();
                     setSubmitted(true);
                   }}
                 >
                   <div>
-                    <label className="font-label-sm text-label-sm text-outline uppercase block mb-1">
-                      Full Name
-                    </label>
+                    <label className="wz-modal-label">Full Name</label>
                     <input
-                      className="w-full px-space-md py-2.5 rounded-xl bg-surface-container-low text-body-sm font-body-sm text-primary placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-secondary"
+                      className="wz-modal-input"
                       placeholder="Elena Rostova"
                       required
                       type="text"
                     />
                   </div>
                   <div>
-                    <label className="font-label-sm text-label-sm text-outline uppercase block mb-1">
-                      Email Address
-                    </label>
+                    <label className="wz-modal-label">Email Address</label>
                     <input
-                      className="w-full px-space-md py-2.5 rounded-xl bg-surface-container-low text-body-sm font-body-sm text-primary placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-secondary"
+                      className="wz-modal-input"
                       placeholder="elena@sanctuarydesign.com"
                       required
                       type="email"
                     />
                   </div>
                   <div>
-                    <label className="font-label-sm text-label-sm text-outline uppercase block mb-1">
+                    <label className="wz-modal-label">
                       Primary Water Source / Zip Code
                     </label>
                     <input
-                      className="w-full px-space-md py-2.5 rounded-xl bg-surface-container-low text-body-sm font-body-sm text-primary placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-secondary"
+                      className="wz-modal-input"
                       placeholder="Municipal Water (80302)"
                       required
                       type="text"
                     />
                   </div>
                   <div>
-                    <label className="font-label-sm text-label-sm text-outline uppercase block mb-1">
+                    <label className="wz-modal-label">
                       Specific Hydrologic Goals or Concerns
                     </label>
                     <textarea
-                      className="w-full px-space-md py-2.5 rounded-xl bg-surface-container-low text-body-sm font-body-sm text-primary placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-secondary"
+                      className="wz-modal-input"
                       placeholder="Hardness removal, PFAS filtration, chlorine sensitivity..."
                       rows={3}
                     />
                   </div>
                   <button
-                    className="wz-btn-primary w-full py-3 text-sm mt-space-xs"
+                    className="wz-btn-primary wz-modal-submit"
                     type="submit"
                   >
                     Submit Enquiry to Water Zone Lab

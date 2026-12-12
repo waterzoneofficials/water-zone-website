@@ -66,62 +66,51 @@ export default function GalleryShowcase() {
   return (
     <>
       {/* Full-Bleed Top Banner + Centered Light Overlay Card */}
-      <section className="relative w-full h-[300px] sm:h-[380px] lg:h-[430px] overflow-hidden bg-[#041436]">
+      <section className="wz-gal-banner">
         <img
           src="https://images.unsplash.com/photo-1548839140-29a749e1bc4e?q=80&w=1600&auto=format&fit=crop"
           alt="Water Zone visual gallery banner"
-          className="absolute inset-0 w-full h-full object-cover"
+          className="wz-gal-banner-img"
         />
-        <div className="absolute inset-0 bg-[#041436]/35" />
+        <div className="wz-gal-banner-scrim" />
 
-        <div className="relative z-10 h-full max-w-[1320px] mx-auto px-4 md:px-6 lg:px-10 flex items-center justify-center pb-14 sm:pb-20">
-          <div className="bg-[#f4f8ff]/95 backdrop-blur-xs px-7 py-5 sm:px-12 sm:py-7 border border-white/80 shadow-[0_18px_45px_rgba(4,20,54,0.24)] text-center max-w-xl">
-            <span className="block text-[11px] sm:text-xs font-semibold uppercase tracking-[0.16em] text-primary-blue mb-1.5">
-              Water Zone Visual Archive
-            </span>
-            <h1 className="text-2xl sm:text-3xl lg:text-[38px] font-bold text-slate-900 tracking-tight leading-[1.15]">
+        <div className="wz-gal-banner-inner">
+          <div className="wz-gal-overlay-card">
+            <span className="wz-gal-kicker">Water Zone Visual Archive</span>
+            <h1 className="wz-gal-h1">
               Purity In Every Space{" "}
-              <span className="block text-primary-blue">
-                Gallery Made For You
-              </span>
+              <span className="wz-gal-h1-accent">Gallery Made For You</span>
             </h1>
           </div>
         </div>
       </section>
 
       {/* Overlapping 4-Column Framed Grid (Image + Image Name Only) */}
-      <section className="relative w-full bg-[#eef4ff] pb-16 sm:pb-24">
+      <section className="wz-gal-grid-sec">
         {/* Bottom-Right Deep Navy Accent Block matching reference UI composition */}
-        <div
-          aria-hidden="true"
-          className="hidden sm:block pointer-events-none absolute right-0 bottom-0 w-[26%] lg:w-[22%] h-[58%] bg-[#041436]"
-        />
+        <div aria-hidden="true" className="wz-gal-navy-accent" />
 
-        <div className="relative z-20 max-w-[1320px] mx-auto px-4 md:px-6 lg:px-10 -mt-16 sm:-mt-24 lg:-mt-28">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 lg:gap-7">
+        <div className="wz-gal-grid-wrap">
+          <div className="wz-gal-grid">
             {GALLERY_ITEMS.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => setSelectedItem(item)}
-                className="group bg-white p-3.5 sm:p-4 border border-slate-200/70 shadow-[0_14px_34px_rgba(2,49,141,0.10)] hover:-translate-y-1.5 hover:shadow-[0_20px_44px_rgba(2,49,141,0.18)] transition-all duration-300 text-left cursor-pointer flex flex-col"
+                className="wz-gal-card"
               >
-                <div className="aspect-square w-full overflow-hidden bg-slate-100">
+                <div className="wz-gal-thumb-box">
                   <img
                     src={item.image}
                     alt={item.title}
-                    className={`w-full h-full transition-transform duration-500 group-hover:scale-105 ${
-                      item.isLocal
-                        ? "object-contain bg-white p-2"
-                        : "object-cover"
-                    }`}
+                    className={
+                      item.isLocal ? "wz-gal-img-contain" : "wz-gal-img-cover"
+                    }
                   />
                 </div>
 
-                <div className="pt-3.5 pb-1 px-0.5">
-                  <h2 className="text-sm sm:text-[15px] font-bold text-slate-900 tracking-tight leading-snug line-clamp-2">
-                    {item.title}
-                  </h2>
+                <div className="wz-gal-card-title-wrap">
+                  <h2 className="wz-gal-card-title">{item.title}</h2>
                 </div>
               </button>
             ))}
@@ -132,33 +121,31 @@ export default function GalleryShowcase() {
       {/* Minimal Lightbox Preview (Image & Image Name Only) */}
       {selectedItem && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-md"
+          className="wz-lightbox-backdrop"
           onClick={() => setSelectedItem(null)}
         >
           <div
-            className="relative w-full max-w-2xl bg-white p-4 sm:p-6 shadow-2xl border border-slate-200"
+            className="wz-lightbox-card"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="aspect-[4/3] w-full overflow-hidden bg-slate-100">
+            <div className="wz-lightbox-stage">
               <img
                 src={selectedItem.image}
                 alt={selectedItem.title}
-                className={`w-full h-full ${
+                className={
                   selectedItem.isLocal
-                    ? "object-contain bg-white p-4"
-                    : "object-cover"
-                }`}
+                    ? "wz-lightbox-img-contain"
+                    : "wz-lightbox-img-cover"
+                }
               />
             </div>
 
-            <div className="pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <h3 className="text-base sm:text-lg font-bold text-slate-900">
-                {selectedItem.title}
-              </h3>
+            <div className="wz-lightbox-foot">
+              <h3 className="wz-lightbox-title">{selectedItem.title}</h3>
               <button
                 type="button"
                 onClick={() => setSelectedItem(null)}
-                className="wz-btn-outline px-5 py-2 text-xs self-end sm:self-auto"
+                className="wz-btn-outline wz-lightbox-close"
               >
                 Close
               </button>

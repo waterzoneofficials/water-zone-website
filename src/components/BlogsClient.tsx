@@ -170,31 +170,31 @@ export default function BlogsClient() {
       : filtered;
 
   return (
-    <div className="w-full bg-[#f4f8ff]">
+    <div className="wz-page-col-surface">
       {/* ═══════════════════════════════════════════
           1. EDITORIAL JOURNAL HEADER
           ═══════════════════════════════════════════ */}
-      <section className="relative w-full pt-12 pb-10 overflow-hidden bg-gradient-to-b from-[#ebf2ff] via-[#f4f8ff] to-[#f4f8ff] border-b border-slate-200/70">
-        <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[780px] h-[360px] bg-primary-blue/10 blur-[110px] pointer-events-none rounded-full" />
+      <section className="wz-blog-hero">
+        <div className="wz-blog-hero-glow" />
 
-        <div className="max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10 relative z-10">
-          <div className="flex flex-wrap items-center gap-3 mb-5">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-blue-200/80 text-primary-blue text-[11px] font-bold uppercase tracking-widest shadow-xs">
-              <span className="w-2 h-2 rounded-full bg-primary-blue animate-ping" />
+        <div className="wz-container wz-blog-hero-inner">
+          <div className="wz-blog-meta-bar">
+            <span className="wz-blog-pub-pill">
+              <span className="wz-blog-pub-dot" />
               <span>Water Zone Publications</span>
             </span>
-            <span className="text-xs font-semibold text-slate-500 uppercase tracking-wider">
+            <span className="wz-blog-vol">
               Volume IV • Issue 24 • Peer-Reviewed Research
             </span>
           </div>
 
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-8">
-            <div className="max-w-3xl">
-              <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-bold text-slate-900 tracking-tight leading-[1.08] mb-3">
+          <div className="wz-blog-title-row">
+            <div className="wz-blog-title-col">
+              <h1 className="wz-blog-h1">
                 The Hydration &amp;{" "}
-                <span className="text-primary-blue">Purity Journal</span>
+                <span className="wz-showcase-h1-accent">Purity Journal</span>
               </h1>
-              <p className="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+              <p className="wz-blog-sub">
                 Evidence-based research on drinking water science, mineral
                 bioavailability, TDS toxicology, and modern architectural
                 purification systems.
@@ -202,13 +202,13 @@ export default function BlogsClient() {
             </div>
 
             {/* Search Input Pill */}
-            <div className="w-full lg:w-[400px] flex flex-col gap-2">
-              <div className="relative flex items-center bg-white border border-slate-200 focus-within:border-primary-blue focus-within:ring-4 focus-within:ring-primary-blue/10 rounded-full shadow-sm px-4 py-2.5 transition-all">
-                <span className="material-symbols-outlined text-primary-blue mr-2.5 shrink-0 text-[20px]">
+            <div className="wz-blog-search-col">
+              <div className="wz-blog-search-box">
+                <span className="material-symbols-outlined wz-blog-search-icon wz-ic-20">
                   search
                 </span>
                 <input
-                  className="w-full bg-transparent text-sm font-medium text-slate-800 placeholder:text-slate-400 focus:outline-none"
+                  className="wz-blog-search-input"
                   placeholder="Search toxicology, RO, minerals..."
                   type="text"
                   value={searchQuery}
@@ -219,19 +219,19 @@ export default function BlogsClient() {
                     type="button"
                     aria-label="Clear search"
                     onClick={() => setSearchQuery("")}
-                    className="text-slate-400 hover:text-slate-800 transition-colors p-1 cursor-pointer"
+                    className="wz-blog-clear-btn"
                   >
-                    <span className="material-symbols-outlined text-base">
+                    <span className="material-symbols-outlined wz-ic-16">
                       close
                     </span>
                   </button>
                 )}
               </div>
-              <div className="flex items-center justify-between px-2 text-[11px]">
-                <span className="text-slate-500 font-medium">
+              <div className="wz-blog-search-hint">
+                <span className="wz-loc-areas-sub">
                   Showing curated research briefs
                 </span>
-                <span className="text-primary-blue font-bold">
+                <span className="wz-ic-primary wz-contact-key">
                   Updated Bi-weekly
                 </span>
               </div>
@@ -239,8 +239,8 @@ export default function BlogsClient() {
           </div>
 
           {/* Segmented Category Filter Bar */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
-            <div className="inline-flex items-center gap-1.5 p-1.5 rounded-full bg-white border border-slate-200/80 shadow-xs">
+          <div className="wz-blog-cat-scroll scrollbar-none">
+            <div className="wz-blog-cat-pill-group">
               {CATEGORIES.map((cat) => {
                 const isActive = activeCategory === cat.id;
                 return (
@@ -248,9 +248,7 @@ export default function BlogsClient() {
                     key={cat.id}
                     type="button"
                     onClick={() => setActiveCategory(cat.id)}
-                    className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap cursor-pointer ${isActive
-                      ? "bg-primary-blue text-white shadow-sm"
-                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+                    className={`wz-blog-cat-btn ${isActive ? "wz-blog-cat-btn-active" : ""
                       }`}
                   >
                     {cat.label}
@@ -265,53 +263,47 @@ export default function BlogsClient() {
       {/* ═══════════════════════════════════════════
           2. FEATURED LEAD ARTICLE
           ═══════════════════════════════════════════ */}
-      <section className="w-full max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10 py-10">
-        <div className="relative w-full rounded-3xl bg-white border border-slate-200/80 shadow-[0_16px_48px_rgba(2,49,141,0.06)] overflow-hidden transition-all hover:shadow-[0_24px_60px_rgba(2,49,141,0.1)]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+      <section className="wz-blog-lead-sec">
+        <div className="wz-blog-lead-card">
+          <div className="wz-blog-lead-grid">
             {/* Image Side */}
-            <div className="lg:col-span-7 relative min-h-[240px] sm:min-h-[340px] lg:min-h-[480px] overflow-hidden group">
-              <div
-                className="w-full h-full bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105"
-                style={{
-                  backgroundImage:
-                    "url('https://lh3.googleusercontent.com/aida-public/AB6AXuCgxXUXG8aANK-VJPQi0vhrqi4-DeOQUNuJzpL8BZgs2vkodvfQIa3-ls_gl2pGHPtL8FjJfIumQ3HrBm2HFKUd1n7I2p65GGAbUa7x7oRRK60IrrPRCytXO9EZKUilWtE8tI7vp0AJHFbfuKJTwvX2MXFJaFGac6BleL2QULKNjzYM89723kOjdd-SGk4CIoMtcg977SeDxMIcNPY-CWKH2U4cLCg-8TSTElw7dow')",
-                }}
+            <div className="wz-blog-lead-media">
+              <img
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgxXUXG8aANK-VJPQi0vhrqi4-DeOQUNuJzpL8BZgs2vkodvfQIa3-ls_gl2pGHPtL8FjJfIumQ3HrBm2HFKUd1n7I2p65GGAbUa7x7oRRK60IrrPRCytXO9EZKUilWtE8tI7vp0AJHFbfuKJTwvX2MXFJaFGac6BleL2QULKNjzYM89723kOjdd-SGk4CIoMtcg977SeDxMIcNPY-CWKH2U4cLCg-8TSTElw7dow"
+                alt="PFAS and Microplastics in Municipal Tap Water"
+                className="wz-blog-cover-img"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent lg:hidden" />
-              <div className="absolute top-5 left-5 z-10 flex flex-wrap items-center gap-2">
-                <span className="px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-primary-blue text-[11px] font-bold tracking-widest uppercase shadow-sm">
+              <div className="wz-blog-lead-scrim" />
+              <div className="wz-blog-lead-badges">
+                <span className="wz-blog-badge-white">
                   Featured Investigation
                 </span>
-                <span className="px-3 py-1.5 rounded-full bg-primary-blue text-white text-[11px] font-bold uppercase tracking-wider shadow-sm">
-                  Toxicology Report
-                </span>
+                <span className="wz-blog-badge-blue">Toxicology Report</span>
               </div>
             </div>
 
             {/* Content Side */}
-            <div className="lg:col-span-5 p-6 sm:p-8 lg:p-10 flex flex-col justify-between bg-white">
-              <div className="flex flex-col gap-4">
-                <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 font-medium">
-                  <span className="text-primary-blue font-bold tracking-wider uppercase">
-                    Water Science
-                  </span>
+            <div className="wz-blog-lead-body">
+              <div className="wz-blog-lead-top">
+                <div className="wz-blog-lead-meta">
+                  <span className="wz-blog-lead-cat">Water Science</span>
                   <span>•</span>
                   <span>Published Oct 14, 2024</span>
                   <span>•</span>
-                  <span className="inline-flex items-center gap-1 text-slate-500">
-                    <span className="material-symbols-outlined text-[15px]">
+                  <span className="wz-blog-read-time">
+                    <span className="material-symbols-outlined wz-ic-15">
                       schedule
                     </span>
                     <span>8 min read</span>
                   </span>
                 </div>
 
-                <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight leading-snug">
+                <h2 className="wz-blog-lead-h2">
                   PFAS and Microplastics in Municipal Tap Water: What Modern
                   Homeowners Need to Know in 2025
                 </h2>
 
-                <p className="text-sm sm:text-base text-slate-600 leading-relaxed line-clamp-3">
+                <p className="wz-blog-lead-excerpt">
                   Per- and polyfluoroalkyl substances (PFAS) persistently elude
                   standard municipal chlorination cycles. Dr. Vance synthesizes
                   five national water basin audits to dissect the physiological
@@ -319,16 +311,16 @@ export default function BlogsClient() {
                   particulate rejection.
                 </p>
 
-                <div className="p-4 rounded-2xl bg-blue-50/70 border border-blue-100 mt-1">
-                  <div className="flex items-center gap-2 mb-1.5">
-                    <span className="material-symbols-outlined text-primary-blue text-base">
+                <div className="wz-blog-bench">
+                  <div className="wz-blog-bench-head">
+                    <span className="material-symbols-outlined wz-ic-primary wz-ic-16">
                       verified_user
                     </span>
-                    <span className="text-[11px] uppercase tracking-wider text-slate-900 font-bold">
+                    <span className="wz-blog-bench-lbl">
                       Laboratory Benchmark
                     </span>
                   </div>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  <p className="wz-blog-bench-p">
                     99.87% elimination of PFOS/PFOA congeners demonstrated when
                     utilizing multi-pass polyamide thin-film composite
                     membranes.
@@ -336,18 +328,16 @@ export default function BlogsClient() {
                 </div>
               </div>
 
-              <div className="pt-6 mt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
-                <div className="flex items-center gap-3">
+              <div className="wz-blog-lead-foot">
+                <div className="wz-blog-author">
                   <img
                     alt="Dr. Elena Vance"
-                    className="w-11 h-11 rounded-full object-cover border border-slate-200 shadow-xs"
+                    className="wz-blog-author-img"
                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuoty6HASk8YAsaujb1wynXQJAhXyhdlknE8iBbG4qtOwuxgYeiA98TLnyyxar41KZFDpyj51O4qBYFc8EY2r7nYYWffN2hnE5V4AR7dWvA5sCk5s1yyI8fbZZrcgOHg0LrAOBmorhz2pDHZpqcXvqYpk2PW2ZcFe4B9zySAgGS0D_Ax73g5uw6TZw0n1jJVvjAYIxXq5SilAki6pwnjK4fb4FzyJv0ZVSJZD1dMA"
                   />
-                  <div className="flex flex-col leading-tight">
-                    <span className="text-sm font-bold text-slate-900">
-                      Dr. Elena Vance
-                    </span>
-                    <span className="text-[11px] text-slate-500">
+                  <div className="wz-blog-author-meta">
+                    <span className="wz-blog-author-name">Dr. Elena Vance</span>
+                    <span className="wz-blog-author-role">
                       Lead Toxicologist &amp; Fellow
                     </span>
                   </div>
@@ -375,10 +365,10 @@ export default function BlogsClient() {
                         "Per- and polyfluoroalkyl substances (PFAS) persistently elude standard municipal chlorination cycles. Across five national water basin audits, thin-film composite reverse osmosis membranes rated at 0.0001 microns achieved 99.87% elimination of PFOS/PFOA congeners and 100% interception of microplastic fibers.",
                     })
                   }
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-primary-blue hover:bg-primary-blue/90 text-white text-xs font-bold rounded-full shadow-md shadow-primary-blue/20 transition-all cursor-pointer shrink-0"
+                  className="wz-blog-read-btn"
                 >
                   <span>Read Full Article</span>
-                  <span className="material-symbols-outlined text-sm">
+                  <span className="material-symbols-outlined wz-ic-14">
                     arrow_forward
                   </span>
                 </button>
@@ -391,27 +381,21 @@ export default function BlogsClient() {
       {/* ═══════════════════════════════════════════
           3. CURATED ARTICLE GRID
           ═══════════════════════════════════════════ */}
-      <section className="w-full max-w-[1440px] mx-auto px-4 md:px-6 lg:px-10 py-6">
-        <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4 mb-8">
+      <section className="wz-blog-grid-sec">
+        <div className="wz-blog-grid-head">
           <div>
-            <span className="text-[11px] uppercase tracking-widest text-primary-blue font-bold block">
-              Curated Archives
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1">
+            <span className="wz-pdetail-related-kicker">Curated Archives</span>
+            <h2 className="wz-blog-grid-h2">
               Peer-Reviewed Field Studies &amp; Design Notes
             </h2>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 bg-white p-1 rounded-full border border-slate-200/80 shadow-xs">
-            <span className="text-xs font-medium text-slate-400 pl-3 pr-1">
-              Sort:
-            </span>
+          <div className="wz-blog-sort-bar">
+            <span className="wz-blog-sort-lbl">Sort:</span>
             <button
               type="button"
               onClick={() => setSortBy("recent")}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${sortBy === "recent"
-                ? "bg-primary-blue text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+              className={`wz-blog-sort-btn ${sortBy === "recent" ? "wz-blog-sort-btn-active" : ""
                 }`}
             >
               Most Recent
@@ -419,9 +403,7 @@ export default function BlogsClient() {
             <button
               type="button"
               onClick={() => setSortBy("impact")}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${sortBy === "impact"
-                ? "bg-primary-blue text-white shadow-xs"
-                : "text-slate-600 hover:text-slate-900"
+              className={`wz-blog-sort-btn ${sortBy === "impact" ? "wz-blog-sort-btn-active" : ""
                 }`}
             >
               Highest Impact
@@ -430,57 +412,54 @@ export default function BlogsClient() {
         </div>
 
         {sorted.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          <div className="wz-blog-grid">
             {sorted.map((article) => (
               <article
                 key={article.id}
                 onClick={() => setSelectedArticle(article)}
-                className="flex flex-col rounded-2xl bg-white border border-slate-200/80 shadow-xs hover:border-primary-blue/40 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden group cursor-pointer"
+                className="wz-blog-card"
               >
-                <div className="relative h-56 w-full overflow-hidden bg-slate-100">
-                  <div
-                    className="w-full h-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                    style={{ backgroundImage: `url('${article.image}')` }}
+                <div className="wz-blog-card-media">
+                  <img
+                    src={article.image}
+                    alt={article.title}
+                    className="wz-blog-cover-img"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent" />
-                  <div className="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
-                    <span className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-[11px] font-bold text-primary-blue shadow-xs">
+                  <div className="wz-blog-card-scrim" />
+                  <div className="wz-blog-card-badges">
+                    <span className="wz-blog-cat-pill">
                       {article.categoryLabel}
                     </span>
-                    <span className="px-2.5 py-1 rounded-full bg-slate-900/75 backdrop-blur-md text-[10px] font-bold text-white">
+                    <span className="wz-blog-impact-pill">
                       Impact {article.impactScore}
                     </span>
                   </div>
                 </div>
 
-                <div className="p-6 flex-1 flex flex-col justify-between">
+                <div className="wz-blog-card-body">
                   <div>
-                    <div className="flex items-center gap-2 text-xs font-medium text-slate-400 mb-2">
+                    <div className="wz-blog-card-meta">
                       <span>{article.date}</span>
                       <span>•</span>
                       <span>{article.readTime}</span>
                     </div>
-                    <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-primary-blue transition-colors line-clamp-2 leading-snug">
-                      {article.title}
-                    </h3>
-                    <p className="text-sm text-slate-600 leading-relaxed line-clamp-3">
-                      {article.excerpt}
-                    </p>
+                    <h3 className="wz-blog-card-h3">{article.title}</h3>
+                    <p className="wz-blog-card-excerpt">{article.excerpt}</p>
                   </div>
 
-                  <div className="pt-4 mt-5 border-t border-slate-100 flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                      <span className="w-8 h-8 rounded-full bg-blue-50 border border-blue-100 flex items-center justify-center text-xs text-primary-blue font-bold">
+                  <div className="wz-blog-card-foot">
+                    <div className="wz-blog-avatar-row">
+                      <span className="wz-blog-initials">
                         {article.initials}
                       </span>
-                      <span className="text-xs text-slate-700 font-semibold">
+                      <span className="wz-blog-author-short">
                         {article.author}
                       </span>
                     </div>
 
-                    <span className="text-primary-blue group-hover:translate-x-0.5 transition-all inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider">
+                    <span className="wz-blog-read-more">
                       <span>Read</span>
-                      <span className="material-symbols-outlined text-[16px]">
+                      <span className="material-symbols-outlined wz-ic-16">
                         arrow_forward
                       </span>
                     </span>
@@ -490,14 +469,12 @@ export default function BlogsClient() {
             ))}
           </div>
         ) : (
-          <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center">
-            <span className="material-symbols-outlined text-4xl text-slate-300 mb-2">
+          <div className="wz-blog-empty">
+            <span className="material-symbols-outlined wz-blog-empty-icon">
               article
             </span>
-            <p className="text-base font-bold text-slate-800">
-              No matching articles found
-            </p>
-            <p className="text-sm text-slate-500 mt-1">
+            <p className="wz-blog-empty-title">No matching articles found</p>
+            <p className="wz-blog-empty-desc">
               Try clearing your search or selecting another category.
             </p>
             <button
@@ -506,7 +483,7 @@ export default function BlogsClient() {
                 setSearchQuery("");
                 setActiveCategory("all");
               }}
-              className="wz-btn-primary mt-4 px-5 py-2 text-xs"
+              className="wz-btn-primary wz-blog-reset-btn"
             >
               Reset Filters
             </button>
@@ -519,53 +496,51 @@ export default function BlogsClient() {
           ═══════════════════════════════════════════ */}
       {selectedArticle && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md"
+          className="wz-blog-modal-backdrop"
           onClick={() => setSelectedArticle(null)}
         >
           <div
-            className="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200 relative"
+            className="wz-blog-modal-card"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               type="button"
               aria-label="Close article"
               onClick={() => setSelectedArticle(null)}
-              className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/95 text-slate-900 flex items-center justify-center hover:bg-slate-100 cursor-pointer shadow-md"
+              className="wz-blog-modal-close"
             >
               <span className="material-symbols-outlined">close</span>
             </button>
-            <div className="h-60 w-full relative bg-slate-100">
+            <div className="wz-blog-modal-img-box">
               <img
                 alt={selectedArticle.title}
                 src={selectedArticle.image}
-                className="w-full h-full object-cover"
+                className="wz-spotlight-img"
               />
             </div>
-            <div className="p-6 sm:p-8 space-y-4">
-              <div className="flex flex-wrap items-center gap-2 text-xs text-primary-blue uppercase font-bold tracking-wider">
+            <div className="wz-blog-modal-body">
+              <div className="wz-blog-modal-meta">
                 <span>{selectedArticle.categoryLabel}</span>
                 <span>•</span>
-                <span className="text-slate-500">{selectedArticle.date}</span>
+                <span className="wz-blog-modal-muted">
+                  {selectedArticle.date}
+                </span>
                 <span>•</span>
-                <span className="text-slate-500">{selectedArticle.readTime}</span>
+                <span className="wz-blog-modal-muted">
+                  {selectedArticle.readTime}
+                </span>
               </div>
-              <h3 className="text-2xl font-bold text-slate-900 leading-snug">
-                {selectedArticle.title}
-              </h3>
-              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                {selectedArticle.excerpt}
-              </p>
-              <p className="text-sm sm:text-base text-slate-800 leading-relaxed">
-                {selectedArticle.fullText}
-              </p>
-              <div className="pt-4 flex items-center justify-between border-t border-slate-100">
-                <span className="text-xs font-bold text-slate-700">
+              <h3 className="wz-blog-modal-h3">{selectedArticle.title}</h3>
+              <p className="wz-blog-modal-p">{selectedArticle.excerpt}</p>
+              <p className="wz-blog-modal-full">{selectedArticle.fullText}</p>
+              <div className="wz-blog-modal-foot">
+                <span className="wz-blog-modal-author">
                   By {selectedArticle.author}
                 </span>
                 <button
                   type="button"
                   onClick={() => setSelectedArticle(null)}
-                  className="wz-btn-primary px-6 py-2 text-xs"
+                  className="wz-btn-primary wz-blog-modal-close-btn"
                 >
                   Close Brief
                 </button>

@@ -121,57 +121,49 @@ function InvoiceFormContent() {
   }
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6">
-      {/* Header */}
-      <div className="bg-white p-6 rounded-2xl border border-slate-200/70 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
-        <Link
-          href="/dealer/invoices"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-blue hover:underline mb-2"
-        >
-          <span className="material-symbols-outlined text-base">
-            arrow_back
-          </span>
-          <span>Back to Invoices List</span>
-        </Link>
-        <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
-          {editingId ? "Edit Tax Invoice" : "Create New Invoice"}
-        </h1>
-        <p className="text-sm text-slate-500 mt-0.5">
-          {editingId
-            ? `Updating billing record ${invoiceNo}.`
-            : "Generate a GST-compliant billing record for purifier installation, spares, or AMC renewal."}
-        </p>
+    <div className="df-form-page">
+      <div className="df-header-card">
+        <div>
+          <Link href="/dealer/invoices" className="df-back-link">
+            <span className="material-symbols-outlined df-ic-16">
+              arrow_back
+            </span>
+            <span>Back to Invoices List</span>
+          </Link>
+          <h1 className="df-header-title">
+            {editingId ? "Edit Tax Invoice" : "Create New Invoice"}
+          </h1>
+          <p className="df-header-subtitle">
+            {editingId
+              ? `Updating billing record ${invoiceNo}.`
+              : "Generate a GST-compliant billing record for purifier installation, spares, or AMC renewal."}
+          </p>
+        </div>
       </div>
 
-      {/* Form Card */}
-      <form
-        onSubmit={handleSubmit}
-        className="bg-white rounded-2xl border border-slate-200/70 shadow-[0_2px_16px_rgba(15,23,42,0.03)] p-6 sm:p-8 space-y-6"
-      >
+      <form onSubmit={handleSubmit} className="df-form-card">
         {error && (
-          <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold flex items-center gap-2">
-            <span className="material-symbols-outlined text-base">error</span>
+          <div className="df-form-error">
+            <span className="material-symbols-outlined df-ic-16">error</span>
             <span>{error}</span>
           </div>
         )}
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="df-form-grid">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-              Invoice Number
-            </label>
+            <label className="df-field-label">Invoice Number</label>
             <input
               type="text"
               value={invoiceNo}
               onChange={(e) => setInvoiceNo(e.target.value)}
               placeholder="INV-2024-0896"
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-primary-blue focus:ring-2 focus:ring-blue-500/15"
+              className="df-input"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-              Customer Name <span className="text-rose-500">*</span>
+            <label className="df-field-label">
+              Customer Name <span className="df-required">*</span>
             </label>
             <input
               type="text"
@@ -180,7 +172,7 @@ function InvoiceFormContent() {
               value={customer}
               onChange={(e) => handleCustomerChange(e.target.value)}
               placeholder="e.g., Dr. Arvind Senthil"
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-primary-blue focus:ring-2 focus:ring-blue-500/15"
+              className="df-input"
             />
             <datalist id="wz-invoice-customers">
               {customerSuggestions.map((name) => (
@@ -190,8 +182,8 @@ function InvoiceFormContent() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-              Location / Area <span className="text-rose-500">*</span>
+            <label className="df-field-label">
+              Location / Area <span className="df-required">*</span>
             </label>
             <input
               type="text"
@@ -199,13 +191,13 @@ function InvoiceFormContent() {
               value={area}
               onChange={(e) => setArea(e.target.value)}
               placeholder="e.g., Tatabad, Coimbatore"
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-primary-blue focus:ring-2 focus:ring-blue-500/15"
+              className="df-input"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-              Total Amount (₹ INR) <span className="text-rose-500">*</span>
+            <label className="df-field-label">
+              Total Amount (₹ INR) <span className="df-required">*</span>
             </label>
             <input
               type="number"
@@ -214,14 +206,14 @@ function InvoiceFormContent() {
               value={amountInput}
               onChange={(e) => setAmountInput(e.target.value)}
               placeholder="e.g., 18500"
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-primary-blue focus:ring-2 focus:ring-blue-500/15"
+              className="df-input"
             />
           </div>
 
-          <div className="md:col-span-2">
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+          <div className="df-form-full">
+            <label className="df-field-label">
               Billed Items &amp; AMC Description{" "}
-              <span className="text-rose-500">*</span>
+              <span className="df-required">*</span>
             </label>
             <input
               type="text"
@@ -229,45 +221,39 @@ function InvoiceFormContent() {
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder="e.g., Aura Pro 9-Stage RO + 1-Year AMC"
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-primary-blue focus:ring-2 focus:ring-blue-500/15"
+              className="df-input"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-              Issue Date
-            </label>
+            <label className="df-field-label">Issue Date</label>
             <input
               type="text"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-primary-blue focus:ring-2 focus:ring-blue-500/15"
+              className="df-input"
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="df-form-two-col">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                Due Date
-              </label>
+              <label className="df-field-label">Due Date</label>
               <input
                 type="text"
                 value={dueDate}
                 onChange={(e) => setDueDate(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-primary-blue focus:ring-2 focus:ring-blue-500/15"
+                className="df-input"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                Payment Status
-              </label>
+              <label className="df-field-label">Payment Status</label>
               <select
                 value={status}
                 onChange={(e) =>
                   setStatus(e.target.value as InvoiceRecord["status"])
                 }
-                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 bg-white focus:outline-none focus:border-primary-blue focus:ring-2 focus:ring-blue-500/15"
+                className="df-select"
               >
                 {STATUS_OPTIONS.map((st) => (
                   <option key={st} value={st}>
@@ -279,20 +265,12 @@ function InvoiceFormContent() {
           </div>
         </div>
 
-        <div className="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-end gap-3">
-          <Link
-            href="/dealer/invoices"
-            className="wz-btn-outline px-5 py-2.5 text-sm"
-          >
+        <div className="df-form-actions">
+          <Link href="/dealer/invoices" className="df-btn-outline df-btn-md">
             Cancel
           </Link>
-          <button
-            type="submit"
-            className="wz-btn-primary px-6 py-2.5 text-sm flex items-center gap-1.5 cursor-pointer"
-          >
-            <span className="material-symbols-outlined text-[18px]">
-              receipt
-            </span>
+          <button type="submit" className="df-btn-primary df-btn-lg">
+            <span className="material-symbols-outlined df-ic-18">receipt</span>
             <span>{editingId ? "Update Invoice" : "Save Invoice"}</span>
           </button>
         </div>
@@ -305,9 +283,7 @@ export default function AddInvoicePage() {
   return (
     <Suspense
       fallback={
-        <div className="max-w-4xl mx-auto p-8 text-sm text-slate-500">
-          Loading invoice form...
-        </div>
+        <div className="df-loading-box">Loading invoice form...</div>
       }
     >
       <InvoiceFormContent />

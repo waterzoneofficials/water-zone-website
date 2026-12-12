@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function GalleryPage() {
   return (
-    <div className="flex flex-col w-full bg-[#eef4ff]">
+    <div className="wz-page-col-gallery">
       <GalleryShowcase />
     </div>
   );

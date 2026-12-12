@@ -12,40 +12,34 @@ interface BrandSliderProps {
 
 export default function BrandSlider({ brandList }: BrandSliderProps) {
   return (
-    <section className="w-full bg-white py-10 border-b border-slate-200 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
-        <div className="relative flex flex-col items-center text-center gap-6">
+    <section className="wz-brands-sec">
+      <div className="wz-brands-inner">
+        <div className="wz-brands-stack">
           {/* Top Divider Caption */}
-          <div className="flex items-center justify-center gap-4 w-full max-w-xl">
-            <div className="hidden sm:block h-px flex-1 bg-gradient-to-l from-slate-300 to-transparent" />
-            <p className="text-xs sm:text-sm font-medium text-slate-500">
-              Trusted by <span className="text-slate-900 font-bold">4,900+</span> homes, hospitals &amp; industries across Coimbatore
+          <div className="wz-brands-caption-row">
+            <div className="wz-brands-line-l" />
+            <p className="wz-brands-caption">
+              Trusted by <span className="wz-brands-caption-bold">4,900+</span>{" "}
+              homes, hospitals &amp; industries across Coimbatore
             </p>
-            <div className="hidden sm:block h-px flex-1 bg-gradient-to-r from-slate-300 to-transparent" />
+            <div className="wz-brands-line-r" />
           </div>
 
           {/* Smooth Horizontal Marquee Strip */}
-          <div className="relative w-full overflow-hidden py-2">
+          <div className="wz-brands-viewport">
             {/* Edge fade overlays */}
-            <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-white to-transparent z-10" />
-            <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-white to-transparent z-10" />
+            <div className="wz-brands-fade-l" />
+            <div className="wz-brands-fade-r" />
 
-            <div className="flex w-max animate-wz-marquee hover:[animation-play-state:paused] gap-6 sm:gap-10">
+            <div className="wz-brands-track">
               {[...brandList, ...brandList].map((brand, index) => (
-                <div
-                  key={`${brand.name}-${index}`}
-                  className="flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-50/80 border border-slate-200/70 shrink-0 transition-colors hover:border-blue-200 hover:bg-blue-50/50"
-                >
-                  <span className="material-symbols-outlined text-[20px] text-primary-blue">
+                <div key={`${brand.name}-${index}`} className="wz-brand-chip">
+                  <span className="material-symbols-outlined wz-ic-20 wz-ic-primary">
                     {brand.icon}
                   </span>
-                  <div className="flex flex-col text-left leading-tight">
-                    <span className="text-sm font-bold text-slate-800 tracking-tight whitespace-nowrap">
-                      {brand.name}
-                    </span>
-                    <span className="text-[10px] font-medium text-slate-400 uppercase tracking-wider whitespace-nowrap">
-                      {brand.tag}
-                    </span>
+                  <div className="wz-brand-chip-text">
+                    <span className="wz-brand-chip-name">{brand.name}</span>
+                    <span className="wz-brand-chip-tag">{brand.tag}</span>
                   </div>
                 </div>
               ))}
@@ -53,20 +47,6 @@ export default function BrandSlider({ brandList }: BrandSliderProps) {
           </div>
         </div>
       </div>
-
-      <style jsx>{`
-        @keyframes wz-marquee {
-          0% {
-            transform: translateX(0%);
-          }
-          100% {
-            transform: translateX(-50%);
-          }
-        }
-        .animate-wz-marquee {
-          animation: wz-marquee 26s linear infinite;
-        }
-      `}</style>
     </section>
   );
 }

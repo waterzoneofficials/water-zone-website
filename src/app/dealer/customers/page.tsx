@@ -10,10 +10,10 @@ import { INITIAL_CUSTOMERS, type CustomerRecord } from "../dealerData";
 import { deleteStoredCustomer, getStoredCustomers } from "./customerStorage";
 
 const STATUS_BADGE_MAP: Record<CustomerRecord["status"], string> = {
-  Active: "bg-emerald-50 text-emerald-700",
-  Inactive: "bg-amber-50 text-amber-700",
-  "Filter Due": "bg-amber-50 text-amber-700",
-  "AMC Expired": "bg-rose-50 text-rose-700",
+  Active: "df-pill-emerald",
+  Inactive: "df-pill-amber",
+  "Filter Due": "df-pill-amber",
+  "AMC Expired": "df-pill-rose",
 };
 
 export default function DealerCustomersPage() {
@@ -69,26 +69,26 @@ export default function DealerCustomersPage() {
       key: "sno",
       header: "S.No",
       align: "center",
-      className: "text-slate-500 font-medium w-16",
-      headerClassName: "w-16",
+      className: "df-col-sno",
+      headerClassName: "df-col-sno",
       render: (_row, index) => index + 1,
     },
     {
       key: "actions",
       header: "Actions",
       align: "center",
-      className: "w-28",
-      headerClassName: "w-28",
+      className: "df-col-actions",
+      headerClassName: "df-col-actions",
       render: (cust) => (
-        <div className="inline-flex items-center justify-center gap-1.5">
+        <div className="df-table-actions">
           <button
             type="button"
             title="View Customer"
             aria-label={`View ${cust.name}`}
             onClick={() => setSelectedCustomer(cust)}
-            className="w-7 h-7 rounded-lg inline-flex items-center justify-center bg-sky-50/90 border border-sky-200/80 text-sky-600 hover:bg-sky-600 hover:text-white hover:border-sky-600 shadow-2xs transition-all duration-150 cursor-pointer"
+            className="df-action-btn df-action-view"
           >
-            <span className="material-symbols-outlined text-[14px]! leading-none">
+            <span className="material-symbols-outlined df-ic-14">
               visibility
             </span>
           </button>
@@ -97,11 +97,9 @@ export default function DealerCustomersPage() {
             href={`/dealer/customers/new?id=${encodeURIComponent(cust.id)}`}
             title="Edit Customer"
             aria-label={`Edit ${cust.name}`}
-            className="w-7 h-7 rounded-lg inline-flex items-center justify-center bg-blue-50/90 border border-blue-200/80 text-primary-blue hover:bg-primary-blue hover:text-white hover:border-primary-blue shadow-2xs transition-all duration-150"
+            className="df-action-btn df-action-edit"
           >
-            <span className="material-symbols-outlined text-[14px]! leading-none">
-              edit
-            </span>
+            <span className="material-symbols-outlined df-ic-14">edit</span>
           </Link>
 
           <button
@@ -109,11 +107,9 @@ export default function DealerCustomersPage() {
             title="Delete Customer"
             aria-label={`Delete ${cust.name}`}
             onClick={() => handleDelete(cust)}
-            className="w-7 h-7 rounded-lg inline-flex items-center justify-center bg-rose-50/90 border border-rose-200/80 text-rose-500 hover:bg-rose-500 hover:text-white hover:border-rose-500 shadow-2xs transition-all duration-150 cursor-pointer"
+            className="df-action-btn df-action-delete"
           >
-            <span className="material-symbols-outlined text-[14px]! leading-none">
-              delete
-            </span>
+            <span className="material-symbols-outlined df-ic-14">delete</span>
           </button>
         </div>
       ),
@@ -128,19 +124,19 @@ export default function DealerCustomersPage() {
     {
       key: "phone",
       header: "Phone",
-      className: "text-slate-600",
+      className: "df-cell-muted",
       render: (cust) => cust.phone,
     },
     {
       key: "email",
       header: "Email",
-      className: "text-slate-600",
+      className: "df-cell-muted",
       render: (cust) => cust.email || "—",
     },
     {
       key: "location",
       header: "Location",
-      className: "text-slate-600",
+      className: "df-cell-muted",
       render: (cust) => cust.area,
     },
     {
@@ -149,8 +145,8 @@ export default function DealerCustomersPage() {
       align: "center",
       render: (cust) => (
         <span
-          className={`inline-flex items-center justify-center px-3.5 py-1 rounded-full text-xs font-semibold ${
-            STATUS_BADGE_MAP[cust.status] || "bg-slate-100 text-slate-700"
+          className={`df-pill ${
+            STATUS_BADGE_MAP[cust.status] || "df-pill-slate"
           }`}
         >
           {cust.status}
@@ -164,37 +160,34 @@ export default function DealerCustomersPage() {
       label: "Total Customers",
       value: totalCount,
       icon: "group",
-      iconWrap: "bg-blue-50 text-blue-600",
+      iconWrap: "df-tone-blue",
     },
     {
       label: "Active",
       value: activeCount,
       icon: "how_to_reg",
-      iconWrap: "bg-emerald-50 text-emerald-600",
+      iconWrap: "df-tone-emerald",
     },
     {
       label: "Inactive",
       value: inactiveCount,
       icon: "person_off",
-      iconWrap: "bg-amber-50 text-amber-600",
+      iconWrap: "df-tone-amber",
     },
     {
       label: "Overdue Reminders",
       value: overdueCount,
       icon: "error",
-      iconWrap: "bg-rose-50 text-rose-500",
+      iconWrap: "df-tone-rose",
     },
   ];
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto">
-      {/* Header & Add Customer Action */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200/70 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
+    <div className="df-page">
+      <div className="df-header-card">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
-            Customer Directory
-          </h1>
-          <p className="text-sm text-slate-500 mt-0.5">
+          <h1 className="df-header-title">Customer Directory</h1>
+          <p className="df-header-subtitle">
             Manage registered Water Zone RO customers, locations, and service
             status.
           </p>
@@ -202,53 +195,40 @@ export default function DealerCustomersPage() {
 
         <Link
           href="/dealer/customers/new"
-          className="wz-btn-primary px-4 py-2.5 text-sm self-start sm:self-auto"
+          className="df-btn-primary df-btn-header-action"
         >
-          <span className="material-symbols-outlined text-[18px]">
-            person_add
-          </span>
+          <span className="material-symbols-outlined df-ic-18">person_add</span>
           <span>Add Customer</span>
         </Link>
       </div>
 
-      {/* 4 Summary Metric Cards (Matching Screenshot Style) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      <div className="df-stats-grid">
         {SUMMARY_CARDS.map((card) => (
-          <div
-            key={card.label}
-            className="bg-white rounded-2xl border border-slate-200/70 shadow-[0_2px_12px_rgba(15,23,42,0.03)] p-5 flex flex-col justify-between gap-4"
-          >
-            <div
-              className={`w-10 h-10 rounded-xl flex items-center justify-center ${card.iconWrap}`}
-            >
-              <span className="material-symbols-outlined text-[21px]">
+          <div key={card.label} className="df-stat-card">
+            <div className={`df-stat-icon ${card.iconWrap}`}>
+              <span className="material-symbols-outlined df-ic-21">
                 {card.icon}
               </span>
             </div>
 
             <div>
-              <p className="text-xs font-medium text-slate-500">{card.label}</p>
-              <p className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1">
-                {card.value}
-              </p>
+              <p className="df-stat-label">{card.label}</p>
+              <p className="df-stat-value">{card.value}</p>
             </div>
           </div>
         ))}
       </div>
 
-      {/* Filter & Search Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs font-semibold">
+      <div className="df-toolbar">
+        <div className="df-filter-tabs">
           {["All", "Active", "Inactive", "Filter Due", "AMC Expired"].map(
             (f) => (
               <button
                 key={f}
                 type="button"
                 onClick={() => setCustomerFilter(f)}
-                className={`px-4 py-2 rounded-xl transition-all cursor-pointer whitespace-nowrap ${
-                  customerFilter === f
-                    ? "bg-primary-blue text-white shadow-xs"
-                    : "bg-white text-slate-600 hover:bg-slate-50 border border-slate-200"
+                className={`df-filter-tab ${
+                  customerFilter === f ? "df-filter-tab-active" : ""
                 }`}
               >
                 {f}
@@ -257,8 +237,8 @@ export default function DealerCustomersPage() {
           )}
         </div>
 
-        <div className="relative w-full sm:w-72">
-          <span className="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base">
+        <div className="df-search-wrap">
+          <span className="material-symbols-outlined df-search-icon">
             search
           </span>
           <input
@@ -266,12 +246,11 @@ export default function DealerCustomersPage() {
             value={customerSearch}
             onChange={(e) => setCustomerSearch(e.target.value)}
             placeholder="Search name, phone, email, area..."
-            className="w-full pl-9 pr-4 py-2 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-primary-blue focus:ring-2 focus:ring-blue-500/15 shadow-2xs"
+            className="df-search-input"
           />
         </div>
       </div>
 
-      {/* Global Reusable DataTable */}
       <DataTable
         data={filteredCustomers}
         columns={columns}
@@ -281,17 +260,16 @@ export default function DealerCustomersPage() {
         emptyDescription="Add a customer or refine your search filters."
       />
 
-      {/* Quick View Customer Details Modal */}
       {selectedCustomer && (
         <div
-          className="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4"
+          className="df-modal-backdrop"
           onClick={() => setSelectedCustomer(null)}
         >
           <div
-            className="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full p-6 space-y-5"
+            className="df-modal-card df-modal-card-sm"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4">
+            <div className="df-modal-head">
               <DataTableAvatar
                 name={selectedCustomer.name}
                 subtitle={selectedCustomer.id}
@@ -299,73 +277,66 @@ export default function DealerCustomersPage() {
               <button
                 type="button"
                 onClick={() => setSelectedCustomer(null)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+                className="df-modal-close"
               >
-                <span className="material-symbols-outlined text-xl">close</span>
+                <span className="material-symbols-outlined df-ic-20">close</span>
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 text-sm pt-3 border-t border-slate-100">
+            <div className="df-modal-grid">
               <div>
-                <span className="text-xs text-slate-400 block">Phone</span>
-                <span className="font-semibold text-slate-800">
-                  {selectedCustomer.phone}
-                </span>
+                <span className="df-modal-label">Phone</span>
+                <span className="df-modal-val">{selectedCustomer.phone}</span>
               </div>
               <div>
-                <span className="text-xs text-slate-400 block">Email</span>
-                <span className="font-semibold text-slate-800 break-all">
+                <span className="df-modal-label">Email</span>
+                <span className="df-modal-val-break">
                   {selectedCustomer.email || "—"}
                 </span>
               </div>
               <div>
-                <span className="text-xs text-slate-400 block">Location</span>
-                <span className="font-semibold text-slate-800">
-                  {selectedCustomer.area}
-                </span>
+                <span className="df-modal-label">Location</span>
+                <span className="df-modal-val">{selectedCustomer.area}</span>
               </div>
               <div>
-                <span className="text-xs text-slate-400 block">Status</span>
+                <span className="df-modal-label">Status</span>
                 <span
-                  className={`inline-flex mt-0.5 px-2.5 py-0.5 rounded-full text-xs font-semibold ${
-                    STATUS_BADGE_MAP[selectedCustomer.status] ||
-                    "bg-slate-100 text-slate-700"
+                  className={`df-pill-modal ${
+                    STATUS_BADGE_MAP[selectedCustomer.status] || "df-pill-slate"
                   }`}
                 >
                   {selectedCustomer.status}
                 </span>
               </div>
               <div>
-                <span className="text-xs text-slate-400 block">RO Model</span>
-                <span className="font-semibold text-primary-blue">
+                <span className="df-modal-label">RO Model</span>
+                <span className="df-modal-val-primary">
                   {selectedCustomer.model}
                 </span>
               </div>
               <div>
-                <span className="text-xs text-slate-400 block">
-                  Purity Ratio
-                </span>
-                <span className="text-xs font-bold text-emerald-700">
+                <span className="df-modal-label">Purity Ratio</span>
+                <span className="df-modal-val-emerald">
                   {selectedCustomer.tdsBefore} → {selectedCustomer.tdsAfter} PPM
                 </span>
               </div>
             </div>
 
-            <div className="pt-4 border-t border-slate-100 flex items-center justify-end gap-2.5">
+            <div className="df-modal-footer">
               <a
                 href={`tel:${selectedCustomer.phone}`}
-                className="wz-btn-outline px-4 py-2 text-xs"
+                className="df-btn-outline df-btn-sm"
               >
-                <span className="material-symbols-outlined text-sm">call</span>
+                <span className="material-symbols-outlined df-ic-15">call</span>
                 Call Client
               </a>
               <Link
                 href={`/dealer/customers/new?id=${encodeURIComponent(
                   selectedCustomer.id
                 )}`}
-                className="wz-btn-primary px-4 py-2 text-xs"
+                className="df-btn-primary df-btn-sm"
               >
-                <span className="material-symbols-outlined text-sm">edit</span>
+                <span className="material-symbols-outlined df-ic-15">edit</span>
                 Edit Customer
               </Link>
             </div>

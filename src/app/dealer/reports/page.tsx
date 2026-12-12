@@ -1,10 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import DataTable, {
-  DataTableAvatar,
-  type DataTableColumn,
-} from "@/components/DataTable";
+import { DataTableAvatar, type DataTableColumn } from "@/components/DataTable";
 
 type ReportPeriod = "30d" | "quarter" | "year";
 
@@ -109,16 +106,20 @@ const BASE_TERRITORIES: TerritoryMetric[] = [
 ];
 
 const CATEGORY_MIX = [
-  { label: "Residential 9-Stage RO", share: "48%", color: "bg-primary-blue" },
-  { label: "Industrial & Commercial Plants", share: "26%", color: "bg-emerald-500" },
-  { label: "AMC & Filter Renewals", share: "18%", color: "bg-amber-500" },
-  { label: "Whole-House Softeners", share: "8%", color: "bg-sky-500" },
+  { label: "Residential 9-Stage RO", share: "48%", dotClass: "df-dot-primary" },
+  {
+    label: "Industrial & Commercial Plants",
+    share: "26%",
+    dotClass: "df-dot-emerald",
+  },
+  { label: "AMC & Filter Renewals", share: "18%", dotClass: "df-dot-amber" },
+  { label: "Whole-House Softeners", share: "8%", dotClass: "df-dot-sky" },
 ];
 
 const PERFORMANCE_BADGE_MAP: Record<TerritoryMetric["performance"], string> = {
-  "Top Performing": "bg-emerald-50 text-emerald-700",
-  "On Target": "bg-blue-50 text-blue-700",
-  Growing: "bg-amber-50 text-amber-700",
+  "Top Performing": "df-pill-emerald",
+  "On Target": "df-pill-blue",
+  Growing: "df-pill-amber",
 };
 
 function parseRupeeValue(val: string): number {
@@ -128,7 +129,7 @@ function parseRupeeValue(val: string): number {
 
 export default function DealerReportsPage() {
   const [period, setPeriod] = useState<ReportPeriod>("30d");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery] = useState("");
   const [exportSuccess, setExportSuccess] = useState(false);
 
   const multiplier = PERIOD_MULTIPLIER[period];
@@ -209,14 +210,14 @@ export default function DealerReportsPage() {
       key: "sno",
       header: "S.No",
       align: "center",
-      className: "text-slate-500 font-medium w-16",
-      headerClassName: "w-16",
+      className: "df-col-sno",
+      headerClassName: "df-col-sno",
       render: (_row, index) => index + 1,
     },
     {
       key: "area",
       header: "Territory Hub",
-      className: "font-semibold text-slate-900",
+      className: "df-cell-strong",
       render: (row) => row.area,
     },
     {
@@ -230,7 +231,7 @@ export default function DealerReportsPage() {
       key: "units",
       header: "Units Installed",
       align: "center",
-      className: "font-semibold text-primary-blue",
+      className: "df-cell-id",
       render: (row) => `${row.units} / ${row.targetUnits}`,
     },
     {
@@ -238,11 +239,9 @@ export default function DealerReportsPage() {
       header: "Avg Purity (Raw → Pure)",
       align: "center",
       render: (row) => (
-        <span className="text-xs font-semibold text-slate-700">
-          <span className="text-rose-500">{row.rawTds} PPM</span> →{" "}
-          <span className="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md">
-            {row.pureTds} PPM
-          </span>
+        <span className="df-tds-wrap">
+          <span className="df-tds-raw">{row.rawTds} PPM</span> →{" "}
+          <span className="df-tds-pure">{row.pureTds} PPM</span>
         </span>
       ),
     },
@@ -250,13 +249,13 @@ export default function DealerReportsPage() {
       key: "amc",
       header: "AMC Renewal",
       align: "center",
-      className: "font-semibold text-slate-800",
+      className: "df-cell-strong",
       render: (row) => row.amcRenewal,
     },
     {
       key: "revenue",
       header: "Revenue",
-      className: "font-bold text-slate-900",
+      className: "df-cell-bold",
       render: (row) => row.revenue,
     },
     {
@@ -264,69 +263,66 @@ export default function DealerReportsPage() {
       header: "Status",
       align: "center",
       render: (row) => (
-        <span
-          className={`inline-flex items-center justify-center px-3.5 py-1 rounded-full text-xs font-semibold ${PERFORMANCE_BADGE_MAP[row.performance]
-            }`}
-        >
+        <span className={`df-pill ${PERFORMANCE_BADGE_MAP[row.performance]}`}>
           {row.performance}
         </span>
       ),
     },
   ];
 
+  void columns;
+  void filteredTerritories;
+
   const SUMMARY_CARDS = [
     {
       label: `Revenue (${PERIOD_LABELS[period]})`,
       value: `₹${(totalRevenue / 100000).toFixed(2)}L`,
       icon: "payments",
-      iconWrap: "bg-blue-50 text-blue-600",
+      iconWrap: "df-tone-blue",
     },
     {
       label: "Units Installed",
       value: totalUnits,
       icon: "water_drop",
-      iconWrap: "bg-emerald-50 text-emerald-600",
+      iconWrap: "df-tone-emerald",
     },
     {
       label: "Avg. Purity Efficacy",
       value: avgPurityPct,
       icon: "verified",
-      iconWrap: "bg-amber-50 text-amber-600",
+      iconWrap: "df-tone-amber",
     },
     {
       label: "Avg. Dispatch SLA",
       value: avgSla,
       icon: "schedule",
-      iconWrap: "bg-rose-50 text-rose-500",
+      iconWrap: "df-tone-rose",
     },
   ];
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto">
-      {/* Header & Controls */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200/70 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
+    <div className="df-page">
+      <div className="df-header-card-lg">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">
+          <h1 className="df-header-title">
             Analytics &amp; Service Quality Reports
           </h1>
-          <p className="text-sm text-slate-500 mt-0.5">
+          <p className="df-header-subtitle">
             Territory sales volume, customer retention KPIs, and water
             purification efficacy records.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
-          {/* Period Switcher */}
-          <div className="inline-flex items-center p-1 rounded-xl bg-slate-100 border border-slate-200/70">
+        <div className="df-header-controls">
+          <div className="df-period-tabs">
             {(["30d", "quarter", "year"] as ReportPeriod[]).map((p) => (
               <button
                 key={p}
                 type="button"
                 onClick={() => setPeriod(p)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${period === p
-                  ? "bg-white text-primary-blue shadow-xs"
-                  : "text-slate-600 hover:text-slate-900"
-                  }`}
+                className={`df-period-tab ${
+                  period === p ? "df-period-tab-active" : ""
+                }`}
               >
                 {PERIOD_LABELS[p]}
               </button>
@@ -336,9 +332,9 @@ export default function DealerReportsPage() {
           <button
             type="button"
             onClick={handleExportCsv}
-            className="wz-btn-primary px-4 py-2.5 text-xs sm:text-sm inline-flex items-center gap-1.5 cursor-pointer"
+            className="df-btn-primary df-btn-header-csv"
           >
-            <span className="material-symbols-outlined text-[18px]">
+            <span className="material-symbols-outlined df-ic-18">
               {exportSuccess ? "check" : "download"}
             </span>
             <span>{exportSuccess ? "CSV Exported!" : "Export CSV"}</span>
@@ -346,70 +342,53 @@ export default function DealerReportsPage() {
         </div>
       </div>
 
-      {/* 4 Summary Metric Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+      <div className="df-stats-grid">
         {SUMMARY_CARDS.map((card) => (
-          <div
-            key={card.label}
-            className="bg-white rounded-2xl border border-slate-200/70 shadow-[0_2px_12px_rgba(15,23,42,0.03)] p-5 flex flex-col justify-between gap-4"
-          >
-            <div
-              className={`w-10 h-10 rounded-xl flex items-center justify-center ${card.iconWrap}`}
-            >
-              <span className="material-symbols-outlined text-[21px]">
+          <div key={card.label} className="df-stat-card">
+            <div className={`df-stat-icon ${card.iconWrap}`}>
+              <span className="material-symbols-outlined df-ic-21">
                 {card.icon}
               </span>
             </div>
 
             <div>
-              <p className="text-xs font-medium text-slate-500">{card.label}</p>
-              <p className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight mt-1">
-                {card.value}
-              </p>
+              <p className="df-stat-label">{card.label}</p>
+              <p className="df-stat-value">{card.value}</p>
             </div>
           </div>
         ))}
       </div>
 
-      {/* 2-Column Analytical Breakdown */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left: Territory Installations Progress */}
-        <div className="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200/70 shadow-[0_2px_12px_rgba(15,23,42,0.03)]">
-          <div className="flex items-center justify-between mb-6">
+      <div className="df-reports-grid">
+        <div className="df-report-panel-main">
+          <div className="df-panel-head">
             <div>
-              <h2 className="font-bold text-base text-slate-900">
+              <h2 className="df-panel-title">
                 Coimbatore Zone Purifier Installations
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="df-panel-sub">
                 Achieved installations vs branch targets ({PERIOD_LABELS[period]})
               </p>
             </div>
-            <span className="text-xs font-semibold text-primary-blue bg-blue-50 px-3 py-1 rounded-full">
-              Target vs Actual
-            </span>
+            <span className="df-panel-badge">Target vs Actual</span>
           </div>
 
-          <div className="space-y-4">
+          <div className="df-progress-list">
             {scaledTerritories.map((row) => {
               const pct = Math.min(
                 100,
-                Math.round((row.units / row.targetUnits) * 100)
+                Math.max(0, Math.round((row.units / row.targetUnits) * 100))
               );
               return (
-                <div key={row.id} className="space-y-1.5">
-                  <div className="flex justify-between items-center text-xs">
-                    <span className="text-slate-700 font-semibold">
-                      {row.area}
-                    </span>
-                    <span className="font-semibold text-primary-blue">
+                <div key={row.id} className="df-progress-item">
+                  <div className="df-progress-top">
+                    <span className="df-progress-area">{row.area}</span>
+                    <span className="df-progress-units">
                       {row.units} / {row.targetUnits} Units ({pct}%)
                     </span>
                   </div>
-                  <div className="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
-                    <div
-                      className="bg-gradient-to-r from-primary-blue to-blue-400 h-full rounded-full transition-all duration-300"
-                      style={{ width: `${pct}%` }}
-                    />
+                  <div className="df-progress-track">
+                    <div className={`df-progress-fill df-w-${pct}`} />
                   </div>
                 </div>
               );
@@ -417,48 +396,38 @@ export default function DealerReportsPage() {
           </div>
         </div>
 
-        {/* Right: Purity Efficacy & Product Mix */}
-        <div className="lg:col-span-5 bg-white rounded-2xl p-6 border border-slate-200/70 shadow-[0_2px_12px_rgba(15,23,42,0.03)] flex flex-col justify-between gap-6">
+        <div className="df-report-panel-side">
           <div>
-            <h2 className="font-bold text-base text-slate-900 mb-1">
+            <h2 className="df-panel-title">
               Purity &amp; Revenue Composition
             </h2>
-            <p className="text-xs text-slate-500 mb-4 leading-relaxed">
+            <p className="df-panel-sub-wide">
               Verified spectrometer TDS reduction across 342 active installations
               in Coimbatore:
             </p>
 
-            <div className="p-5 rounded-2xl bg-[#F4F8FF] border border-blue-100 flex items-center justify-between mb-5">
+            <div className="df-purity-box">
               <div>
-                <span className="text-3xl font-extrabold text-primary-blue block leading-none">
-                  {avgPurityPct}
-                </span>
-                <span className="text-xs text-slate-600 font-semibold mt-1.5 block">
+                <span className="df-purity-val">{avgPurityPct}</span>
+                <span className="df-purity-label">
                   Avg. Contaminant &amp; TDS Reduction
                 </span>
               </div>
-              <div className="w-11 h-11 rounded-xl bg-white border border-blue-100 text-primary-blue flex items-center justify-center shadow-2xs">
-                <span className="material-symbols-outlined text-2xl">
+              <div className="df-purity-icon-wrap">
+                <span className="material-symbols-outlined df-ic-24">
                   biotech
                 </span>
               </div>
             </div>
 
-            <div className="space-y-3">
+            <div className="df-mix-list">
               {CATEGORY_MIX.map((cat) => (
-                <div
-                  key={cat.label}
-                  className="flex items-center justify-between text-xs"
-                >
-                  <div className="flex items-center gap-2.5">
-                    <span
-                      className={`w-2.5 h-2.5 rounded-full ${cat.color}`}
-                    />
-                    <span className="font-medium text-slate-700">
-                      {cat.label}
-                    </span>
+                <div key={cat.label} className="df-mix-row">
+                  <div className="df-mix-left">
+                    <span className={`df-mix-dot ${cat.dotClass}`} />
+                    <span className="df-mix-label">{cat.label}</span>
                   </div>
-                  <span className="font-bold text-slate-900">{cat.share}</span>
+                  <span className="df-mix-share">{cat.share}</span>
                 </div>
               ))}
             </div>
@@ -467,9 +436,9 @@ export default function DealerReportsPage() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="wz-btn-outline w-full py-2.5 text-xs cursor-pointer flex items-center justify-center gap-2"
+            className="df-btn-outline df-btn-full df-btn-sm"
           >
-            <span className="material-symbols-outlined text-base">print</span>
+            <span className="material-symbols-outlined df-ic-16">print</span>
             <span>Print Executive Summary</span>
           </button>
         </div>
