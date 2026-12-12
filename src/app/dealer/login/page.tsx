@@ -7,7 +7,6 @@ export default function DealerLoginPage() {
     <div className="df-login-page">
       <DealerLoginView
         onSuccess={() => {
-          sessionStorage.setItem("wz_dealer_auth", "true");
           window.location.href = "/dealer/dashboard";
         }}
       />

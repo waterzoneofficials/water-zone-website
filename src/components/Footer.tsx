@@ -47,14 +47,14 @@ export default function Footer() {
         seed={7}
         email="info@waterzone.in"
         newsletter={{
-          label: "water purity tips, TDS guides & AMC alerts",
-          placeholder: "your@email.com",
+          label: "Water Purity Newsletter",
+          placeholder: "Enter mail address",
         }}
         status={{
-          label: "24/7 Customer Care: +91 7867891999",
+          label: "Call: +91 7867891999",
           href: "tel:+917867891999",
         }}
-        mark="TATABAD • COIMBATORE"
+        mark=""
         timeZone="Asia/Kolkata"
         timeLabel="IST"
         socials={[
@@ -78,7 +78,7 @@ export default function Footer() {
           {
             title: "explore",
             links: EXPLORE_LINKS,
-            cta: { label: "book test.", href: "/contact-us#schedule" },
+            cta: { label: "Book test.", href: "/contact-us#schedule" },
           },
           {
             title: "direct contact",
@@ -89,17 +89,17 @@ export default function Footer() {
               { label: "info@waterzone.in", href: "mailto:info@waterzone.in" },
               { label: "Tatabad HQ, Coimbatore", href: "/contact-us#map" },
             ],
-            cta: { label: "book now.", href: "/contact-us#schedule" },
+            cta: { label: "Book now.", href: "/contact-us#schedule" },
           },
         ]}
         sideLinks={[
-          { icon: "shield", label: "dealers", href: "/dealer" },
-          { icon: "shield", label: "franchise", href: "/franchise/login" },
+          { icon: "shield", label: "Dealers", href: "/dealer" },
+          { icon: "shield", label: "Franchise", href: "/franchise/login" },
           { icon: "doc", label: "contact", href: "/contact-us" },
         ]}
-        chat={{ label: "book test", href: "/contact-us#schedule" }}
+        chat={{ label: "Book test", href: "/contact-us#schedule" }}
         copyright="© 2021 Water Zone. All Rights Reserved."
-        credit="Residential, Commercial & Industrial RO"
+        handle={null}
       />
 
       {/* Seamless Continuation Strip on #f4f8ff Paper Surface: Office HQ & Service Areas Directory */}

@@ -333,12 +333,6 @@ export function FranchiseLoginView({
     }, 350);
   }
 
-  function handleQuickDemoLogin() {
-    setEmail("franchise@waterzone.in");
-    setPassword("franchise123");
-    completeFranchiseLogin("franchise@waterzone.in");
-  }
-
   return (
     <div className="df-login-screen">
       {/* Liquid Water Waves SVGs matching Dealer Login Aesthetic */}
@@ -469,19 +463,6 @@ export function FranchiseLoginView({
               </span>
               <span className="df-login-shimmer" />
             </button>
-
-            <div className="df-login-demo-wrap">
-              <button
-                type="button"
-                onClick={handleQuickDemoLogin}
-                className="df-btn-outline df-login-demo-btn"
-              >
-                <span className="material-symbols-outlined df-ic-15 df-ic-primary">
-                  bolt
-                </span>
-                <span>Instant 1-Click Franchise Demo Login</span>
-              </button>
-            </div>
           </form>
         </div>
 

@@ -43,28 +43,28 @@ const COUNTER_STATS = [
 const CORE_WATER_TECHNOLOGIES = [
   {
     title: "UV Water Purifier",
-    link: "https://www.waterzone.in/index.html",
+
     image:
-      "https://images.unsplash.com/photo-1548839140-29a749e1bc4e?q=80&w=800&auto=format&fit=crop",
+      "https://5.imimg.com/data5/SELLER/Default/2020/8/BW/SR/VH/61354841/uv-purification-systems-500x500.jpg",
     desc: "UV Water Purifiers use a high power 11W UV lamp to harness the power of UV to disinfect water and make it free of deadly bacteria and viruses.",
   },
   {
     title: "RO Water Purifier",
-    link: "https://www.waterzone.in/ro.html",
+
     image:
       "https://lh3.googleusercontent.com/aida-public/AB6AXuAg3_jjg9JeFF5Z3FRXYIbfBpq_sbHdFIREpu39NtWlNRavfQAOtrok-1tftsTzuS2N7ReLjSCdFsWHNTd25SzyTffhOjPh4nb13IRLutWeuElm7yZ53V65UJyCSWSzrbKEC28J5zVpxioMSoLxWk0prczgl9-NkvuoxE-84w0LGcscSMo_M8raZDU7MuEqnm2B1QFR2GkVwaLKB4ZCj3nN4FihauJ4rNUh_ILuby4",
     desc: "RO water purifiers are based on patented Mineral RO technology that uses double purification to combine Reverse Osmosis (RO) and Ultraviolet (UV) / Ultra Filtration (UF) in a multistage filtration process.",
   },
   {
     title: "Water Softener",
-    link: "https://www.waterzone.in/watersoftener.html",
+
     image:
-      "https://images.unsplash.com/photo-1584774347714-a95796df993d?q=80&w=800&auto=format&fit=crop",
+      "https://pearlwater.in/assets/siteimages/product/1775557746_e77ce1d2782ad076d0f2.jpg",
     desc: "The presence of excess minerals such as calcium and magnesium makes water hard. Hard water leads to a variety of problems such as foul plumbing, and increases galvanic corrosion.",
   },
   {
     title: "Nano Water Conditioner",
-    link: "https://www.waterzone.in/index.html",
+
     image:
       "https://images.unsplash.com/photo-1518837695005-2083093ee35b?q=80&w=800&auto=format&fit=crop",
     desc: "Nano Water Conditioner is a liquid separation membrane technology positioned between reverse osmosis (RO) and ultrafiltration (UF) A nanofiltration filter has a pore size around 0.001 micron.",
@@ -444,22 +444,6 @@ export default function HomePage() {
                 {/* Description */}
                 <p className="wz-tech-desc">{item.desc}</p>
 
-                {/* Yellow Painted Brush Button */}
-                <a
-                  href={item.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="wz-brush-cta"
-                >
-                  <svg
-                    className="wz-brush-cta-svg"
-                    viewBox="0 0 140 38"
-                    preserveAspectRatio="none"
-                  >
-                    <path d="M5,4 C25,1 60,6 95,2 C120,5 136,1 138,8 C140,15 137,25 138,32 C132,36 100,34 75,37 C45,35 20,38 6,34 C1,28 3,18 2,11 C2,6 3,5 5,4 Z" />
-                  </svg>
-                  <span className="wz-brush-cta-label">View Packages</span>
-                </a>
               </div>
             ))}
           </div>

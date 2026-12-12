@@ -169,47 +169,169 @@ export default function BlogsClient() {
       ? [...filtered].sort((a, b) => b.impactScore - a.impactScore)
       : filtered;
 
-  return (
-    <div className="wz-page-col-surface">
-      {/* ═══════════════════════════════════════════
-          1. EDITORIAL JOURNAL HEADER
-          ═══════════════════════════════════════════ */}
-      <section className="wz-blog-hero">
-        <div className="wz-blog-hero-glow" />
+  const leadArticle: Article = {
+    id: "lead-pfas",
+    category: "science",
+    categoryLabel: "Water Science",
+    date: "Oct 14, 2024",
+    readTime: "8 min read",
+    impactScore: 99,
+    title:
+      "PFAS and Microplastics in Municipal Tap Water: What Modern Homeowners Need to Know in 2025",
+    excerpt:
+      "Per- and polyfluoroalkyl substances persistently elude standard municipal chlorination cycles. Dr. Vance synthesizes five basin audits to examine membrane pore-density.",
+    initials: "EV",
+    author: "Dr. Elena Vance",
+    image:
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuCgxXUXG8aANK-VJPQi0vhrqi4-DeOQUNuJzpL8BZgs2vkodvfQIa3-ls_gl2pGHPtL8FjJfIumQ3HrBm2HFKUd1n7I2p65GGAbUa7x7oRRK60IrrPRCytXO9EZKUilWtE8tI7vp0AJHFbfuKJTwvX2MXFJaFGac6BleL2QULKNjzYM89723kOjdd-SGk4CIoMtcg977SeDxMIcNPY-CWKH2U4cLCg-8TSTElw7dow",
+    fullText:
+      "Per- and polyfluoroalkyl substances (PFAS) persistently elude standard municipal chlorination cycles. Across five national water basin audits, thin-film composite reverse osmosis membranes rated at 0.0001 microns achieved 99.87% elimination of PFOS/PFOA congeners and 100% interception of microplastic fibers.",
+  };
 
-        <div className="wz-container wz-blog-hero-inner">
-          <div className="wz-blog-meta-bar">
-            <span className="wz-blog-pub-pill">
-              <span className="wz-blog-pub-dot" />
-              <span>Water Zone Publications</span>
+  return (
+    <div className="wz-blog-page">
+      {/* ═══════════════════════════════════════════
+          1. JOURNAL HEADER & FEATURED HERO BANNER
+          ═══════════════════════════════════════════ */}
+      <section className="wz-blog-top-sec">
+        <div className="wz-blog-ambient-ring" aria-hidden="true" />
+
+        <div className="wz-container wz-blog-top-inner">
+          {/* Breadcrumb Tag Pill Bar */}
+          <div className="wz-blog-crumb-bar">
+            <span className="wz-blog-crumb-parent">Resources</span>
+            <span className="material-symbols-outlined wz-blog-crumb-arrow">
+              arrow_forward
             </span>
-            <span className="wz-blog-vol">
-              Volume IV • Issue 24 • Peer-Reviewed Research
+            <span className="wz-blog-crumb-pill">
+              Hydration &amp; Water Science
             </span>
           </div>
 
-          <div className="wz-blog-title-row">
-            <div className="wz-blog-title-col">
-              <h1 className="wz-blog-h1">
-                The Hydration &amp;{" "}
-                <span className="wz-showcase-h1-accent">Purity Journal</span>
-              </h1>
-              <p className="wz-blog-sub">
-                Evidence-based research on drinking water science, mineral
-                bioavailability, TDS toxicology, and modern architectural
-                purification systems.
-              </p>
+          <h1 className="wz-blog-h1">The Hydration &amp; Purity Journal</h1>
+          <p className="wz-blog-sub">
+            Evidence-based research on drinking water science, mineral
+            bioavailability, TDS toxicology, and modern architectural
+            purification systems.
+          </p>
+
+          {/* Featured Editorial Lead Banner Card */}
+          <article
+            onClick={() => setSelectedArticle(leadArticle)}
+            className="wz-blog-lead-banner"
+          >
+            <div className="wz-blog-lead-img-wrap">
+              <img
+                src={leadArticle.image}
+                alt={leadArticle.title}
+                className="wz-blog-lead-img"
+              />
+              <div className="wz-blog-lead-overlay" />
             </div>
 
-            {/* Search Input Pill */}
-            <div className="wz-blog-search-col">
+            <div className="wz-blog-lead-content">
+              <h2 className="wz-blog-lead-h2">{leadArticle.title}</h2>
+              <p className="wz-blog-lead-mob-excerpt">{leadArticle.excerpt}</p>
+
+              <div className="wz-blog-lead-meta-row">
+                <div className="wz-blog-lead-meta-left">
+                  {/* Author Block */}
+                  <div className="wz-blog-lead-meta-col">
+                    <span className="wz-blog-lead-meta-lbl">Written by</span>
+                    <div className="wz-blog-lead-author-row">
+                      <img
+                        alt="Dr. Elena Vance"
+                        className="wz-blog-author-img"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuoty6HASk8YAsaujb1wynXQJAhXyhdlknE8iBbG4qtOwuxgYeiA98TLnyyxar41KZFDpyj51O4qBYFc8EY2r7nYYWffN2hnE5V4AR7dWvA5sCk5s1yyI8fbZZrcgOHg0LrAOBmorhz2pDHZpqcXvqYpk2PW2ZcFe4B9zySAgGS0D_Ax73g5uw6TZw0n1jJVvjAYIxXq5SilAki6pwnjK4fb4FzyJv0ZVSJZD1dMA"
+                      />
+                      <span className="wz-blog-lead-author-name">
+                        {leadArticle.author}
+                      </span>
+                      <span className="wz-blog-lead-mob-dot">•</span>
+                      <span className="wz-blog-lead-mob-date">
+                        {leadArticle.date}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Date Block (Desktop) */}
+                  <div className="wz-blog-lead-meta-col wz-blog-lead-date-col">
+                    <span className="wz-blog-lead-meta-lbl">Published on</span>
+                    <span className="wz-blog-lead-date-val">
+                      {leadArticle.date}
+                    </span>
+                  </div>
+                </div>
+
+                {/* File under pills (Desktop) */}
+                <div className="wz-blog-lead-meta-col wz-blog-lead-tags-col">
+                  <span className="wz-blog-lead-meta-lbl">File under</span>
+                  <div className="wz-blog-lead-tag-row">
+                    <span className="wz-blog-lead-tag">Water Science</span>
+                    <span className="wz-blog-lead-tag">Toxicology</span>
+                    <span className="wz-blog-lead-tag">RO Membranes</span>
+                    <span className="wz-blog-lead-tag">
+                      {leadArticle.readTime}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* ═══════════════════════════════════════════
+          2. FEATURED BLOG POSTS & ARCHIVE GRID
+          ═══════════════════════════════════════════ */}
+      <section id="featured-posts" className="wz-blog-grid-sec">
+        <div className="wz-container">
+          <div className="wz-blog-grid-head">
+            <h2 className="wz-blog-grid-h2">Featured blog posts</h2>
+
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery("");
+                setActiveCategory("all");
+                setSortBy("recent");
+              }}
+              className="wz-blog-view-all-btn"
+            >
+              View all posts
+            </button>
+          </div>
+
+          {/* Minimal Filter & Search Toolbar */}
+          <div className="wz-blog-toolbar">
+            <div className="wz-blog-cat-scroll scrollbar-none">
+              <div className="wz-blog-cat-pill-group">
+                {CATEGORIES.map((cat) => {
+                  const isActive = activeCategory === cat.id;
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => setActiveCategory(cat.id)}
+                      className={`wz-blog-cat-btn ${
+                        isActive ? "wz-blog-cat-btn-active" : ""
+                      }`}
+                    >
+                      {cat.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="wz-blog-toolbar-right">
               <div className="wz-blog-search-box">
-                <span className="material-symbols-outlined wz-blog-search-icon wz-ic-20">
+                <span className="material-symbols-outlined wz-blog-search-icon wz-ic-18">
                   search
                 </span>
                 <input
                   className="wz-blog-search-input"
-                  placeholder="Search toxicology, RO, minerals..."
+                  placeholder="Search articles..."
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
@@ -221,332 +343,187 @@ export default function BlogsClient() {
                     onClick={() => setSearchQuery("")}
                     className="wz-blog-clear-btn"
                   >
-                    <span className="material-symbols-outlined wz-ic-16">
+                    <span className="material-symbols-outlined wz-ic-15">
                       close
                     </span>
                   </button>
                 )}
               </div>
-              <div className="wz-blog-search-hint">
-                <span className="wz-loc-areas-sub">
-                  Showing curated research briefs
-                </span>
-                <span className="wz-ic-primary wz-contact-key">
-                  Updated Bi-weekly
-                </span>
-              </div>
-            </div>
-          </div>
 
-          {/* Segmented Category Filter Bar */}
-          <div className="wz-blog-cat-scroll scrollbar-none">
-            <div className="wz-blog-cat-pill-group">
-              {CATEGORIES.map((cat) => {
-                const isActive = activeCategory === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => setActiveCategory(cat.id)}
-                    className={`wz-blog-cat-btn ${isActive ? "wz-blog-cat-btn-active" : ""
-                      }`}
-                  >
-                    {cat.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════
-          2. FEATURED LEAD ARTICLE
-          ═══════════════════════════════════════════ */}
-      <section className="wz-blog-lead-sec">
-        <div className="wz-blog-lead-card">
-          <div className="wz-blog-lead-grid">
-            {/* Image Side */}
-            <div className="wz-blog-lead-media">
-              <img
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgxXUXG8aANK-VJPQi0vhrqi4-DeOQUNuJzpL8BZgs2vkodvfQIa3-ls_gl2pGHPtL8FjJfIumQ3HrBm2HFKUd1n7I2p65GGAbUa7x7oRRK60IrrPRCytXO9EZKUilWtE8tI7vp0AJHFbfuKJTwvX2MXFJaFGac6BleL2QULKNjzYM89723kOjdd-SGk4CIoMtcg977SeDxMIcNPY-CWKH2U4cLCg-8TSTElw7dow"
-                alt="PFAS and Microplastics in Municipal Tap Water"
-                className="wz-blog-cover-img"
-              />
-              <div className="wz-blog-lead-scrim" />
-              <div className="wz-blog-lead-badges">
-                <span className="wz-blog-badge-white">
-                  Featured Investigation
-                </span>
-                <span className="wz-blog-badge-blue">Toxicology Report</span>
-              </div>
-            </div>
-
-            {/* Content Side */}
-            <div className="wz-blog-lead-body">
-              <div className="wz-blog-lead-top">
-                <div className="wz-blog-lead-meta">
-                  <span className="wz-blog-lead-cat">Water Science</span>
-                  <span>•</span>
-                  <span>Published Oct 14, 2024</span>
-                  <span>•</span>
-                  <span className="wz-blog-read-time">
-                    <span className="material-symbols-outlined wz-ic-15">
-                      schedule
-                    </span>
-                    <span>8 min read</span>
-                  </span>
-                </div>
-
-                <h2 className="wz-blog-lead-h2">
-                  PFAS and Microplastics in Municipal Tap Water: What Modern
-                  Homeowners Need to Know in 2025
-                </h2>
-
-                <p className="wz-blog-lead-excerpt">
-                  Per- and polyfluoroalkyl substances (PFAS) persistently elude
-                  standard municipal chlorination cycles. Dr. Vance synthesizes
-                  five national water basin audits to dissect the physiological
-                  toll and the membrane pore-density required for complete
-                  particulate rejection.
-                </p>
-
-                <div className="wz-blog-bench">
-                  <div className="wz-blog-bench-head">
-                    <span className="material-symbols-outlined wz-ic-primary wz-ic-16">
-                      verified_user
-                    </span>
-                    <span className="wz-blog-bench-lbl">
-                      Laboratory Benchmark
-                    </span>
-                  </div>
-                  <p className="wz-blog-bench-p">
-                    99.87% elimination of PFOS/PFOA congeners demonstrated when
-                    utilizing multi-pass polyamide thin-film composite
-                    membranes.
-                  </p>
-                </div>
-              </div>
-
-              <div className="wz-blog-lead-foot">
-                <div className="wz-blog-author">
-                  <img
-                    alt="Dr. Elena Vance"
-                    className="wz-blog-author-img"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDuoty6HASk8YAsaujb1wynXQJAhXyhdlknE8iBbG4qtOwuxgYeiA98TLnyyxar41KZFDpyj51O4qBYFc8EY2r7nYYWffN2hnE5V4AR7dWvA5sCk5s1yyI8fbZZrcgOHg0LrAOBmorhz2pDHZpqcXvqYpk2PW2ZcFe4B9zySAgGS0D_Ax73g5uw6TZw0n1jJVvjAYIxXq5SilAki6pwnjK4fb4FzyJv0ZVSJZD1dMA"
-                  />
-                  <div className="wz-blog-author-meta">
-                    <span className="wz-blog-author-name">Dr. Elena Vance</span>
-                    <span className="wz-blog-author-role">
-                      Lead Toxicologist &amp; Fellow
-                    </span>
-                  </div>
-                </div>
-
+              <div className="wz-blog-sort-bar">
                 <button
                   type="button"
-                  onClick={() =>
-                    setSelectedArticle({
-                      id: "lead-pfas",
-                      category: "science",
-                      categoryLabel: "Water Science",
-                      date: "Oct 14, 2024",
-                      readTime: "8 min read",
-                      impactScore: 99,
-                      title:
-                        "PFAS and Microplastics in Municipal Tap Water: What Modern Homeowners Need to Know in 2025",
-                      excerpt:
-                        "Per- and polyfluoroalkyl substances (PFAS) persistently elude standard municipal chlorination cycles.",
-                      initials: "EV",
-                      author: "Dr. Elena Vance",
-                      image:
-                        "https://lh3.googleusercontent.com/aida-public/AB6AXuCgxXUXG8aANK-VJPQi0vhrqi4-DeOQUNuJzpL8BZgs2vkodvfQIa3-ls_gl2pGHPtL8FjJfIumQ3HrBm2HFKUd1n7I2p65GGAbUa7x7oRRK60IrrPRCytXO9EZKUilWtE8tI7vp0AJHFbfuKJTwvX2MXFJaFGac6BleL2QULKNjzYM89723kOjdd-SGk4CIoMtcg977SeDxMIcNPY-CWKH2U4cLCg-8TSTElw7dow",
-                      fullText:
-                        "Per- and polyfluoroalkyl substances (PFAS) persistently elude standard municipal chlorination cycles. Across five national water basin audits, thin-film composite reverse osmosis membranes rated at 0.0001 microns achieved 99.87% elimination of PFOS/PFOA congeners and 100% interception of microplastic fibers.",
-                    })
-                  }
-                  className="wz-blog-read-btn"
+                  onClick={() => setSortBy("recent")}
+                  className={`wz-blog-sort-btn ${
+                    sortBy === "recent" ? "wz-blog-sort-btn-active" : ""
+                  }`}
                 >
-                  <span>Read Full Article</span>
-                  <span className="material-symbols-outlined wz-ic-14">
-                    arrow_forward
-                  </span>
+                  Recent
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSortBy("impact")}
+                  className={`wz-blog-sort-btn ${
+                    sortBy === "impact" ? "wz-blog-sort-btn-active" : ""
+                  }`}
+                >
+                  Top Impact
                 </button>
               </div>
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* ═══════════════════════════════════════════
-          3. CURATED ARTICLE GRID
-          ═══════════════════════════════════════════ */}
-      <section className="wz-blog-grid-sec">
-        <div className="wz-blog-grid-head">
-          <div>
-            <span className="wz-pdetail-related-kicker">Curated Archives</span>
-            <h2 className="wz-blog-grid-h2">
-              Peer-Reviewed Field Studies &amp; Design Notes
-            </h2>
-          </div>
-
-          <div className="wz-blog-sort-bar">
-            <span className="wz-blog-sort-lbl">Sort:</span>
-            <button
-              type="button"
-              onClick={() => setSortBy("recent")}
-              className={`wz-blog-sort-btn ${sortBy === "recent" ? "wz-blog-sort-btn-active" : ""
-                }`}
-            >
-              Most Recent
-            </button>
-            <button
-              type="button"
-              onClick={() => setSortBy("impact")}
-              className={`wz-blog-sort-btn ${sortBy === "impact" ? "wz-blog-sort-btn-active" : ""
-                }`}
-            >
-              Highest Impact
-            </button>
-          </div>
-        </div>
-
-        {sorted.length > 0 ? (
-          <div className="wz-blog-grid">
-            {sorted.map((article) => (
-              <article
-                key={article.id}
-                onClick={() => setSelectedArticle(article)}
-                className="wz-blog-card"
-              >
-                <div className="wz-blog-card-media">
-                  <img
-                    src={article.image}
-                    alt={article.title}
-                    className="wz-blog-cover-img"
-                  />
-                  <div className="wz-blog-card-scrim" />
-                  <div className="wz-blog-card-badges">
-                    <span className="wz-blog-cat-pill">
-                      {article.categoryLabel}
-                    </span>
-                    <span className="wz-blog-impact-pill">
-                      Impact {article.impactScore}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="wz-blog-card-body">
-                  <div>
-                    <div className="wz-blog-card-meta">
-                      <span>{article.date}</span>
-                      <span>•</span>
-                      <span>{article.readTime}</span>
-                    </div>
-                    <h3 className="wz-blog-card-h3">{article.title}</h3>
-                    <p className="wz-blog-card-excerpt">{article.excerpt}</p>
+          {sorted.length > 0 ? (
+            <div className="wz-blog-grid">
+              {sorted.map((article) => (
+                <article
+                  key={article.id}
+                  onClick={() => setSelectedArticle(article)}
+                  className="wz-blog-card"
+                >
+                  <div className="wz-blog-card-media">
+                    <img
+                      src={article.image}
+                      alt={article.title}
+                      className="wz-blog-cover-img"
+                    />
                   </div>
 
-                  <div className="wz-blog-card-foot">
-                    <div className="wz-blog-avatar-row">
-                      <span className="wz-blog-initials">
-                        {article.initials}
-                      </span>
-                      <span className="wz-blog-author-short">
-                        {article.author}
-                      </span>
+                  <div className="wz-blog-card-body">
+                    <div>
+                      <div className="wz-blog-card-meta">
+                        <span className="wz-blog-card-cat">
+                          {article.categoryLabel}
+                        </span>
+                        <span>•</span>
+                        <span>{article.readTime}</span>
+                      </div>
+                      <h3 className="wz-blog-card-h3">{article.title}</h3>
+                      <p className="wz-blog-card-excerpt">{article.excerpt}</p>
                     </div>
 
-                    <span className="wz-blog-read-more">
-                      <span>Read</span>
-                      <span className="material-symbols-outlined wz-ic-16">
+                    <div className="wz-blog-card-foot">
+                      <div className="wz-blog-avatar-row">
+                        <span className="wz-blog-initials">
+                          {article.initials}
+                        </span>
+                        <span className="wz-blog-author-short">
+                          {article.author}
+                        </span>
+                        <span className="wz-blog-author-dot">•</span>
+                        <span className="wz-blog-author-date">
+                          {article.date}
+                        </span>
+                      </div>
+
+                      <span className="material-symbols-outlined wz-ic-16 wz-blog-card-arrow">
                         arrow_forward
                       </span>
-                    </span>
+                    </div>
                   </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <div className="wz-blog-empty">
-            <span className="material-symbols-outlined wz-blog-empty-icon">
-              article
-            </span>
-            <p className="wz-blog-empty-title">No matching articles found</p>
-            <p className="wz-blog-empty-desc">
-              Try clearing your search or selecting another category.
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setSearchQuery("");
-                setActiveCategory("all");
-              }}
-              className="wz-btn-primary wz-blog-reset-btn"
-            >
-              Reset Filters
-            </button>
-          </div>
-        )}
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div className="wz-blog-empty">
+              <span className="material-symbols-outlined wz-blog-empty-icon">
+                article
+              </span>
+              <p className="wz-blog-empty-title">No matching articles found</p>
+              <p className="wz-blog-empty-desc">
+                Try clearing your search or selecting another category.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery("");
+                  setActiveCategory("all");
+                }}
+                className="wz-btn-primary wz-blog-reset-btn"
+              >
+                Reset Filters
+              </button>
+            </div>
+          )}
+        </div>
       </section>
 
       {/* ═══════════════════════════════════════════
-          7. ARTICLE READER MODAL
+          7. RIGHT SIDEBAR ARTICLE READER DRAWER
           ═══════════════════════════════════════════ */}
       {selectedArticle && (
         <div
-          className="wz-blog-modal-backdrop"
+          className="wz-blog-drawer-backdrop"
           onClick={() => setSelectedArticle(null)}
         >
-          <div
-            className="wz-blog-modal-card"
+          <aside
+            className="wz-blog-drawer-panel"
+            aria-label={selectedArticle.title}
             onClick={(e) => e.stopPropagation()}
           >
-            <button
-              type="button"
-              aria-label="Close article"
-              onClick={() => setSelectedArticle(null)}
-              className="wz-blog-modal-close"
-            >
-              <span className="material-symbols-outlined">close</span>
-            </button>
-            <div className="wz-blog-modal-img-box">
-              <img
-                alt={selectedArticle.title}
-                src={selectedArticle.image}
-                className="wz-spotlight-img"
-              />
-            </div>
-            <div className="wz-blog-modal-body">
-              <div className="wz-blog-modal-meta">
-                <span>{selectedArticle.categoryLabel}</span>
-                <span>•</span>
-                <span className="wz-blog-modal-muted">
-                  {selectedArticle.date}
+            <div className="wz-blog-drawer-header">
+              <div className="wz-blog-drawer-head-tags">
+                <span className="wz-blog-crumb-pill">
+                  {selectedArticle.categoryLabel}
                 </span>
-                <span>•</span>
-                <span className="wz-blog-modal-muted">
-                  {selectedArticle.readTime}
+                <span className="wz-blog-drawer-head-meta">
+                  Impact {selectedArticle.impactScore}
                 </span>
               </div>
-              <h3 className="wz-blog-modal-h3">{selectedArticle.title}</h3>
-              <p className="wz-blog-modal-p">{selectedArticle.excerpt}</p>
-              <p className="wz-blog-modal-full">{selectedArticle.fullText}</p>
-              <div className="wz-blog-modal-foot">
-                <span className="wz-blog-modal-author">
-                  By {selectedArticle.author}
+              <button
+                type="button"
+                aria-label="Close article sidebar"
+                onClick={() => setSelectedArticle(null)}
+                className="wz-blog-drawer-close"
+              >
+                <span className="material-symbols-outlined wz-ic-20">
+                  close
                 </span>
-                <button
-                  type="button"
-                  onClick={() => setSelectedArticle(null)}
-                  className="wz-btn-primary wz-blog-modal-close-btn"
-                >
-                  Close Brief
-                </button>
-              </div>
+              </button>
             </div>
-          </div>
+
+            <div className="wz-blog-drawer-scroll">
+              <div className="wz-blog-drawer-img-box">
+                <img
+                  alt={selectedArticle.title}
+                  src={selectedArticle.image}
+                  className="wz-blog-drawer-img"
+                />
+              </div>
+
+              <div className="wz-blog-drawer-meta">
+                <span>{selectedArticle.date}</span>
+                <span>•</span>
+                <span>{selectedArticle.readTime}</span>
+              </div>
+
+              <h3 className="wz-blog-drawer-h3">{selectedArticle.title}</h3>
+              <p className="wz-blog-drawer-p">{selectedArticle.excerpt}</p>
+              <div className="wz-blog-drawer-divider" />
+              <p className="wz-blog-drawer-full">{selectedArticle.fullText}</p>
+            </div>
+
+            <div className="wz-blog-drawer-foot">
+              <div className="wz-blog-avatar-row">
+                <span className="wz-blog-initials">
+                  {selectedArticle.initials}
+                </span>
+                <div className="wz-blog-drawer-author-col">
+                  <span className="wz-blog-drawer-author-lbl">Written by</span>
+                  <span className="wz-blog-author-short">
+                    {selectedArticle.author}
+                  </span>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedArticle(null)}
+                className="wz-btn-primary wz-blog-drawer-close-btn"
+              >
+                Close
+              </button>
+            </div>
+          </aside>
         </div>
       )}
     </div>

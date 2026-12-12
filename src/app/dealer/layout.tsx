@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
+import { dealerApi } from "@/services/dealerApi";
+import { DealerApiError, DealerLoginResponse } from "@/models/dealerAuth";
 import "../dealer-franchise.css";
 
 const ROUTE_TITLES: Record<string, { title: string; category: string }> = {
@@ -45,22 +47,13 @@ export default function DealerLayout({
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   useEffect(() => {
-    try {
-      const stored = sessionStorage.getItem("wz_dealer_auth");
-      if (stored !== "true" && pathname !== "/dealer/login") {
-        router.push("/dealer/login");
-      }
-    } catch {
-      // ignore
+    if (!dealerApi.isAuthenticated() && pathname !== "/dealer/login") {
+      router.push("/dealer/login");
     }
   }, [pathname, router]);
 
   function handleLogout() {
-    try {
-      sessionStorage.removeItem("wz_dealer_auth");
-    } catch {
-      // ignore
-    }
+    dealerApi.logout();
     window.location.href = "/dealer/login";
   }
 
@@ -102,14 +95,12 @@ export default function DealerLayout({
       )}
 
       <aside
-        className={`df-sidebar ${isMobileOpen ? "df-sidebar-open" : ""} ${
-          isCollapsed ? "df-sidebar-collapsed" : ""
-        }`}
+        className={`df-sidebar ${isMobileOpen ? "df-sidebar-open" : ""} ${isCollapsed ? "df-sidebar-collapsed" : ""
+          }`}
       >
         <div
-          className={`df-sidebar-brand ${
-            isCollapsed ? "df-sidebar-brand-center" : ""
-          }`}
+          className={`df-sidebar-brand ${isCollapsed ? "df-sidebar-brand-center" : ""
+            }`}
         >
           <div className="df-brand-inner">
             <div className="df-brand-logo-wrap">
@@ -120,9 +111,8 @@ export default function DealerLayout({
               />
             </div>
             <div
-              className={`df-brand-text ${
-                isCollapsed ? "df-brand-text-hidden" : ""
-              }`}
+              className={`df-brand-text ${isCollapsed ? "df-brand-text-hidden" : ""
+                }`}
             >
               <span className="df-brand-title">Water Zone</span>
               <span className="df-brand-role">Admin Panel</span>
@@ -145,17 +135,15 @@ export default function DealerLayout({
                 href={item.path}
                 onClick={() => setIsMobileOpen(false)}
                 title={isCollapsed ? item.name : undefined}
-                className={`df-nav-link ${
-                  isCollapsed ? "df-nav-link-collapsed" : ""
-                } ${isActive ? "df-nav-link-active" : ""}`}
+                className={`df-nav-link ${isCollapsed ? "df-nav-link-collapsed" : ""
+                  } ${isActive ? "df-nav-link-active" : ""}`}
               >
                 <span className="material-symbols-outlined df-nav-icon">
                   {item.icon}
                 </span>
                 <span
-                  className={`df-nav-label ${
-                    isCollapsed ? "df-nav-label-hidden" : ""
-                  }`}
+                  className={`df-nav-label ${isCollapsed ? "df-nav-label-hidden" : ""
+                    }`}
                 >
                   {item.name}
                 </span>
@@ -169,15 +157,13 @@ export default function DealerLayout({
             type="button"
             onClick={handleLogout}
             title={isCollapsed ? "Logout" : undefined}
-            className={`df-logout-btn ${
-              isCollapsed ? "df-logout-btn-collapsed" : ""
-            }`}
+            className={`df-logout-btn ${isCollapsed ? "df-logout-btn-collapsed" : ""
+              }`}
           >
             <span className="material-symbols-outlined df-nav-icon">logout</span>
             <span
-              className={`df-nav-label ${
-                isCollapsed ? "df-nav-label-hidden" : ""
-              }`}
+              className={`df-nav-label ${isCollapsed ? "df-nav-label-hidden" : ""
+                }`}
             >
               Logout
             </span>
@@ -257,7 +243,11 @@ export default function DealerLayout({
   );
 }
 
-export function DealerLoginView({ onSuccess }: { onSuccess?: () => void }) {
+export function DealerLoginView({
+  onSuccess,
+}: {
+  onSuccess?: (response: DealerLoginResponse) => void;
+}) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -265,49 +255,37 @@ export function DealerLoginView({ onSuccess }: { onSuccess?: () => void }) {
   const [loginError, setLoginError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function handleLogin(e: React.FormEvent) {
-    e.preventDefault();
+  async function authenticateDealer(
+    targetEmail: string,
+    targetPassword: string
+  ) {
     setIsSubmitting(true);
     setLoginError("");
 
-    setTimeout(() => {
-      if (
-        (email.toLowerCase().includes("dealer") ||
-          email.toLowerCase().includes("admin")) &&
-        password.length >= 4
-      ) {
-        if (onSuccess) {
-          onSuccess();
-        } else {
-          try {
-            sessionStorage.setItem("wz_dealer_auth", "true");
-          } catch {
-            // ignore
-          }
-          window.location.href = "/dealer/dashboard";
-        }
+    try {
+      const response = await dealerApi.login({
+        email: targetEmail.trim(),
+        password: targetPassword,
+      });
+
+      if (onSuccess) {
+        onSuccess(response);
       } else {
-        setLoginError(
-          "Invalid credentials. Please use dealer@waterzone.in with password 'dealer123'"
-        );
-        setIsSubmitting(false);
+        window.location.href = "/dealer/dashboard";
       }
-    }, 400);
+    } catch (error) {
+      const message =
+        error instanceof DealerApiError
+          ? error.message
+          : "Unable to sign in. Please check your credentials and try again.";
+      setLoginError(message);
+      setIsSubmitting(false);
+    }
   }
 
-  function handleQuickDemoLogin() {
-    setEmail("dealer@waterzone.in");
-    setPassword("dealer123");
-    if (onSuccess) {
-      onSuccess();
-    } else {
-      try {
-        sessionStorage.setItem("wz_dealer_auth", "true");
-      } catch {
-        // ignore
-      }
-      window.location.href = "/dealer/dashboard";
-    }
+  function handleLogin(e: React.FormEvent) {
+    e.preventDefault();
+    void authenticateDealer(email, password);
   }
 
   return (
@@ -348,7 +326,7 @@ export function DealerLoginView({ onSuccess }: { onSuccess?: () => void }) {
             </div>
             <h1 className="df-login-title">Water Zone</h1>
             <p className="df-login-subtitle">
-              Admin Portal &amp; Service Management
+              Dealer Portal &amp; Service Management
             </p>
           </div>
 
@@ -380,9 +358,7 @@ export function DealerLoginView({ onSuccess }: { onSuccess?: () => void }) {
             <div className="df-login-field">
               <div className="df-login-label-row">
                 <label className="df-login-label">Password</label>
-                <a href="#" className="df-login-forgot">
-                  Forgot password?
-                </a>
+
               </div>
               <div className="df-login-input-wrap">
                 <div className="df-login-input-icon">
@@ -439,19 +415,6 @@ export function DealerLoginView({ onSuccess }: { onSuccess?: () => void }) {
               </span>
               <div className="df-login-shimmer" />
             </button>
-
-            <div className="df-login-demo-wrap">
-              <button
-                type="button"
-                onClick={handleQuickDemoLogin}
-                className="df-btn-outline df-login-demo-btn"
-              >
-                <span className="material-symbols-outlined df-ic-15 df-ic-primary">
-                  bolt
-                </span>
-                <span>Instant 1-Click Demo Login</span>
-              </button>
-            </div>
           </form>
         </div>
 

@@ -35,9 +35,8 @@ export default function Header() {
 
   return (
     <header
-      className={`wz-site-header ${
-        isScrolled ? "wz-site-header-scrolled" : ""
-      }`}
+      className={`wz-site-header ${isScrolled ? "wz-site-header-scrolled" : ""
+        }`}
     >
       {/* 1. Solid Brand Blue Header Top Bar (Theri Infotech header-top style) */}
       <div className="wz-header-top">
@@ -55,7 +54,7 @@ export default function Header() {
                 support_agent
               </span>
               <span>
-                24/7 Care:{" "}
+                Call:{" "}
                 <strong className="wz-htop-strong">+91 7867891999</strong>
               </span>
             </a>
@@ -63,18 +62,6 @@ export default function Header() {
             <span className="wz-htop-sep wz-htop-hide-md" aria-hidden="true">
               |
             </span>
-
-            <span className="wz-htop-item wz-htop-hide-lg">
-              <span className="material-symbols-outlined wz-ic-15">
-                location_on
-              </span>
-              <span>Tatabad, Coimbatore - 641012</span>
-            </span>
-
-            <span className="wz-htop-sep wz-htop-hide-lg" aria-hidden="true">
-              |
-            </span>
-
             <a
               href="mailto:info@waterzone.in"
               className="wz-htop-item wz-htop-hide-md"
@@ -87,21 +74,15 @@ export default function Header() {
           <div className="wz-header-top-right">
             <div className="wz-portal-switcher">
               <Link href="/" className="wz-switcher-active">
-                <span className="material-symbols-outlined wz-ic-13">
-                  language
-                </span>
+                <img src="https://cdn-icons-png.flaticon.com/128/3178/3178285.png" alt="website" height={15} width={15} />
                 <span>Website</span>
               </Link>
               <Link href="/dealer" className="wz-switcher-link">
-                <span className="material-symbols-outlined wz-ic-13">
-                  storefront
-                </span>
+                <img src="https://cdn-icons-png.flaticon.com/128/726/726498.png" alt="Dealers" height={15} width={15} />
                 <span>Dealers</span>
               </Link>
               <Link href="/franchise/login" className="wz-switcher-link">
-                <span className="material-symbols-outlined wz-ic-13">
-                  apartment
-                </span>
+                <img src="https://cdn-icons-png.flaticon.com/128/2275/2275973.png" alt="Franchise" height={15} width={15} />
                 <span>Franchise</span>
               </Link>
             </div>
@@ -166,19 +147,16 @@ export default function Header() {
               className="wz-mobile-toggle"
             >
               <span
-                className={`wz-hamburger-line ${
-                  mobileMenuOpen ? "wz-hamburger-top-open" : ""
-                }`}
+                className={`wz-hamburger-line ${mobileMenuOpen ? "wz-hamburger-top-open" : ""
+                  }`}
               />
               <span
-                className={`wz-hamburger-line ${
-                  mobileMenuOpen ? "wz-hamburger-mid-open" : ""
-                }`}
+                className={`wz-hamburger-line ${mobileMenuOpen ? "wz-hamburger-mid-open" : ""
+                  }`}
               />
               <span
-                className={`wz-hamburger-line ${
-                  mobileMenuOpen ? "wz-hamburger-bot-open" : ""
-                }`}
+                className={`wz-hamburger-line ${mobileMenuOpen ? "wz-hamburger-bot-open" : ""
+                  }`}
               />
             </button>
           </div>

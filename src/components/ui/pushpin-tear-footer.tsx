@@ -92,8 +92,8 @@ export function makeTear(seed: number, n = RIDGE_N): Tear {
       dir < 0
         ? 0.022 + r() * 0.02
         : outer
-        ? 0.08 + r() * 0.035
-        : 0.042 + r() * 0.045;
+          ? 0.08 + r() * 0.035
+          : 0.042 + r() * 0.045;
     return {
       at,
       span,
@@ -198,9 +198,9 @@ export function mixHex(a: string, b: string, t: number) {
     const f =
       s.length === 3
         ? s
-            .split("")
-            .map((c) => c + c)
-            .join("")
+          .split("")
+          .map((c) => c + c)
+          .join("")
         : s.padEnd(6, "0").slice(0, 6);
     return [0, 2, 4].map((i) => parseInt(f.slice(i, i + 2), 16) || 0);
   };
@@ -257,7 +257,7 @@ export type PushpinTearFooterProps = {
   sideLinks?: IconLink[];
   copyright?: string;
   credit?: string;
-  handle?: TearLink;
+  handle?: TearLink | null;
   sheet?: string;
   paper?: string;
   sheetInk?: string;
@@ -627,11 +627,11 @@ export default function PushpinTearFooter({
   timeZone = "Asia/Kolkata",
   timeLabel = "IST",
   columns = [],
-  chat = { label: "book test", href: "/contact-us#schedule" },
+  chat = { label: "Book test", href: "/contact-us#schedule" },
   sideLinks = [],
   copyright = "© 2021 Water Zone. All Rights Reserved.",
-  credit = "Residential, Commercial & Industrial RO",
-  handle = { label: "waterzone.in", href: "/" },
+  credit = "",
+  handle = null,
   sheet = "#02318d",
   paper = "#f4f8ff",
   sheetInk = "#ffffff",
@@ -724,8 +724,8 @@ export default function PushpinTearFooter({
         const target = s.still
           ? 0
           : clamp01(
-              1 - Math.hypot(s.px - mx, s.py - my) / (0.2 * Math.max(W, 520))
-            );
+            1 - Math.hypot(s.px - mx, s.py - my) / (0.2 * Math.max(W, 520))
+          );
         s.lift[k] += (target - s.lift[k]) * 0.14;
         if (Math.abs(target - s.lift[k]) > 0.003) busy = true;
         open[k] *= 1 + 0.32 * s.lift[k];
@@ -1250,9 +1250,8 @@ export default function PushpinTearFooter({
         <A
           key={i}
           href={l.href}
-          className={`tpf-z tpf-side tpf-ink tpf-p tpf-i-${1 + i} ${
-            i ? "r tpf-side-r" : "l tpf-side-l"
-          }`}
+          className={`tpf-z tpf-side tpf-ink tpf-p tpf-i-${1 + i} ${i ? "r tpf-side-r" : "l tpf-side-l"
+            }`}
           label={l.label}
         >
           <span>{l.label}</span>
@@ -1263,9 +1262,11 @@ export default function PushpinTearFooter({
       <div className="tpf-z tpf-foot tpf-ink">
         <span className="tpf-p tpf-i-3">{copyright}</span>
         {credit && <span className="tpf-credit tpf-p tpf-i-4">{credit}</span>}
-        <A href={handle.href} className="tpf-handle tpf-p tpf-i-5">
-          {handle.label}
-        </A>
+        {handle && (
+          <A href={handle.href} className="tpf-handle tpf-p tpf-i-5">
+            {handle.label}
+          </A>
+        )}
       </div>
     </div>
   );
