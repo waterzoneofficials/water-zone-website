@@ -3,94 +3,154 @@
 import Link from "next/link";
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import type { CustomerRecord, CustomerStatus } from "../../dealerData";
+import { DealerApiError } from "@/models/dealerAuth";
 import {
-  generateNextCustomerId,
-  getStoredCustomers,
-  upsertStoredCustomer,
-} from "../customerStorage";
+  DealerCustomer,
+  type DealerCustomerStatus,
+} from "@/models/dealerCustomer";
+import { dealerApi } from "@/services/dealerApi";
 
-const MODEL_OPTIONS = [
-  "Aura Pro 9-Stage RO",
-  "Vortex Touch Dispenser",
-  "HydroGenesis Master (Whole House)",
-  "AquaPure Compact RO",
-  "Barista Edition Specialty RO",
-  "Commercial RO 500 LPH",
+const STATUS_OPTIONS: { value: DealerCustomerStatus; label: string }[] = [
+  { value: "active", label: "Active" },
+  { value: "inactive", label: "Inactive" },
 ];
 
-const STATUS_OPTIONS: CustomerStatus[] = [
-  "Active",
-  "Inactive",
-  "Filter Due",
-  "AMC Expired",
-];
+function formatDateTime(value: string): string {
+  if (!value) return "—";
+  const parsed = new Date(value);
+  if (Number.isNaN(parsed.getTime())) return value;
+  return parsed.toLocaleString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
 
 function CustomerFormContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const editingId = searchParams.get("id");
+  const idParam = searchParams.get("id");
+  const modeParam = searchParams.get("mode");
+  const parsedId = idParam ? Number(idParam) : 0;
+  const hasCustomerId = Number.isFinite(parsedId) && parsedId > 0;
+  const isViewOnly = hasCustomerId && modeParam === "view";
 
-  const [name, setName] = useState("");
-  const [phone, setPhone] = useState("");
+  const [customerDetails, setCustomerDetails] = useState<DealerCustomer | null>(
+    null
+  );
+  const [customerName, setCustomerName] = useState("");
+  const [contactNumber, setContactNumber] = useState("");
   const [email, setEmail] = useState("");
-  const [area, setArea] = useState("");
-  const [model, setModel] = useState(MODEL_OPTIONS[0]);
-  const [installDate, setInstallDate] = useState("");
-  const [tdsBefore, setTdsBefore] = useState("550");
-  const [tdsAfter, setTdsAfter] = useState("10");
-  const [status, setStatus] = useState<CustomerStatus>("Active");
+  const [alternateContactNumber, setAlternateContactNumber] = useState("");
+  const [address, setAddress] = useState("");
+  const [status, setStatus] = useState<DealerCustomerStatus>("active");
+
+  const [isLoadingDetails, setIsLoadingDetails] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const all = getStoredCustomers();
-    if (editingId) {
-      const found = all.find((c) => c.id === editingId);
-      if (found) {
-        setName(found.name);
-        setPhone(found.phone);
-        setEmail(found.email || "");
-        setArea(found.area);
-        setModel(found.model);
-        setInstallDate(found.installDate);
-        setTdsBefore(String(found.tdsBefore));
-        setTdsAfter(String(found.tdsAfter));
-        setStatus(found.status);
-      }
-    } else {
-      const today = new Date().toLocaleDateString("en-GB", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      });
-      setInstallDate(today);
-    }
-  }, [editingId]);
-
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!name.trim() || !phone.trim() || !area.trim()) {
-      setError("Please fill in Customer Name, Phone Number, and Location.");
+    if (!hasCustomerId) {
       return;
     }
 
-    const existing = getStoredCustomers();
-    const record: CustomerRecord = {
-      id: editingId || generateNextCustomerId(existing),
-      name: name.trim(),
-      phone: phone.trim(),
-      email: email.trim() || "—",
-      area: area.trim(),
-      model: model.trim() || MODEL_OPTIONS[0],
-      installDate: installDate.trim() || "Today",
-      tdsBefore: Number.parseInt(tdsBefore, 10) || 0,
-      tdsAfter: Number.parseInt(tdsAfter, 10) || 0,
-      status,
-    };
+    let cancelled = false;
+    async function loadDetails() {
+      setIsLoadingDetails(true);
+      setError("");
+      try {
+        const res = await dealerApi.getCustomerDetails(parsedId);
+        if (cancelled) return;
 
-    upsertStoredCustomer(record);
-    router.push("/dealer/customers");
+        if (res.data) {
+          setCustomerDetails(res.data);
+          setCustomerName(res.data.customerName);
+          setContactNumber(res.data.contactNumber);
+          setEmail(res.data.email);
+          setAlternateContactNumber(res.data.alternateContactNumber);
+          setAddress(res.data.address);
+          setStatus(res.data.status || "active");
+        } else {
+          setError("Customer details not found.");
+        }
+      } catch (err) {
+        if (cancelled) return;
+        const message =
+          err instanceof DealerApiError
+            ? err.message
+            : "Unable to load customer details from API.";
+        setError(message);
+      } finally {
+        if (!cancelled) {
+          setIsLoadingDetails(false);
+        }
+      }
+    }
+
+    void loadDetails();
+    return () => {
+      cancelled = true;
+    };
+  }, [hasCustomerId, parsedId]);
+
+  async function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!customerName.trim() || !contactNumber.trim() || !address.trim()) {
+      setError(
+        "Please fill in Customer Name, Contact Number, and Address."
+      );
+      return;
+    }
+
+    setIsSubmitting(true);
+    setError("");
+
+    try {
+      if (hasCustomerId) {
+        await dealerApi.updateCustomer({
+          customerId: parsedId,
+          customerName: customerName.trim(),
+          contactNumber: contactNumber.trim(),
+          email: email.trim(),
+          alternateContactNumber: alternateContactNumber.trim(),
+          address: address.trim(),
+          status,
+        });
+      } else {
+        await dealerApi.addCustomer({
+          customerName: customerName.trim(),
+          contactNumber: contactNumber.trim(),
+          email: email.trim(),
+          alternateContactNumber: alternateContactNumber.trim(),
+          address: address.trim(),
+          status,
+        });
+      }
+
+      router.push("/dealer/customers");
+    } catch (err) {
+      const message =
+        err instanceof DealerApiError
+          ? err.message
+          : "Unable to save customer. Please check your details and try again.";
+      setError(message);
+      setIsSubmitting(false);
+    }
   }
+
+  const pageTitle = isViewOnly
+    ? "Customer Details"
+    : hasCustomerId
+      ? "Edit Customer Profile"
+      : "Add New Customer";
+
+  const pageSubtitle = isViewOnly
+    ? `Viewing full API profile details for customer #${parsedId}.`
+    : hasCustomerId
+      ? `Review details and update customer record #${parsedId}.`
+      : "Register a new Water Zone customer via Customers API.";
 
   return (
     <div className="df-form-page">
@@ -102,159 +162,259 @@ function CustomerFormContent() {
             </span>
             <span>Back to Customer List</span>
           </Link>
-          <h1 className="df-header-title">
-            {editingId ? "Edit Customer Profile" : "Add New Customer"}
-          </h1>
-          <p className="df-header-subtitle">
-            {editingId
-              ? `Updating customer record ${editingId}.`
-              : "Register a new residential or commercial RO water purifier customer."}
-          </p>
+          <h1 className="df-header-title">{pageTitle}</h1>
+          <p className="df-header-subtitle">{pageSubtitle}</p>
         </div>
+
+        {isViewOnly && customerDetails && (
+          <Link
+            href={`/dealer/customers/new?id=${customerDetails.customerId}`}
+            className="df-btn-primary df-btn-header-action"
+          >
+            <span className="material-symbols-outlined df-ic-18">edit</span>
+            <span>Edit Customer</span>
+          </Link>
+        )}
       </div>
 
-      <form onSubmit={handleSubmit} className="df-form-card">
-        {error && (
-          <div className="df-form-error">
-            <span className="material-symbols-outlined df-ic-16">error</span>
-            <span>{error}</span>
-          </div>
-        )}
+      {isLoadingDetails && (
+        <div className="df-loading-box">Loading customer details...</div>
+      )}
 
-        <div className="df-form-grid">
-          <div>
-            <label className="df-field-label">
-              Customer Name <span className="df-required">*</span>
-            </label>
-            <input
-              type="text"
-              required
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="e.g., Rohit Sharma"
-              className="df-input"
-            />
-          </div>
-
-          <div>
-            <label className="df-field-label">
-              Phone Number <span className="df-required">*</span>
-            </label>
-            <input
-              type="tel"
-              required
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              placeholder="e.g., +91 98765 43210"
-              className="df-input"
-            />
-          </div>
-
-          <div>
-            <label className="df-field-label">Email Address</label>
-            <input
-              type="email"
-              value={email === "—" ? "" : email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="e.g., customer@gmail.com"
-              className="df-input"
-            />
-          </div>
-
-          <div>
-            <label className="df-field-label">
-              Location / Area <span className="df-required">*</span>
-            </label>
-            <input
-              type="text"
-              required
-              value={area}
-              onChange={(e) => setArea(e.target.value)}
-              placeholder="e.g., Goundampalayam, Coimbatore"
-              className="df-input"
-            />
-          </div>
-
-          <div>
-            <label className="df-field-label">
-              Installed RO System / Model
-            </label>
-            <select
-              value={model}
-              onChange={(e) => setModel(e.target.value)}
-              className="df-select"
-            >
-              {MODEL_OPTIONS.map((opt) => (
-                <option key={opt} value={opt}>
-                  {opt}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="df-field-label">Account Status</label>
-            <select
-              value={status}
-              onChange={(e) => setStatus(e.target.value as CustomerStatus)}
-              className="df-select"
-            >
-              {STATUS_OPTIONS.map((st) => (
-                <option key={st} value={st}>
-                  {st}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label className="df-field-label">Installation Date</label>
-            <input
-              type="text"
-              value={installDate}
-              onChange={(e) => setInstallDate(e.target.value)}
-              placeholder="e.g., 14 Jan 2024"
-              className="df-input"
-            />
-          </div>
-
-          <div className="df-form-two-col">
-            <div>
-              <label className="df-field-label">Raw TDS (PPM)</label>
-              <input
-                type="number"
-                min={0}
-                value={tdsBefore}
-                onChange={(e) => setTdsBefore(e.target.value)}
-                className="df-input"
-              />
-            </div>
-
-            <div>
-              <label className="df-field-label">Pure TDS (PPM)</label>
-              <input
-                type="number"
-                min={0}
-                value={tdsAfter}
-                onChange={(e) => setTdsAfter(e.target.value)}
-                className="df-input"
-              />
-            </div>
-          </div>
+      {isViewOnly && error && (
+        <div className="df-form-error">
+          <span className="material-symbols-outlined df-ic-16">error</span>
+          <span>{error}</span>
         </div>
+      )}
 
-        <div className="df-form-actions">
-          <Link href="/dealer/customers" className="df-btn-outline df-btn-md">
-            Cancel
-          </Link>
-          <button type="submit" className="df-btn-primary df-btn-lg">
-            <span className="material-symbols-outlined df-ic-18">
-              {editingId ? "save" : "person_add"}
+      {!isLoadingDetails && hasCustomerId && customerDetails && (
+        <section className="df-cust-detail-card">
+          <div className="df-cust-detail-head">
+            <div className="df-cust-detail-identity">
+              <div className="df-cust-detail-avatar">
+                {(customerDetails.customerName || "WZ")
+                  .slice(0, 2)
+                  .toUpperCase()}
+              </div>
+              <div>
+                <h2 className="df-cust-detail-name">
+                  {customerDetails.customerName || "Unnamed Customer"}
+                </h2>
+                <p className="df-cust-detail-sub">
+                  Customer ID: #{customerDetails.customerId}
+                </p>
+              </div>
+            </div>
+
+            <span
+              className={`df-pill ${
+                customerDetails.isActive ? "df-pill-emerald" : "df-pill-amber"
+              }`}
+            >
+              {customerDetails.status.toUpperCase()}
             </span>
-            <span>{editingId ? "Update Customer" : "Save Customer"}</span>
-          </button>
-        </div>
-      </form>
+          </div>
+
+          <div className="df-cust-detail-grid">
+            <div className="df-cust-detail-item">
+              <span className="df-cust-detail-label">Contact Number</span>
+              <span className="df-cust-detail-val">
+                {customerDetails.contactNumber || "—"}
+              </span>
+            </div>
+
+            <div className="df-cust-detail-item">
+              <span className="df-cust-detail-label">
+                Alternate Contact Number
+              </span>
+              <span className="df-cust-detail-val">
+                {customerDetails.alternateContactNumber || "—"}
+              </span>
+            </div>
+
+            <div className="df-cust-detail-item">
+              <span className="df-cust-detail-label">Email Address</span>
+              <span className="df-cust-detail-val">
+                {customerDetails.email || "—"}
+              </span>
+            </div>
+
+            <div className="df-cust-detail-item df-cust-detail-item-wide">
+              <span className="df-cust-detail-label">Address</span>
+              <span className="df-cust-detail-val">
+                {customerDetails.address || "—"}
+              </span>
+            </div>
+
+            {customerDetails.createdAt && (
+              <div className="df-cust-detail-item">
+                <span className="df-cust-detail-label">Created At</span>
+                <span className="df-cust-detail-val">
+                  {formatDateTime(customerDetails.createdAt)}
+                </span>
+              </div>
+            )}
+
+            {customerDetails.updatedAt && (
+              <div className="df-cust-detail-item">
+                <span className="df-cust-detail-label">Last Updated</span>
+                <span className="df-cust-detail-val">
+                  {formatDateTime(customerDetails.updatedAt)}
+                </span>
+              </div>
+            )}
+          </div>
+
+          {isViewOnly && (
+            <div className="df-cust-detail-actions">
+              {customerDetails.contactNumber && (
+                <a
+                  href={`tel:${customerDetails.contactNumber}`}
+                  className="df-btn-outline df-btn-md"
+                >
+                  <span className="material-symbols-outlined df-ic-15">
+                    call
+                  </span>
+                  <span>Call Customer</span>
+                </a>
+              )}
+              {customerDetails.email && (
+                <a
+                  href={`mailto:${customerDetails.email}`}
+                  className="df-btn-outline df-btn-md"
+                >
+                  <span className="material-symbols-outlined df-ic-15">
+                    mail
+                  </span>
+                  <span>Email Customer</span>
+                </a>
+              )}
+              <Link
+                href={`/dealer/customers/new?id=${customerDetails.customerId}`}
+                className="df-btn-primary df-btn-md"
+              >
+                <span className="material-symbols-outlined df-ic-15">edit</span>
+                <span>Edit Details</span>
+              </Link>
+            </div>
+          )}
+        </section>
+      )}
+
+      {!isViewOnly && (
+        <form onSubmit={handleSubmit} className="df-form-card">
+          {error && (
+            <div className="df-form-error">
+              <span className="material-symbols-outlined df-ic-16">error</span>
+              <span>{error}</span>
+            </div>
+          )}
+
+          <div className="df-form-grid">
+            <div>
+              <label className="df-field-label">
+                Customer Name <span className="df-required">*</span>
+              </label>
+              <input
+                type="text"
+                required
+                value={customerName}
+                onChange={(e) => setCustomerName(e.target.value)}
+                placeholder="e.g., Ramesh Kumar"
+                className="df-input"
+              />
+            </div>
+
+            <div>
+              <label className="df-field-label">
+                Contact Number <span className="df-required">*</span>
+              </label>
+              <input
+                type="tel"
+                required
+                value={contactNumber}
+                onChange={(e) => setContactNumber(e.target.value)}
+                placeholder="e.g., 9876543210"
+                className="df-input"
+              />
+            </div>
+
+            <div>
+              <label className="df-field-label">Email Address</label>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="e.g., ramesh@example.com"
+                className="df-input"
+              />
+            </div>
+
+            <div>
+              <label className="df-field-label">Alternate Contact Number</label>
+              <input
+                type="tel"
+                value={alternateContactNumber}
+                onChange={(e) => setAlternateContactNumber(e.target.value)}
+                placeholder="e.g., 9876543211"
+                className="df-input"
+              />
+            </div>
+
+            <div>
+              <label className="df-field-label">Account Status</label>
+              <select
+                value={status}
+                onChange={(e) => setStatus(e.target.value)}
+                className="df-select"
+              >
+                {STATUS_OPTIONS.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className="df-form-span-2">
+              <label className="df-field-label">
+                Address <span className="df-required">*</span>
+              </label>
+              <textarea
+                rows={3}
+                required
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                placeholder="e.g., 12 Anna Nagar, Chennai"
+                className="df-textarea"
+              />
+            </div>
+          </div>
+
+          <div className="df-form-actions">
+            <Link href="/dealer/customers" className="df-btn-outline df-btn-md">
+              Cancel
+            </Link>
+            <button
+              type="submit"
+              disabled={isSubmitting || isLoadingDetails}
+              className="df-btn-primary df-btn-lg"
+            >
+              <span className="material-symbols-outlined df-ic-18">
+                {hasCustomerId ? "save" : "person_add"}
+              </span>
+              <span>
+                {isSubmitting
+                  ? "Saving..."
+                  : hasCustomerId
+                    ? "Update Customer"
+                    : "Save Customer"}
+              </span>
+            </button>
+          </div>
+        </form>
+      )}
     </div>
   );
 }

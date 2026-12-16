@@ -1,70 +1,112 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import DataTable, {
   DataTableAvatar,
   type DataTableColumn,
 } from "@/components/DataTable";
-import { INITIAL_CUSTOMERS, type CustomerRecord } from "../dealerData";
-import { deleteStoredCustomer, getStoredCustomers } from "./customerStorage";
+import { DealerApiError } from "@/models/dealerAuth";
+import { DealerCustomer } from "@/models/dealerCustomer";
+import { dealerApi } from "@/services/dealerApi";
 
-const STATUS_BADGE_MAP: Record<CustomerRecord["status"], string> = {
-  Active: "df-pill-emerald",
-  Inactive: "df-pill-amber",
-  "Filter Due": "df-pill-amber",
-  "AMC Expired": "df-pill-rose",
+const STATUS_BADGE_MAP: Record<string, string> = {
+  active: "df-pill-emerald",
+  inactive: "df-pill-amber",
 };
 
+function formatStatusLabel(status: string): string {
+  if (!status) return "Active";
+  return status.charAt(0).toUpperCase() + status.slice(1).toLowerCase();
+}
+
 export default function DealerCustomersPage() {
-  const [customers, setCustomers] =
-    useState<CustomerRecord[]>(INITIAL_CUSTOMERS);
+  const [customers, setCustomers] = useState<DealerCustomer[]>([]);
   const [customerSearch, setCustomerSearch] = useState("");
-  const [customerFilter, setCustomerFilter] = useState<string>("All");
-  const [selectedCustomer, setSelectedCustomer] =
-    useState<CustomerRecord | null>(null);
+  const [customerFilter, setCustomerFilter] = useState<string>("all");
+  const [fromDate, setFromDate] = useState("");
+  const [toDate, setToDate] = useState("");
+  const [isLoading, setIsLoading] = useState(true);
+  const [deletingId, setDeletingId] = useState<number | null>(null);
+  const [apiError, setApiError] = useState("");
+
+  const fetchCustomers = useCallback(async () => {
+    setIsLoading(true);
+    setApiError("");
+
+    try {
+      const trimmedSearch = customerSearch.trim();
+      const statusParam = customerFilter === "all" ? "" : customerFilter;
+
+      const response = trimmedSearch
+        ? await dealerApi.searchCustomers({
+            search: trimmedSearch,
+            ...(statusParam ? { status: statusParam } : {}),
+          })
+        : await dealerApi.listCustomers({
+            ...(fromDate ? { fromDate } : {}),
+            ...(toDate ? { toDate } : {}),
+            ...(statusParam ? { status: statusParam } : {}),
+          });
+
+      setCustomers(response.data);
+    } catch (error) {
+      const message =
+        error instanceof DealerApiError
+          ? error.message
+          : "Unable to load customers from API.";
+      setApiError(message);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [customerSearch, customerFilter, fromDate, toDate]);
 
   useEffect(() => {
-    setCustomers(getStoredCustomers());
-  }, []);
+    const delayMs = customerSearch.trim() ? 300 : 0;
+    const timer = window.setTimeout(() => {
+      void fetchCustomers();
+    }, delayMs);
+    return () => window.clearTimeout(timer);
+  }, [fetchCustomers, customerSearch]);
 
-  function handleDelete(cust: CustomerRecord) {
+  async function handleDelete(cust: DealerCustomer) {
     if (
       typeof window !== "undefined" &&
-      !window.confirm(`Remove customer "${cust.name}"?`)
+      !window.confirm(`Remove customer "${cust.customerName}"?`)
     ) {
       return;
     }
-    const updated = deleteStoredCustomer(cust.id);
-    setCustomers(updated);
-    if (selectedCustomer?.id === cust.id) {
-      setSelectedCustomer(null);
+
+    setDeletingId(cust.customerId);
+    setApiError("");
+    try {
+      await dealerApi.deleteCustomer(cust.customerId);
+      setCustomers((prev) =>
+        prev.filter((item) => item.customerId !== cust.customerId)
+      );
+    } catch (error) {
+      const message =
+        error instanceof DealerApiError
+          ? error.message
+          : "Unable to delete customer.";
+      setApiError(message);
+    } finally {
+      setDeletingId(null);
     }
   }
 
   const totalCount = customers.length;
-  const activeCount = customers.filter((c) => c.status === "Active").length;
+  const activeCount = customers.filter(
+    (c) => c.status.toLowerCase() === "active"
+  ).length;
   const inactiveCount = customers.filter(
-    (c) => c.status === "Inactive" || c.status === "Filter Due"
+    (c) => c.status.toLowerCase() === "inactive"
   ).length;
-  const overdueCount = customers.filter(
-    (c) => c.status === "AMC Expired"
+  const altContactCount = customers.filter((c) =>
+    Boolean(c.alternateContactNumber.trim())
   ).length;
 
-  const filteredCustomers = customers.filter((c) => {
-    const q = customerSearch.trim().toLowerCase();
-    const matchesSearch =
-      !q ||
-      c.name.toLowerCase().includes(q) ||
-      c.phone.toLowerCase().includes(q) ||
-      (c.email || "").toLowerCase().includes(q) ||
-      c.area.toLowerCase().includes(q);
-    const matchesFilter =
-      customerFilter === "All" || c.status === customerFilter;
-    return matchesSearch && matchesFilter;
-  });
-
-  const columns: DataTableColumn<CustomerRecord>[] = [
+  const columns: DataTableColumn<DealerCustomer>[] = [
     {
       key: "sno",
       header: "S.No",
@@ -81,22 +123,21 @@ export default function DealerCustomersPage() {
       headerClassName: "df-col-actions",
       render: (cust) => (
         <div className="df-table-actions">
-          <button
-            type="button"
-            title="View Customer"
-            aria-label={`View ${cust.name}`}
-            onClick={() => setSelectedCustomer(cust)}
+          <Link
+            href={`/dealer/customers/new?id=${cust.customerId}&mode=view`}
+            title="View Customer Details"
+            aria-label={`View ${cust.customerName}`}
             className="df-action-btn df-action-view"
           >
             <span className="material-symbols-outlined df-ic-14">
               visibility
             </span>
-          </button>
+          </Link>
 
           <Link
-            href={`/dealer/customers/new?id=${encodeURIComponent(cust.id)}`}
+            href={`/dealer/customers/new?id=${cust.customerId}`}
             title="Edit Customer"
-            aria-label={`Edit ${cust.name}`}
+            aria-label={`Edit ${cust.customerName}`}
             className="df-action-btn df-action-edit"
           >
             <span className="material-symbols-outlined df-ic-14">edit</span>
@@ -105,8 +146,9 @@ export default function DealerCustomersPage() {
           <button
             type="button"
             title="Delete Customer"
-            aria-label={`Delete ${cust.name}`}
-            onClick={() => handleDelete(cust)}
+            aria-label={`Delete ${cust.customerName}`}
+            disabled={deletingId === cust.customerId}
+            onClick={() => void handleDelete(cust)}
             className="df-action-btn df-action-delete"
           >
             <span className="material-symbols-outlined df-ic-14">delete</span>
@@ -115,17 +157,28 @@ export default function DealerCustomersPage() {
       ),
     },
     {
-      key: "name",
+      key: "customerName",
       header: "Customer Name",
       render: (cust, index) => (
-        <DataTableAvatar name={cust.name} index={index} />
+        <Link
+          href={`/dealer/customers/new?id=${cust.customerId}&mode=view`}
+          className="df-cell-link"
+        >
+          <DataTableAvatar name={cust.customerName} index={index} />
+        </Link>
       ),
     },
     {
-      key: "phone",
-      header: "Phone",
+      key: "contactNumber",
+      header: "Contact Number",
       className: "df-cell-muted",
-      render: (cust) => cust.phone,
+      render: (cust) => cust.contactNumber || "—",
+    },
+    {
+      key: "alternateContactNumber",
+      header: "Alt. Contact",
+      className: "df-cell-muted",
+      render: (cust) => cust.alternateContactNumber || "—",
     },
     {
       key: "email",
@@ -134,24 +187,25 @@ export default function DealerCustomersPage() {
       render: (cust) => cust.email || "—",
     },
     {
-      key: "location",
-      header: "Location",
+      key: "address",
+      header: "Address",
       className: "df-cell-muted",
-      render: (cust) => cust.area,
+      render: (cust) => cust.address || "—",
     },
     {
       key: "status",
       header: "Status",
       align: "center",
-      render: (cust) => (
-        <span
-          className={`df-pill ${
-            STATUS_BADGE_MAP[cust.status] || "df-pill-slate"
-          }`}
-        >
-          {cust.status}
-        </span>
-      ),
+      render: (cust) => {
+        const key = cust.status.toLowerCase();
+        return (
+          <span
+            className={`df-pill ${STATUS_BADGE_MAP[key] || "df-pill-slate"}`}
+          >
+            {formatStatusLabel(cust.status)}
+          </span>
+        );
+      },
     },
   ];
 
@@ -175,10 +229,10 @@ export default function DealerCustomersPage() {
       iconWrap: "df-tone-amber",
     },
     {
-      label: "Overdue Reminders",
-      value: overdueCount,
-      icon: "error",
-      iconWrap: "df-tone-rose",
+      label: "Alt. Contacts",
+      value: altContactCount,
+      icon: "contact_phone",
+      iconWrap: "df-tone-blue",
     },
   ];
 
@@ -188,8 +242,7 @@ export default function DealerCustomersPage() {
         <div>
           <h1 className="df-header-title">Customer Directory</h1>
           <p className="df-header-subtitle">
-            Manage registered Water Zone RO customers, locations, and service
-            status.
+            Manage registered Water Zone customers, contact details, and status.
           </p>
         </div>
 
@@ -219,129 +272,102 @@ export default function DealerCustomersPage() {
         ))}
       </div>
 
+      {apiError && (
+        <div className="df-cust-banner-error">
+          <div className="df-cust-banner-msg">
+            <span className="material-symbols-outlined df-ic-18">error</span>
+            <span>{apiError}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => void fetchCustomers()}
+            className="df-btn-outline df-btn-sm"
+          >
+            Retry
+          </button>
+        </div>
+      )}
+
       <div className="df-toolbar">
         <div className="df-filter-tabs">
-          {["All", "Active", "Inactive", "Filter Due", "AMC Expired"].map(
-            (f) => (
-              <button
-                key={f}
-                type="button"
-                onClick={() => setCustomerFilter(f)}
-                className={`df-filter-tab ${
-                  customerFilter === f ? "df-filter-tab-active" : ""
-                }`}
-              >
-                {f}
-              </button>
-            )
-          )}
+          {[
+            { id: "all", label: "All" },
+            { id: "active", label: "Active" },
+            { id: "inactive", label: "Inactive" },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setCustomerFilter(tab.id)}
+              className={`df-filter-tab ${
+                customerFilter === tab.id ? "df-filter-tab-active" : ""
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
         </div>
 
-        <div className="df-search-wrap">
-          <span className="material-symbols-outlined df-search-icon">
-            search
-          </span>
-          <input
-            type="text"
-            value={customerSearch}
-            onChange={(e) => setCustomerSearch(e.target.value)}
-            placeholder="Search name, phone, email, area..."
-            className="df-search-input"
-          />
+        <div className="df-cust-toolbar-controls">
+          <div className="df-date-range-group">
+            <label className="df-date-field">
+              <span className="df-date-label">From</span>
+              <input
+                type="date"
+                value={fromDate}
+                onChange={(e) => setFromDate(e.target.value)}
+                className="df-date-input"
+              />
+            </label>
+            <label className="df-date-field">
+              <span className="df-date-label">To</span>
+              <input
+                type="date"
+                value={toDate}
+                onChange={(e) => setToDate(e.target.value)}
+                className="df-date-input"
+              />
+            </label>
+            {(fromDate || toDate) && (
+              <button
+                type="button"
+                onClick={() => {
+                  setFromDate("");
+                  setToDate("");
+                }}
+                className="df-btn-outline df-btn-sm"
+              >
+                Clear Dates
+              </button>
+            )}
+          </div>
+
+          <div className="df-search-wrap">
+            <span className="material-symbols-outlined df-search-icon">
+              search
+            </span>
+            <input
+              type="text"
+              value={customerSearch}
+              onChange={(e) => setCustomerSearch(e.target.value)}
+              placeholder="Search customer name..."
+              className="df-search-input"
+            />
+          </div>
         </div>
       </div>
 
-      <DataTable
-        data={filteredCustomers}
-        columns={columns}
-        keyExtractor={(cust) => cust.id}
-        pageSize={10}
-        emptyTitle="No matching customers"
-        emptyDescription="Add a customer or refine your search filters."
-      />
-
-      {selectedCustomer && (
-        <div
-          className="df-modal-backdrop"
-          onClick={() => setSelectedCustomer(null)}
-        >
-          <div
-            className="df-modal-card df-modal-card-sm"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="df-modal-head">
-              <DataTableAvatar
-                name={selectedCustomer.name}
-                subtitle={selectedCustomer.id}
-              />
-              <button
-                type="button"
-                onClick={() => setSelectedCustomer(null)}
-                className="df-modal-close"
-              >
-                <span className="material-symbols-outlined df-ic-20">close</span>
-              </button>
-            </div>
-
-            <div className="df-modal-grid">
-              <div>
-                <span className="df-modal-label">Phone</span>
-                <span className="df-modal-val">{selectedCustomer.phone}</span>
-              </div>
-              <div>
-                <span className="df-modal-label">Email</span>
-                <span className="df-modal-val-break">
-                  {selectedCustomer.email || "—"}
-                </span>
-              </div>
-              <div>
-                <span className="df-modal-label">Location</span>
-                <span className="df-modal-val">{selectedCustomer.area}</span>
-              </div>
-              <div>
-                <span className="df-modal-label">Status</span>
-                <span
-                  className={`df-pill-modal ${
-                    STATUS_BADGE_MAP[selectedCustomer.status] || "df-pill-slate"
-                  }`}
-                >
-                  {selectedCustomer.status}
-                </span>
-              </div>
-              <div>
-                <span className="df-modal-label">RO Model</span>
-                <span className="df-modal-val-primary">
-                  {selectedCustomer.model}
-                </span>
-              </div>
-              <div>
-                <span className="df-modal-label">Purity Ratio</span>
-                <span className="df-modal-val-emerald">
-                  {selectedCustomer.tdsBefore} → {selectedCustomer.tdsAfter} PPM
-                </span>
-              </div>
-            </div>
-
-            <div className="df-modal-footer">
-              <a
-                href={`tel:${selectedCustomer.phone}`}
-                className="df-btn-outline df-btn-sm"
-              >
-                <span className="material-symbols-outlined df-ic-15">call</span>
-                Call Client
-              </a>
-              <Link
-                href={`/dealer/customers/new?id=${encodeURIComponent(
-                  selectedCustomer.id
-                )}`}
-                className="df-btn-primary df-btn-sm"
-              >
-                <span className="material-symbols-outlined df-ic-15">edit</span>
-                Edit Customer
-              </Link>
-            </div>
-          </div>
-        </div>
+      {isLoading ? (
+        <div className="df-loading-box">Loading customers...</div>
+      ) : (
+        <DataTable
+          data={customers}
+          columns={columns}
+          keyExtractor={(cust) => String(cust.customerId || cust.contactNumber)}
+          pageSize={10}
+          emptyTitle="No matching customers"
+          emptyDescription="Add a customer or refine your date, status, or search filters."
+        />
       )}
     </div>
   );

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import ProductCard, { PRODUCTS } from "@/components/ProductCard";
+import IiRosProductsSection from "@/components/IiRosProductsSection";
 
 const CATEGORIES = [
   { id: "all", label: "All Systems" },
@@ -73,6 +74,11 @@ export default function ProductsCatalog() {
           )}
         </div>
       </section>
+
+      {/* ═══════════════════════════════════════════
+          IIROS WATER IMPLODER CATALOG & COMPARISON (ADDED)
+          ═══════════════════════════════════════════ */}
+      <IiRosProductsSection onEnquire={openModal} />
 
       {/* Interactive Enquiry Modal */}
       {modalProduct && (

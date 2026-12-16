@@ -5,12 +5,27 @@ import {
   DealerLoginResponse,
   DealerLoginResponseJson,
 } from "@/models/dealerAuth";
+import {
+  AddCustomerPayload,
+  DealerCustomerDetailsResponse,
+  DealerCustomerDetailsResponseJson,
+  DealerCustomerListResponse,
+  DealerCustomerListResponseJson,
+  ListCustomersPayload,
+  SearchCustomersPayload,
+  UpdateCustomerPayload,
+} from "@/models/dealerCustomer";
 
-export const DEALER_API_BASE_URL =
-  process.env.NEXT_PUBLIC_DEALER_API_URL || "http://localhost:3003";
+export const DEALER_API_BASE_URL = "http://localhost:3003/api";
 
 export const DEALER_API_ENDPOINTS = {
-  LOGIN: "/api/users/dealer/login",
+  LOGIN: "/users/dealer/login",
+  CUSTOMERS_ADD: "/customers/add",
+  CUSTOMERS_UPDATE: "/customers/update",
+  CUSTOMERS_DETAILS: "/customers/details",
+  CUSTOMERS_LIST: "/customers/list",
+  CUSTOMERS_SEARCH: "/customers/search",
+  CUSTOMERS_DELETE: "/customers/delete",
 } as const;
 
 const DEALER_TOKEN_KEY = "wz_dealer_token";
@@ -129,7 +144,13 @@ export class DealerApiService {
     endpoint: string,
     options: DealerRequestOptions = {}
   ): Promise<T> {
-    const { body, headers: customHeaders, skipAuth = false, ...rest } = options;
+    const {
+      body,
+      headers: customHeaders,
+      skipAuth = false,
+      method = "POST",
+      ...rest
+    } = options;
 
     const headers = new Headers(customHeaders);
     if (!headers.has("Accept")) {
@@ -138,7 +159,24 @@ export class DealerApiService {
 
     const isFormData =
       typeof FormData !== "undefined" && body instanceof FormData;
-    if (body !== undefined && !isFormData && !headers.has("Content-Type")) {
+    const resolvedBody: unknown =
+      body === undefined && method === "POST" ? {} : body;
+    let requestBody: BodyInit | undefined;
+    if (resolvedBody !== undefined) {
+      if (isFormData) {
+        requestBody = resolvedBody as FormData;
+      } else if (typeof resolvedBody === "string") {
+        requestBody = resolvedBody;
+      } else {
+        requestBody = JSON.stringify(resolvedBody);
+      }
+    }
+
+    if (
+      requestBody !== undefined &&
+      !isFormData &&
+      !headers.has("Content-Type")
+    ) {
       headers.set("Content-Type", "application/json");
     }
 
@@ -153,13 +191,9 @@ export class DealerApiService {
     try {
       response = await fetch(this.buildUrl(endpoint), {
         ...rest,
+        method,
         headers,
-        body:
-          body === undefined
-            ? undefined
-            : isFormData || typeof body === "string"
-              ? body
-              : JSON.stringify(body),
+        body: requestBody,
       });
     } catch (err) {
       throw new DealerApiError(
@@ -199,42 +233,15 @@ export class DealerApiService {
     return parsed as T;
   }
 
-  get<T>(
-    endpoint: string,
-    options?: Omit<DealerRequestOptions, "method" | "body">
-  ): Promise<T> {
-    return this.request<T>(endpoint, { ...options, method: "GET" });
-  }
-
+  /**
+   * All Water Zone Dealer APIs use the POST HTTP method.
+   */
   post<T>(
     endpoint: string,
     body?: unknown,
     options?: Omit<DealerRequestOptions, "method" | "body">
   ): Promise<T> {
     return this.request<T>(endpoint, { ...options, method: "POST", body });
-  }
-
-  put<T>(
-    endpoint: string,
-    body?: unknown,
-    options?: Omit<DealerRequestOptions, "method" | "body">
-  ): Promise<T> {
-    return this.request<T>(endpoint, { ...options, method: "PUT", body });
-  }
-
-  patch<T>(
-    endpoint: string,
-    body?: unknown,
-    options?: Omit<DealerRequestOptions, "method" | "body">
-  ): Promise<T> {
-    return this.request<T>(endpoint, { ...options, method: "PATCH", body });
-  }
-
-  delete<T>(
-    endpoint: string,
-    options?: Omit<DealerRequestOptions, "method" | "body">
-  ): Promise<T> {
-    return this.request<T>(endpoint, { ...options, method: "DELETE" });
   }
 
   /**
@@ -268,6 +275,84 @@ export class DealerApiService {
    */
   logout(): void {
     this.clearAuthSession();
+  }
+
+  /**
+   * Create a new customer via POST /customers/add.
+   */
+  async addCustomer(
+    payload: AddCustomerPayload
+  ): Promise<DealerCustomerDetailsResponse> {
+    const raw = await this.post<DealerCustomerDetailsResponseJson>(
+      DEALER_API_ENDPOINTS.CUSTOMERS_ADD,
+      payload
+    );
+    return new DealerCustomerDetailsResponse(raw);
+  }
+
+  /**
+   * Update an existing customer via POST /customers/update.
+   */
+  async updateCustomer(
+    payload: UpdateCustomerPayload
+  ): Promise<DealerCustomerDetailsResponse> {
+    const raw = await this.post<DealerCustomerDetailsResponseJson>(
+      DEALER_API_ENDPOINTS.CUSTOMERS_UPDATE,
+      payload
+    );
+    return new DealerCustomerDetailsResponse(raw);
+  }
+
+  /**
+   * Fetch single customer details via POST /customers/details.
+   */
+  async getCustomerDetails(
+    customerId: number
+  ): Promise<DealerCustomerDetailsResponse> {
+    const raw = await this.post<DealerCustomerDetailsResponseJson>(
+      DEALER_API_ENDPOINTS.CUSTOMERS_DETAILS,
+      { customerId }
+    );
+    return new DealerCustomerDetailsResponse(raw);
+  }
+
+  /**
+   * List customers via POST /customers/list.
+   */
+  async listCustomers(
+    payload: ListCustomersPayload = {}
+  ): Promise<DealerCustomerListResponse> {
+    const raw = await this.post<DealerCustomerListResponseJson>(
+      DEALER_API_ENDPOINTS.CUSTOMERS_LIST,
+      payload
+    );
+    return new DealerCustomerListResponse(raw);
+  }
+
+  /**
+   * Search customers via POST /customers/search.
+   */
+  async searchCustomers(
+    payload: SearchCustomersPayload
+  ): Promise<DealerCustomerListResponse> {
+    const raw = await this.post<DealerCustomerListResponseJson>(
+      DEALER_API_ENDPOINTS.CUSTOMERS_SEARCH,
+      payload
+    );
+    return new DealerCustomerListResponse(raw);
+  }
+
+  /**
+   * Delete a customer via POST /customers/delete.
+   */
+  async deleteCustomer(
+    customerId: number
+  ): Promise<DealerCustomerDetailsResponse> {
+    const raw = await this.post<DealerCustomerDetailsResponseJson>(
+      DEALER_API_ENDPOINTS.CUSTOMERS_DELETE,
+      { customerId }
+    );
+    return new DealerCustomerDetailsResponse(raw);
   }
 }
 

@@ -194,21 +194,21 @@ export const MOST_SELLING_PRODUCTS = [
     name: "Aura Pro 9-Stage RO",
     category: "Residential RO",
     sales: "128 Sales",
-    image: "/purifier.png",
+    image: "/hero.jpeg",
   },
   {
     id: "1241318",
     name: "HydroGenesis Master",
     category: "Whole House Softener",
     sales: "401 Sales",
-    image: "/purifier.png",
+    image: "/iiros-hybrid-imploder.jpg",
   },
   {
     id: "1942104",
     name: "Nano Water Conditioner",
     category: "Commercial Scale",
     sales: "1K+ Sales",
-    image: "/purifier.png",
+    image: "/iiros-super-hybrid-imploder.jpg",
   },
 ];
 
@@ -333,7 +333,7 @@ export const DEALER_IMAGES_DATA: DealerImageItem[] = [
     category: "Installations",
     location: "Tatabad, Coimbatore",
     date: "26 Nov 2024",
-    imageUrl: "/purifier.png",
+    imageUrl: "/hero.jpeg",
   },
   {
     id: "IMG-02",
@@ -341,7 +341,7 @@ export const DEALER_IMAGES_DATA: DealerImageItem[] = [
     category: "Installations",
     location: "Sulur Industrial Complex",
     date: "24 Nov 2024",
-    imageUrl: "/purifier.png",
+    imageUrl: "/iiros-hybrid-imploder.jpg",
   },
   {
     id: "IMG-03",
@@ -349,7 +349,7 @@ export const DEALER_IMAGES_DATA: DealerImageItem[] = [
     category: "Products",
     location: "Saravanampatti IT Park",
     date: "22 Nov 2024",
-    imageUrl: "/purifier.png",
+    imageUrl: "/water-purifier-plant.jpg",
   },
   {
     id: "IMG-04",
@@ -357,7 +357,7 @@ export const DEALER_IMAGES_DATA: DealerImageItem[] = [
     category: "Spares",
     location: "Central Parts Store",
     date: "18 Nov 2024",
-    imageUrl: "/purifier.png",
+    imageUrl: "/iiros-super-hybrid-imploder.jpg",
   },
   {
     id: "IMG-05",
@@ -365,7 +365,7 @@ export const DEALER_IMAGES_DATA: DealerImageItem[] = [
     category: "Spares",
     location: "Central Warehouse Hub",
     date: "15 Nov 2024",
-    imageUrl: "/purifier.png",
+    imageUrl: "/hero.jpeg",
   },
   {
     id: "IMG-06",

@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
+import FreeWaterTestModal, {
+  type WaterTestModalMode,
+} from "@/components/FreeWaterTestModal";
 
 const NAV_ITEMS = [
   { label: "Home", href: "/" },
@@ -18,6 +21,11 @@ export default function Header() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalMode, setModalMode] = useState<WaterTestModalMode>("initial");
+
+  const isPortalRoute =
+    pathname?.startsWith("/dealer") || pathname?.startsWith("/franchise");
 
   useEffect(() => {
     const handleScroll = () => {
@@ -28,16 +36,54 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (isPortalRoute) return;
+    let alreadyDone = false;
+    try {
+      alreadyDone =
+        window.sessionStorage.getItem("wz_initial_lead_done") === "true";
+    } catch {
+      alreadyDone = false;
+    }
+
+    if (!alreadyDone) {
+      const timer = window.setTimeout(() => {
+        setModalMode("initial");
+        setModalOpen(true);
+      }, 150);
+      return () => window.clearTimeout(timer);
+    }
+  }, [isPortalRoute]);
+
+  function openReachOutModal() {
+    setMobileMenuOpen(false);
+    setModalMode("reach-out");
+    setModalOpen(true);
+  }
+
+  function closeModal() {
+    if (modalMode === "initial") {
+      try {
+        window.sessionStorage.setItem("wz_initial_lead_done", "true");
+      } catch {
+        // ignore
+      }
+    }
+    setModalOpen(false);
+  }
+
   // Hide header completely on Dealer & Franchise pages (login & panel board)
-  if (pathname?.startsWith("/dealer") || pathname?.startsWith("/franchise")) {
+  if (isPortalRoute) {
     return null;
   }
 
   return (
-    <header
-      className={`wz-site-header ${isScrolled ? "wz-site-header-scrolled" : ""
+    <>
+      <header
+        className={`wz-site-header ${
+          isScrolled ? "wz-site-header-scrolled" : ""
         }`}
-    >
+      >
       {/* 1. Solid Brand Blue Header Top Bar (Theri Infotech header-top style) */}
       <div className="wz-header-top">
         <div className="wz-header-top-inner">
@@ -131,12 +177,13 @@ export default function Header() {
               </ul>
             </nav>
 
-            <Link
-              href="/contact-us#schedule"
+            <button
+              type="button"
+              onClick={openReachOutModal}
               className="wz-btn-primary wz-header-cta"
             >
               <span>Get a Free Water Test</span>
-            </Link>
+            </button>
 
             <button
               type="button"
@@ -187,16 +234,16 @@ export default function Header() {
             })}
 
             <div className="wz-mobile-cta-group">
-              <Link
-                href="/contact-us#schedule"
-                onClick={() => setMobileMenuOpen(false)}
+              <button
+                type="button"
+                onClick={openReachOutModal}
                 className="wz-btn-primary wz-mobile-btn-primary"
               >
                 <span className="material-symbols-outlined wz-ic-18">
                   water_drop
                 </span>
                 <span>Get a Free Water Test</span>
-              </Link>
+              </button>
 
               <Link
                 href="/dealer"
@@ -223,6 +270,13 @@ export default function Header() {
           </nav>
         </div>
       )}
-    </header>
+      </header>
+
+      <FreeWaterTestModal
+        isOpen={modalOpen}
+        mode={modalMode}
+        onClose={closeModal}
+      />
+    </>
   );
 }

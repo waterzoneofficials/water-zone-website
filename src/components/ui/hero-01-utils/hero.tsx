@@ -14,44 +14,43 @@ interface HeroSectionProps {
 
 const HERO_SLIDES = [
   {
-    image: "/hero.jpeg",
-    alt: "Water Zone Complete Water Purification and Treatment Solutions",
-    lead: "Pure Water. Better Living. Sustainable Future.",
-    title: "Complete Water Purification & Treatment Solutions",
+    image: "/iiros-super-hybrid-imploder.jpg",
+    alt: "IIROS Stainless Steel Water Imploder conditioning technology",
+    lead: "IIROS Water Imploder Technology",
+    title: "Smarter Water Conditioning Starts Here",
     subtitle:
-      "From homes to industries, Water Zone delivers reliable water purification and treatment solutions designed to meet your needs. We combine advanced technologies, quality products and dedicated service to help make every drop count.",
-    boldHighlight: "3,465+ Happy Homes • 4,908+ Water Projects Delivered",
-    primaryLabel: "Explore Our Solutions",
+      "Discover IIROS Stainless Steel Water Imploder technology, designed to help manage hard-water-related scaling in residential, agricultural and commercial applications.",
+    boldHighlight: "Residential • Agricultural • Commercial Applications",
+    primaryLabel: "Explore Water Imploder",
+    primaryHref: "/our-products#iiros-imploders",
+    secondaryLabel: "Get a Free Water Test",
+    secondaryHref: "/contact-us#schedule",
+  },
+  {
+    image: "/hero.jpeg",
+    alt: "WATERZONE domestic RO water purifiers for clean family drinking water",
+    lead: "WATERZONE Domestic RO Purifiers",
+    title: "Pure Drinking Water for Your Family",
+    subtitle:
+      "Make everyday drinking water a priority with WATERZONE domestic RO water purifiers. Explore practical home water purification solutions designed for your family's daily needs.",
+    boldHighlight: "Practical Home Water Purification for Daily Needs",
+    primaryLabel: "Explore RO Purifiers",
     primaryHref: "/our-products",
     secondaryLabel: "Get a Free Water Test",
     secondaryHref: "/contact-us#schedule",
   },
   {
     image: "/plant.jpeg",
-    alt: "Commercial and Industrial RO Plants by Water Zone Coimbatore",
-    lead: "Engineered For Every Sector.",
-    title: "Commercial & Industrial RO Treatment Plants",
+    alt: "Complete IIROS and WATERZONE water solutions for homes, farms and businesses",
+    lead: "IIROS & WATERZONE Water Solutions",
+    title: "Complete Water Solutions for Every Need",
     subtitle:
-      "Customised water purification, sewage treatment (STP), effluent treatment (ETP), and water softening solutions for offices, hotels, hospitals, and industrial facilities across Coimbatore.",
-    boldHighlight: "Custom Capacity Design • Installation & Ongoing Support",
+      "From hard-water conditioning to domestic drinking-water purification, IIROS and WATERZONE bring together water solutions for homes, farms and businesses. Find the right solution for your water requirements.",
+    boldHighlight: "Homes • Farms • Commercial & Industrial Solutions",
     primaryLabel: "Explore Our Solutions",
     primaryHref: "/our-products",
     secondaryLabel: "Get a Free Water Test",
     secondaryHref: "/contact-us#schedule",
-  },
-  {
-    image:
-      "support.jpeg",
-    alt: "Free Water Quality Testing & After-Sales Service Desk",
-    lead: "From Water Analysis to the Right Solution.",
-    title: "Expert Installation & Reliable Service Support",
-    subtitle:
-      "Every water source is different. Book a free water quality assessment with our Coimbatore team to identify the right purification or conditioning system for your home or facility.",
-    boldHighlight: "Free Water Testing • Trained Technical Support Team",
-    primaryLabel: "Get a Free Water Test",
-    primaryHref: "/contact-us#schedule",
-    secondaryLabel: "Explore Our Solutions",
-    secondaryHref: "/our-products",
   },
 ];
 
@@ -119,39 +118,6 @@ export default function HeroSection({ avatarList }: HeroSectionProps) {
                   </span>
                   <span>{current.secondaryLabel}</span>
                 </Link>
-              </div>
-
-              <div className="wz-hero-social">
-                <ul className="wz-hero-avatars">
-                  {avatarList.map((item, index) => (
-                    <li key={index}>
-                      <img
-                        src={item.image}
-                        alt={item.alt || `Water Zone Customer ${index + 1}`}
-                        className="wz-hero-avatar-img"
-                      />
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="wz-hero-rating-col">
-                  <div className="wz-hero-stars">
-                    {[...Array(5)].map((_, i) => (
-                      <svg
-                        key={i}
-                        className="wz-hero-star-svg"
-                        viewBox="0 0 20 20"
-                        aria-hidden="true"
-                      >
-                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                      </svg>
-                    ))}
-                    <span className="wz-hero-rating-num">4.9/5</span>
-                  </div>
-                  <p className="wz-hero-rating-sub">
-                    Trusted by <strong>3,465+</strong> Homes &amp; Clients
-                  </p>
-                </div>
               </div>
             </div>
           </div>

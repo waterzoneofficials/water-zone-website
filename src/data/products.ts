@@ -79,8 +79,7 @@ export const PRODUCTS: Product[] = [
     category: "whole-house",
     badgeLeft: "Flagship Whole-Estate",
     badgeRight: "Zero Salt Scale Guard",
-    image:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuBJU0QgapwawZ25sr2fRg-hcUzR0zN7NMs_ZXcUvr7Vq6VbZglMdcl9yx7kg1bAzgZqOnnNj7s3-gPT-XewjNFBTX_KkSbHaJhf_72K6Z7U_h3TsWG5oQVx7DkAAv-CPLpUoFW56iKQMr9K6FAzG4bUpmbDO59XQ6i-23pXH3bbtpXsWF-8L9QFsq-SO6C6NYicM1TPkRCrMmZMGHkk9w9TVijXbl_SATQepOUa_O4",
+    image: "/iiros-hybrid-imploder.jpg",
     imageOverlayIcon: "house",
     imageOverlayText: "Full Dwelling Protection",
     icon: "villa",

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import BottomRightWidgets from "@/components/BottomRightWidgets";
 
 export const metadata: Metadata = {
   title: "Water Zone — Architectural Hydro-Purification Systems",
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main className="wz-main">{children}</main>
         <Footer />
+        <BottomRightWidgets />
       </body>
     </html>
   );

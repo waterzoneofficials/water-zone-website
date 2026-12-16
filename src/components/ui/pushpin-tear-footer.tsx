@@ -238,7 +238,11 @@ export type IconName =
 
 export type TearLink = { label: string; href?: string };
 export type IconLink = { icon: IconName; label: string; href?: string };
-export type FooterColumn = { title: string; links: TearLink[]; cta?: TearLink };
+export type FooterColumn = {
+  title: string;
+  links: TearLink[];
+  cta?: TearLink | null;
+};
 
 export type PushpinTearFooterProps = {
   brand?: string;
@@ -1196,7 +1200,12 @@ export default function PushpinTearFooter({
             ))}
           </ul>
           {(() => {
-            const cta = c.cta ?? (i ? { label: "talk.", href: mailto } : null);
+            const cta =
+              c.cta === undefined
+                ? i
+                  ? { label: "talk.", href: mailto }
+                  : null
+                : c.cta;
             return cta ? (
               <A href={cta.href} className="tpf-big">
                 {cta.label}

@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import HeroSection, { type AvatarList } from "@/components/ui/hero-01-utils/hero";
 import BrandSlider, { type BrandList } from "@/components/ui/hero-01-utils/brand-slider";
 import ProductCard, { PRODUCTS } from "@/components/ProductCard";
+import IiRosHomeSection from "@/components/IiRosHomeSection";
 
 function AnimatedCounter({ end, duration = 2200 }: { end: number; duration?: number }) {
   const [count, setCount] = useState(0);
@@ -58,8 +59,7 @@ const CORE_WATER_TECHNOLOGIES = [
   {
     title: "Water Softener",
 
-    image:
-      "https://pearlwater.in/assets/siteimages/product/1775557746_e77ce1d2782ad076d0f2.jpg",
+    image: "/iiros-hybrid-imploder.jpg",
     desc: "The presence of excess minerals such as calcium and magnesium makes water hard. Hard water leads to a variety of problems such as foul plumbing, and increases galvanic corrosion.",
   },
   {
@@ -102,9 +102,8 @@ const SOLUTIONS = [
     tag: "Conditioning",
     title: "Water Softeners & Conditioners",
     desc: "Solutions that address hard water and help reduce mineral-related problems in water systems.",
-    image:
-      "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYArzWlPJGZLjx1zPVqNJ1kzkC4ynZtXpzXYEbRlii8CaM-zEirmm0kevN&s=10",
-    alt: "Water softener and mineral conditioning system",
+    image: "/iiros-super-hybrid-imploder.jpg",
+    alt: "Stainless Steel Water Imploder and mineral conditioning system",
     layout: "vertical" as const,
   },
   {
@@ -871,6 +870,11 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ═══════════════════════════════════════════
+          8B. IIROS WATER IMPLODER SHOWCASE (ADDED)
+          ═══════════════════════════════════════════ */}
+      <IiRosHomeSection />
 
       {/* ═══════════════════════════════════════════
           9. CALL-TO-ACTION SECTION

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import IiRosAboutSection from "@/components/IiRosAboutSection";
 
 export const metadata: Metadata = {
   title: "About Us | Water Zone — Delivering Better Water",
@@ -416,6 +417,11 @@ export default function AboutUsPage() {
           </div>
         </div>
       </section>
+
+      {/* ═══════════════════════════════════════════
+          3B. IIROS WATER IMPLODER PROFILE & TECH (ADDED)
+          ═══════════════════════════════════════════ */}
+      <IiRosAboutSection />
 
       {/* ═══════════════════════════════════════════
           4. WHY CHOOSE WATER ZONE & SOLUTION CTA

@@ -78,7 +78,7 @@ export default function Footer() {
           {
             title: "explore",
             links: EXPLORE_LINKS,
-            cta: { label: "Book test.", href: "/contact-us#schedule" },
+            cta: null,
           },
           {
             title: "direct contact",
@@ -89,7 +89,7 @@ export default function Footer() {
               { label: "info@waterzone.in", href: "mailto:info@waterzone.in" },
               { label: "Tatabad HQ, Coimbatore", href: "/contact-us#map" },
             ],
-            cta: { label: "Book now.", href: "/contact-us#schedule" },
+            cta: null,
           },
         ]}
         sideLinks={[
@@ -97,7 +97,7 @@ export default function Footer() {
           { icon: "shield", label: "Franchise", href: "/franchise/login" },
           { icon: "doc", label: "contact", href: "/contact-us" },
         ]}
-        chat={{ label: "Book test", href: "/contact-us#schedule" }}
+        chat={null}
         copyright="© 2021 Water Zone. All Rights Reserved."
         handle={null}
       />

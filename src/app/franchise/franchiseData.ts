@@ -267,7 +267,7 @@ export const INITIAL_FRANCHISE_IMAGES: FranchiseImageItem[] = [
     category: "Installations",
     location: "RS Puram, Coimbatore",
     date: "25 Nov 2024",
-    imageUrl: "/purifier.png",
+    imageUrl: "/hero.jpeg",
   },
   {
     id: "FIMG-02",
@@ -283,7 +283,7 @@ export const INITIAL_FRANCHISE_IMAGES: FranchiseImageItem[] = [
     category: "Spares",
     location: "Franchise Stockroom",
     date: "18 Nov 2024",
-    imageUrl: "/purifier.png",
+    imageUrl: "/iiros-hybrid-imploder.jpg",
   },
   {
     id: "FIMG-04",
