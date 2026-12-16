@@ -461,26 +461,25 @@ export default function ChatBot({
         </section>
       )}
 
-      {/* Floating Bottom-Right Launcher Button */}
+      {/* Floating Bottom-Right Circular Launcher Matching Intro Card Style */}
       <button
         type="button"
         onClick={() => setOpen(!isOpen)}
         aria-expanded={isOpen}
         aria-label={isOpen ? "Close Water Zone chat" : "Open Water Zone chat"}
+        title={isOpen ? "Close chat" : "Ask Water Zone"}
         className={`wz-chat-fab ${isOpen ? "wz-chat-fab-open" : ""}`}
       >
         <span className="wz-chat-fab-orb">
-          <span className="material-symbols-outlined wz-ic-20">
-            {isOpen ? "close" : "support_agent"}
+          <span className="material-symbols-outlined wz-ic-24 wz-ms-fill">
+            {isOpen ? "close" : "smart_toy"}
           </span>
-          {!isOpen && <span className="wz-chat-fab-pulse" />}
         </span>
-        {!isOpen && (
-          <span className="wz-chat-fab-text">
-            <span className="wz-chat-fab-label">Ask Water Zone</span>
-            <span className="wz-chat-fab-sub">Online support</span>
+        <span className="wz-chat-fab-badge" aria-hidden="true">
+          <span className="material-symbols-outlined wz-ic-14 wz-ms-fill">
+            {isOpen ? "expand_more" : "chat"}
           </span>
-        )}
+        </span>
       </button>
     </div>
   );

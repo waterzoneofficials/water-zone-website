@@ -35,8 +35,35 @@ export default function ProductsCatalog() {
 
   return (
     <>
-      {/* Product Catalog Grid: Stadium / Arched Capsule Cards */}
+      {/* Product Catalog Grid: Overlapping Editorial Collection Cards */}
       <section className="wz-catalog-sec">
+        <div className="wz-catalog-bar">
+          <div className="wz-catalog-bar-head">
+            <span className="wz-eyebrow">Curated Water Systems</span>
+            <h2 className="wz-catalog-sec-h2">Explore All Purification Solutions</h2>
+          </div>
+
+          <div className="wz-catalog-tabs" role="tablist" aria-label="Product categories">
+            {CATEGORIES.map((cat) => {
+              const isSelected = activeCat === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveCat(cat.id)}
+                  className={`wz-catalog-tab ${
+                    isSelected ? "wz-catalog-tab-active" : ""
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
         <div>
           {filteredProducts.length > 0 ? (
             <div className="wz-products-grid">

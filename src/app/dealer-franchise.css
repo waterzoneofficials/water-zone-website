@@ -18,32 +18,40 @@
   }
 }
 
-/* ── Shared Buttons ──────────────────────────────────────────────────────── */
+/* ── Shared Buttons (Tactile Pill + Contrasting Bottom Edge Style) ─────── */
 .df-btn-primary,
 .df-btn-outline {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  border-radius: 18px 2px 18px 2px;
-  font-weight: 600;
-  transition: all 0.2s ease;
+  border-radius: 9999px;
+  font-weight: 700;
+  transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   cursor: pointer;
   text-decoration: none;
   white-space: nowrap;
 }
 
 .df-btn-primary {
-  background: linear-gradient(120deg, #02318d 0%, #0b46b5 72%, #ff6a00 140%);
+  background: #02318d;
   color: #ffffff;
-  border: none;
-  box-shadow: 0 6px 18px -4px rgba(2, 49, 141, 0.4), 0 4px 12px -4px rgba(255, 133, 51, 0.26);
+  border: 1.5px solid #02318d;
+  border-bottom: 4px solid #ff6a00;
+  box-shadow: 0 6px 16px -4px rgba(2, 49, 141, 0.32);
 }
 
 .df-btn-primary:hover {
-  background: linear-gradient(120deg, #022770 0%, #e65c00 55%, #ff8533 100%);
-  box-shadow: 0 10px 26px -4px rgba(255, 106, 0, 0.42);
-  transform: translateY(-2px);
+  background: #ff6a00;
+  border-color: #ff6a00;
+  border-bottom-color: #02318d;
+  color: #ffffff;
+  box-shadow: 0 10px 22px -4px rgba(255, 106, 0, 0.36);
+  transform: translateY(-1px);
+}
+
+.df-btn-primary:active {
+  transform: translateY(1px);
 }
 
 .df-btn-primary:disabled {
@@ -54,15 +62,17 @@
 
 .df-btn-outline {
   background-color: #ffffff;
-  border: 1.5px solid #02318d;
+  border: 1.5px solid #cbd5e1;
+  border-bottom: 4px solid #02318d;
   color: #02318d;
 }
 
 .df-btn-outline:hover {
   background-color: #fff3e8;
   border-color: #ff8533;
+  border-bottom-color: #ff6a00;
   color: #e65c00;
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .df-btn-sm {

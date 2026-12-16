@@ -18,27 +18,36 @@ export default function ProductCard({
 }: ProductCardProps) {
   const cardBody = (
     <>
-      {/* Arched Capsule / Stadium Shape Photo Container */}
+      {/* Top Edge-to-Edge Studio Photo */}
       <div className="wz-pcard-arch">
         <img
           alt={product.title}
           className="wz-pcard-img"
           src={product.image}
         />
-        {/* Gentle ambient dark gradient at base of arch */}
-        <div className="wz-pcard-scrim" />
 
-        {/* Top Pill Badge */}
+        {/* Subtle Top-Left Badge Pill */}
         <div className="wz-pcard-badge-wrap">
           <span className="wz-pcard-badge">{product.badgeLeft}</span>
         </div>
       </div>
 
-      {/* Product Details */}
+      {/* Bottom White Card Details (Title + Price Row, Description, Bottom-Right Pill Button) */}
       <div className="wz-pcard-meta">
-        <h3 className="wz-pcard-title">{product.title}</h3>
-        <span className="wz-pcard-sub">{product.subtitle}</span>
-        <span className="wz-pcard-price">{product.price}</span>
+        <div>
+          <div className="wz-pcard-head-row">
+            <h3 className="wz-pcard-title">{product.title}</h3>
+            <span className="wz-pcard-price">{product.price}</span>
+          </div>
+          <p className="wz-pcard-desc">{product.description}</p>
+        </div>
+
+        <div className="wz-pcard-foot">
+          <span className="wz-pcard-sub">{product.subtitle}</span>
+          <span className="wz-pcard-buy-btn">
+            {onEnquire ? "Enquire" : "View"}
+          </span>
+        </div>
       </div>
     </>
   );

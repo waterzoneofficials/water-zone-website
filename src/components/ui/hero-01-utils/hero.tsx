@@ -54,15 +54,18 @@ const HERO_SLIDES = [
   },
 ];
 
-export default function HeroSection({ avatarList }: HeroSectionProps) {
+export default function HeroSection(props: HeroSectionProps) {
+  void props.avatarList;
   const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
+    if (isPaused) return;
     const timer = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % HERO_SLIDES.length);
     }, 6500);
     return () => clearInterval(timer);
-  }, []);
+  }, [isPaused]);
 
   const current = HERO_SLIDES[activeSlide];
 
@@ -75,65 +78,70 @@ export default function HeroSection({ avatarList }: HeroSectionProps) {
   };
 
   return (
-    <section className="wz-hero-banner" aria-label="Water Zone Hero Banner">
-      {/* Slide Background Photography + Directional Dark Blue Overlay */}
-      <div className="wz-hero-bg-layer">
-        <img
-          src={current.image}
-          alt={current.alt}
-          className="wz-hero-bg-img"
-        />
-        <div className="wz-hero-scrim-left" />
-        <div className="wz-hero-scrim-tint" />
+    <section
+      className="wz-hero-banner"
+      aria-label="Water Zone Hero Banner"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
+      {/* Full-Bleed Multi-Slide Photographic Stage with Smooth Crossfade & Motion */}
+      <div className="wz-hero-slides" aria-hidden="true">
+        {HERO_SLIDES.map((slide, idx) => (
+          <div
+            key={slide.title}
+            className={`wz-hero-slide ${
+              idx === activeSlide ? "wz-hero-slide-active" : ""
+            }`}
+          >
+            <img
+              src={slide.image}
+              alt={slide.alt}
+              className="wz-hero-slide-img"
+            />
+          </div>
+        ))}
+        <div className="wz-hero-scrim" />
       </div>
 
-      {/* Main Centered Content Container (Theri Infotech banner-section-two content-box layout) */}
+      {/* Main Centered Hero Overlay Content (Clean Millets-Style Full-Bleed Hero) */}
       <div className="wz-hero-container">
-        <div className="wz-hero-content-box">
-          <div className="wz-hero-inner">
-            <span className="wz-hero-lead">{current.lead}</span>
+        <div className="wz-hero-content">
+          <span className="wz-hero-lead">{current.lead}</span>
 
-            <h1 className="wz-hero-h1">{current.title}</h1>
+          <h1 className="wz-hero-h1">{current.title}</h1>
 
-            <p className="wz-hero-subtitle">{current.subtitle}</p>
+          <p className="wz-hero-subtitle">{current.subtitle}</p>
 
-            <p className="wz-hero-bold-note">{current.boldHighlight}</p>
+          <p className="wz-hero-bold-note">{current.boldHighlight}</p>
 
-            {/* Primary Pill CTA Buttons + Customer Rating Strip */}
-            <div className="wz-hero-actions">
-              <div className="wz-hero-btn-group">
-                <Link href={current.primaryHref} className="wz-btn-hero-accent">
-                  <span>{current.primaryLabel}</span>
-                  <span className="material-symbols-outlined wz-ic-16">
-                    arrow_forward
-                  </span>
-                </Link>
+          <div className="wz-hero-actions">
+            <div className="wz-hero-btn-group">
+              <Link href={current.primaryHref} className="wz-btn-hero-accent">
+                <span>{current.primaryLabel}</span>
+                <span className="material-symbols-outlined wz-ic-16" aria-hidden="true">
+                  arrow_forward
+                </span>
+              </Link>
 
-                <Link
-                  href={current.secondaryHref}
-                  className="wz-btn-hero-outline"
-                >
-                  <span className="material-symbols-outlined wz-ic-16">
-                    water_drop
-                  </span>
-                  <span>{current.secondaryLabel}</span>
-                </Link>
-              </div>
+              <Link href={current.secondaryHref} className="wz-btn-hero-outline">
+                <span className="material-symbols-outlined wz-ic-16" aria-hidden="true">
+                  water_drop
+                </span>
+                <span>{current.secondaryLabel}</span>
+              </Link>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Previous / Next Slide Controls & Dots */}
+      {/* Crisp White Circular Edge Navigation Arrows (Matching Reference Screenshot) */}
       <button
         type="button"
         onClick={handlePrev}
         aria-label="Previous hero slide"
         className="wz-hero-nav-btn wz-hero-prev"
       >
-        <span className="material-symbols-outlined wz-ic-20">
-          chevron_left
-        </span>
+        <span className="material-symbols-outlined wz-ic-20">chevron_left</span>
       </button>
 
       <button
@@ -142,11 +150,10 @@ export default function HeroSection({ avatarList }: HeroSectionProps) {
         aria-label="Next hero slide"
         className="wz-hero-nav-btn wz-hero-next"
       >
-        <span className="material-symbols-outlined wz-ic-20">
-          chevron_right
-        </span>
+        <span className="material-symbols-outlined wz-ic-20">chevron_right</span>
       </button>
 
+      {/* Clean Minimal Bottom Dots Indicator */}
       <div className="wz-hero-dots" role="tablist" aria-label="Hero slides">
         {HERO_SLIDES.map((slide, idx) => (
           <button
@@ -156,8 +163,9 @@ export default function HeroSection({ avatarList }: HeroSectionProps) {
             aria-selected={idx === activeSlide}
             aria-label={`Slide ${idx + 1}: ${slide.title}`}
             onClick={() => setActiveSlide(idx)}
-            className={`wz-hero-dot ${idx === activeSlide ? "wz-hero-dot-active" : ""
-              }`}
+            className={`wz-hero-dot ${
+              idx === activeSlide ? "wz-hero-dot-active" : ""
+            }`}
           />
         ))}
       </div>

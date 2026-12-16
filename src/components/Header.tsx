@@ -17,6 +17,14 @@ const NAV_ITEMS = [
   { label: "Contact Us", href: "/contact-us" },
 ];
 
+const ANNOUNCEMENTS = [
+  "Free Water Quality Assessment — Call +91 98430 17435 / +91 7867891999",
+  "IIROS Stainless Steel Water Imploder Technology",
+  "Domestic, Commercial & Industrial RO Systems",
+  "Dealer & Franchise Support — info@waterzone.in",
+  "Serving 10,000+ Homes, Farms & Industries Across India",
+];
+
 export default function Header() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -34,6 +42,17 @@ export default function Header() {
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const handleOpenFreeTest = () => {
+      setMobileMenuOpen(false);
+      setModalMode("reach-out");
+      setModalOpen(true);
+    };
+    window.addEventListener("wz:open-free-test", handleOpenFreeTest);
+    return () =>
+      window.removeEventListener("wz:open-free-test", handleOpenFreeTest);
   }, []);
 
   useEffect(() => {
@@ -80,76 +99,38 @@ export default function Header() {
   return (
     <>
       <header
-        className={`wz-site-header ${
-          isScrolled ? "wz-site-header-scrolled" : ""
-        }`}
+        className={`wz-site-header ${isScrolled ? "wz-site-header-scrolled" : ""
+          }`}
       >
-      {/* 1. Solid Brand Blue Header Top Bar (Theri Infotech header-top style) */}
-      <div className="wz-header-top">
-        <div className="wz-header-top-inner">
-          <div className="wz-header-top-left">
-            <a href="tel:+919843017435" className="wz-htop-item">
-              <span className="material-symbols-outlined wz-ic-15">call</span>
-              <span className="wz-htop-strong">+91 98430 17435</span>
-            </a>
-
-            <span className="wz-htop-sep" aria-hidden="true">|</span>
-
-            <a href="tel:+917867891999" className="wz-htop-item">
-              <span className="material-symbols-outlined wz-ic-15">
-                support_agent
-              </span>
-              <span>
-                Call:{" "}
-                <strong className="wz-htop-strong">+91 7867891999</strong>
-              </span>
-            </a>
-
-            <span className="wz-htop-sep wz-htop-hide-md" aria-hidden="true">
-              |
-            </span>
-            <a
-              href="mailto:info@waterzone.in"
-              className="wz-htop-item wz-htop-hide-md"
-            >
-              <span className="material-symbols-outlined wz-ic-15">mail</span>
-              <span>info@waterzone.in</span>
-            </a>
-          </div>
-
-          <div className="wz-header-top-right">
-            <div className="wz-portal-switcher">
-              <Link href="/" className="wz-switcher-active">
-                <img src="https://cdn-icons-png.flaticon.com/128/3178/3178285.png" alt="website" height={15} width={15} />
-                <span>Website</span>
-              </Link>
-              <Link href="/dealer" className="wz-switcher-link">
-                <img src="https://cdn-icons-png.flaticon.com/128/726/726498.png" alt="Dealers" height={15} width={15} />
-                <span>Dealers</span>
-              </Link>
-              <Link href="/franchise/login" className="wz-switcher-link">
-                <img src="https://cdn-icons-png.flaticon.com/128/2275/2275973.png" alt="Franchise" height={15} width={15} />
-                <span>Franchise</span>
-              </Link>
-            </div>
+        {/* 1. Top Brand Marquee Ticker Strip (Above Navbar, Matching Reference Style) */}
+        <div className="wz-hdr-marquee" aria-label="Water Zone Announcements">
+          <div className="wz-hdr-marquee-track">
+            {[0, 1].map((dupIdx) => (
+              <div key={dupIdx} className="wz-hdr-marquee-group">
+                {ANNOUNCEMENTS.map((msg) => (
+                  <span key={`${dupIdx}-${msg}`} className="wz-hdr-marquee-item">
+                    <span className="wz-hdr-marquee-dot" aria-hidden="true" />
+                    <span>{msg}</span>
+                  </span>
+                ))}
+              </div>
+            ))}
           </div>
         </div>
-      </div>
 
-      {/* 2. Silver-White Upper Navigation Bar (Theri Infotech header-upper style) */}
-      <div className="wz-header-upper">
-        <div className="wz-header-upper-inner">
-          {/* Top-Left App Logo (No Outer Background Box) */}
-          <Link href="/" className="wz-nav-logo-link">
-            <img
-              alt="Water Zone Logo"
-              className="wz-nav-logo-img"
-              src="/water-zone.png"
-            />
-          </Link>
+        {/* 2. Clean Storefront White Navbar */}
+        <div className="wz-header-upper">
+          <div className="wz-header-upper-inner">
+            {/* Left App Logo */}
+            <Link href="/" className="wz-nav-logo-link">
+              <img
+                alt="Water Zone Logo"
+                className="wz-nav-logo-img"
+                src="/water-zone.png"
+              />
+            </Link>
 
-          {/* Desktop Navigation & Right Action Button */}
-          <div className="wz-nav-outer">
+            {/* Center Navigation Links */}
             <nav aria-label="Main navigation" className="wz-main-menu">
               <ul className="wz-nav-desktop-list">
                 {NAV_ITEMS.map((item) => {
@@ -177,99 +158,123 @@ export default function Header() {
               </ul>
             </nav>
 
-            <button
-              type="button"
-              onClick={openReachOutModal}
-              className="wz-btn-primary wz-header-cta"
-            >
-              <span>Get a Free Water Test</span>
-            </button>
-
-            <button
-              type="button"
-              aria-label="Toggle navigation menu"
-              aria-expanded={mobileMenuOpen}
-              aria-controls="wz-mobile-menu"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="wz-mobile-toggle"
-            >
-              <span
-                className={`wz-hamburger-line ${mobileMenuOpen ? "wz-hamburger-top-open" : ""
-                  }`}
-              />
-              <span
-                className={`wz-hamburger-line ${mobileMenuOpen ? "wz-hamburger-mid-open" : ""
-                  }`}
-              />
-              <span
-                className={`wz-hamburger-line ${mobileMenuOpen ? "wz-hamburger-bot-open" : ""
-                  }`}
-              />
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile Navigation Drawer */}
-      {mobileMenuOpen && (
-        <div id="wz-mobile-menu" className="wz-mobile-drawer">
-          <nav aria-label="Mobile navigation" className="wz-mobile-nav">
-            {NAV_ITEMS.map((item) => {
-              const isActive =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={
-                    isActive ? "wz-mobile-link-active" : "wz-mobile-link"
-                  }
+            {/* Right Action Pill Buttons + Mobile Hamburger */}
+            <div className="wz-nav-outer">
+              <div className="wz-hdr-actions">
+                <button
+                  type="button"
+                  onClick={openReachOutModal}
+                  className="wz-hdr-pill-solid"
                 >
-                  {item.label}
-                </Link>
-              );
-            })}
+                  <span className="material-symbols-outlined wz-ic-15">
+                    water_drop
+                  </span>
+                  <span>Get a Free Water Test</span>
+                </button>
 
-            <div className="wz-mobile-cta-group">
+                <Link href="/dealer" className="wz-hdr-pill-outline">
+                  <span className="material-symbols-outlined wz-ic-15">
+                    storefront
+                  </span>
+                  <span>Dealers</span>
+                </Link>
+
+                <Link
+                  href="/franchise/login"
+                  className="wz-hdr-pill-outline wz-hdr-pill-accent-outline"
+                >
+                  <span className="material-symbols-outlined wz-ic-15">
+                    apartment
+                  </span>
+                  <span>Franchise</span>
+                </Link>
+              </div>
+
               <button
                 type="button"
-                onClick={openReachOutModal}
-                className="wz-btn-primary wz-mobile-btn-primary"
+                aria-label="Toggle navigation menu"
+                aria-expanded={mobileMenuOpen}
+                aria-controls="wz-mobile-menu"
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+                className="wz-mobile-toggle"
               >
-                <span className="material-symbols-outlined wz-ic-18">
-                  water_drop
-                </span>
-                <span>Get a Free Water Test</span>
+                <span
+                  className={`wz-hamburger-line ${mobileMenuOpen ? "wz-hamburger-top-open" : ""
+                    }`}
+                />
+                <span
+                  className={`wz-hamburger-line ${mobileMenuOpen ? "wz-hamburger-mid-open" : ""
+                    }`}
+                />
+                <span
+                  className={`wz-hamburger-line ${mobileMenuOpen ? "wz-hamburger-bot-open" : ""
+                    }`}
+                />
               </button>
-
-              <Link
-                href="/dealer"
-                onClick={() => setMobileMenuOpen(false)}
-                className="wz-btn-outline wz-mobile-btn-outline"
-              >
-                <span className="material-symbols-outlined wz-ic-16 wz-ic-primary">
-                  storefront
-                </span>
-                <span>Dealer Portal Login</span>
-              </Link>
-
-              <Link
-                href="/franchise/login"
-                onClick={() => setMobileMenuOpen(false)}
-                className="wz-btn-outline wz-mobile-btn-outline"
-              >
-                <span className="material-symbols-outlined wz-ic-16 wz-ic-primary">
-                  apartment
-                </span>
-                <span>Franchise Portal Login</span>
-              </Link>
             </div>
-          </nav>
+          </div>
         </div>
-      )}
+
+        {/* Mobile Navigation Drawer */}
+        {mobileMenuOpen && (
+          <div id="wz-mobile-menu" className="wz-mobile-drawer">
+            <nav aria-label="Mobile navigation" className="wz-mobile-nav">
+              {NAV_ITEMS.map((item) => {
+                const isActive =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={
+                      isActive ? "wz-mobile-link-active" : "wz-mobile-link"
+                    }
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+
+              <div className="wz-mobile-cta-group">
+                <button
+                  type="button"
+                  onClick={openReachOutModal}
+                  className="wz-btn-primary wz-mobile-btn-primary"
+                >
+                  <span className="material-symbols-outlined wz-ic-18">
+                    water_drop
+                  </span>
+                  <span>Get a Free Water Test</span>
+                </button>
+
+                <Link
+                  href="/dealer"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="wz-btn-outline wz-mobile-btn-outline"
+                >
+                  <span className="material-symbols-outlined wz-ic-16 wz-ic-primary">
+                    storefront
+                  </span>
+                  <span>Dealer Portal Login</span>
+                </Link>
+
+                <Link
+                  href="/franchise/login"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="wz-btn-outline wz-mobile-btn-outline"
+                >
+                  <span className="material-symbols-outlined wz-ic-16 wz-ic-primary">
+                    apartment
+                  </span>
+                  <span>Franchise Portal Login</span>
+                </Link>
+              </div>
+            </nav>
+          </div>
+        )}
       </header>
 
       <FreeWaterTestModal

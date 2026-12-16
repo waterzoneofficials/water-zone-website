@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState, useEffect } from "react";
 import HeroSection, { type AvatarList } from "@/components/ui/hero-01-utils/hero";
-import BrandSlider, { type BrandList } from "@/components/ui/hero-01-utils/brand-slider";
 import ProductCard, { PRODUCTS } from "@/components/ProductCard";
 import IiRosHomeSection from "@/components/IiRosHomeSection";
 
@@ -57,12 +56,6 @@ const CORE_WATER_TECHNOLOGIES = [
     desc: "RO water purifiers are based on patented Mineral RO technology that uses double purification to combine Reverse Osmosis (RO) and Ultraviolet (UV) / Ultra Filtration (UF) in a multistage filtration process.",
   },
   {
-    title: "Water Softener",
-
-    image: "/iiros-hybrid-imploder.jpg",
-    desc: "The presence of excess minerals such as calcium and magnesium makes water hard. Hard water leads to a variety of problems such as foul plumbing, and increases galvanic corrosion.",
-  },
-  {
     title: "Nano Water Conditioner",
 
     image:
@@ -96,14 +89,6 @@ const SOLUTIONS = [
     image:
       "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQn-x3Vt69XY2i3-YEJTuaeKmcjpghok6qvGu3qfqx2DkSysCstyusOQnII&s=10",
     alt: "Industrial RO water treatment machinery",
-    layout: "vertical" as const,
-  },
-  {
-    tag: "Conditioning",
-    title: "Water Softeners & Conditioners",
-    desc: "Solutions that address hard water and help reduce mineral-related problems in water systems.",
-    image: "/iiros-super-hybrid-imploder.jpg",
-    alt: "Stainless Steel Water Imploder and mineral conditioning system",
     layout: "vertical" as const,
   },
   {
@@ -237,6 +222,28 @@ const INSTALLATION_VIDEOS = [
     description:
       "Real doorstep customer demo: verifying heavy metals elimination, microplastics clearance, and alkalinity calibration to pH 8.2 with portable spectrometer.",
   },
+  {
+    id: "video-4",
+    youtubeEmbedUrl: "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1",
+    thumbnail: "/iiros-super-hybrid-imploder.jpg",
+    title: "IIROS Super Hybrid Water Imploder Pipeline Conditioning Short",
+    location: "Pollachi Agri & Residential Site",
+    duration: "01:45",
+    views: "19.6K views",
+    description:
+      "Compact chemical-free stainless steel imploder installation reducing hard-water scaling across home and agricultural lines.",
+  },
+  {
+    id: "video-5",
+    youtubeEmbedUrl: "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1",
+    thumbnail: "/iiros-hybrid-imploder.jpg",
+    title: "IIROS Hybrid Imploder Live Hard-Water Descaling Demo",
+    location: "RS Puram, Coimbatore",
+    duration: "02:10",
+    views: "22.3K views",
+    description:
+      "Quick walkthrough of how IIROS stainless steel water imploder systems protect pipes, fixtures, and daily household water flow.",
+  },
 ];
 
 const HERO_AVATARS: AvatarList[] = [
@@ -262,44 +269,6 @@ const HERO_AVATARS: AvatarList[] = [
   },
 ];
 
-const WATER_ZONE_BRANDS: BrandList[] = [
-  {
-    name: "Aura Pro 9-Stage RO",
-    tag: "Molecular Filtration",
-    icon: "water_drop",
-  },
-  {
-    name: "HydroGenesis Master",
-    tag: "Whole-House Softener",
-    icon: "villa",
-  },
-  {
-    name: "UV-C LED Sterilizer",
-    tag: "Zero Mercury Tech",
-    icon: "wb_iridescent",
-  },
-  {
-    name: "ISO 9001:2015 Certified",
-    tag: "Quality Engineered",
-    icon: "verified",
-  },
-  {
-    name: "Biomineral pH 8.2",
-    tag: "Alkaline Infusion",
-    icon: "science",
-  },
-  {
-    name: "Nano Water Conditioner",
-    tag: "0.001 Micron Mesh",
-    icon: "filter_alt",
-  },
-  {
-    name: "24-Hr Coimbatore Care",
-    tag: "Doorstep Engineers",
-    icon: "support_agent",
-  },
-];
-
 export default function HomePage() {
   const [activeVideo, setActiveVideo] = useState<{ title: string; url: string } | null>(null);
   return (
@@ -309,7 +278,6 @@ export default function HomePage() {
           1. HERO SECTION (MAIN BANNER)
           ═══════════════════════════════════════════ */}
       <HeroSection avatarList={HERO_AVATARS} />
-      <BrandSlider brandList={WATER_ZONE_BRANDS} />
 
       {/* ═══════════════════════════════════════════
           2. ANIMATED STATS COUNTER STRIP
@@ -403,38 +371,18 @@ export default function HomePage() {
       <section className="wz-tech-sec">
         <div className="wz-container">
           <div className="wz-sec-head-center">
-            <span className="wz-eyebrow">Advanced Filtration Architectures</span>
             <h2 className="wz-sec-h2">Core Water Treatment Solutions</h2>
-            <p className="wz-sec-desc">
-              Explore specialized UV disinfection, patented Mineral RO, hard water softening, and 0.001 micron nanofiltration systems.
-            </p>
           </div>
 
           <div className="wz-tech-grid">
             {CORE_WATER_TECHNOLOGIES.map((item) => (
               <div key={item.title} className="wz-tech-card">
-                {/* Distressed / Brush-Stroke Edge Image Frame */}
                 <div className="wz-brush-box">
                   <img
                     src={item.image}
                     alt={item.title}
                     className="wz-brush-img"
                   />
-                  {/* Organic Painted Brush Frame Overlay */}
-                  <div className="wz-brush-overlay">
-                    <svg className="wz-brush-top" viewBox="0 0 400 16" preserveAspectRatio="none">
-                      <path d="M0,0 L400,0 L400,8 C370,2 340,11 300,4 C260,13 220,3 180,10 C140,2 100,11 60,3 C30,12 10,5 0,9 Z" />
-                    </svg>
-                    <svg className="wz-brush-bottom" viewBox="0 0 400 16" preserveAspectRatio="none">
-                      <path d="M0,16 L400,16 L400,8 C370,14 340,5 300,12 C260,3 220,13 180,6 C140,14 100,5 60,13 C30,4 10,11 0,7 Z" />
-                    </svg>
-                    <svg className="wz-brush-left" viewBox="0 0 16 300" preserveAspectRatio="none">
-                      <path d="M0,0 L0,300 L8,300 C2,270 11,240 4,200 C13,160 3,120 10,80 C2,40 11,10 4,0 Z" />
-                    </svg>
-                    <svg className="wz-brush-right" viewBox="0 0 16 300" preserveAspectRatio="none">
-                      <path d="M16,0 L16,300 L8,300 C14,270 5,240 12,200 C3,160 13,120 6,80 C14,40 5,10 12,0 Z" />
-                    </svg>
-                  </div>
                 </div>
 
                 {/* Title */}
@@ -442,7 +390,6 @@ export default function HomePage() {
 
                 {/* Description */}
                 <p className="wz-tech-desc">{item.desc}</p>
-
               </div>
             ))}
           </div>
@@ -455,14 +402,9 @@ export default function HomePage() {
       <section id="our-solutions" className="wz-solutions-sec">
         <div className="wz-container">
           <div className="wz-sec-head-center">
-            <span className="wz-eyebrow">Our Solutions</span>
             <h2 className="wz-sec-h2">
               Comprehensive Water Treatment Solutions
             </h2>
-            <p className="wz-sec-desc">
-              We offer a wide range of water purification and treatment systems
-              designed to address different water quality requirements.
-            </p>
           </div>
 
           <div className="wz-sol-bento">
@@ -526,7 +468,6 @@ export default function HomePage() {
         <div className="wz-container">
           <div className="wz-featured-head">
             <div>
-              <span className="wz-eyebrow">Water Zone Collection</span>
               <h2 className="wz-sec-h2">
                 Explore Flagship Purification Systems
               </h2>
@@ -560,108 +501,37 @@ export default function HomePage() {
           ═══════════════════════════════════════════ */}
       <section className="wz-yt-sec">
         <div className="wz-container">
-          <div className="wz-yt-head">
+          <div className="wz-yt-head wz-yt-head-clean">
             <div>
-              <div className="wz-yt-pill">
-                <svg className="wz-yt-svg-sm" viewBox="0 0 24 24">
-                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                </svg>
-                Real Field Deployments • YouTube Channel
-              </div>
-              <h2 className="wz-sec-h2">
-                Water Purifier Installation Demonstrations
-              </h2>
-              <p className="wz-yt-desc">
-                Watch certified Water Zone engineers execute precision under-sink installations,
-                multimedia sand-bed plant assemblies, and live TDS spectrometer quality testing across Coimbatore.
-              </p>
+              <h2 className="wz-sec-h2 wz-sec-h2-bold">Our Shorts</h2>
             </div>
-            <a
-              href="https://www.youtube.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="wz-btn-primary wz-yt-more-btn"
-            >
-              <svg className="wz-yt-svg-md" viewBox="0 0 24 24">
-                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-              </svg>
-              <span>Watch More on YouTube</span>
-            </a>
           </div>
 
-          {/* YouTube Video Cards Grid */}
+          {/* YouTube Shorts Portrait Reel Strip (Video Posters Only, Zero Text) */}
           <div className="wz-yt-grid">
             {INSTALLATION_VIDEOS.map((video) => (
-              <div key={video.id} className="wz-yt-card">
-                <div
-                  className="wz-yt-thumb-wrap"
-                  onClick={() => setActiveVideo({ title: video.title, url: video.youtubeEmbedUrl })}
-                >
-                  <img
-                    src={video.thumbnail}
-                    alt={video.title}
-                    className="wz-yt-thumb-img"
-                  />
-                  <div className="wz-yt-thumb-scrim" />
+              <button
+                key={video.id}
+                type="button"
+                onClick={() => setActiveVideo({ title: video.title, url: video.youtubeEmbedUrl })}
+                aria-label={`Play short video: ${video.title}`}
+                className="wz-yt-card"
+              >
+                <img
+                  src={video.thumbnail}
+                  alt={video.title}
+                  className="wz-yt-thumb-img"
+                />
+                <div className="wz-yt-thumb-scrim" />
 
-                  <div className="wz-yt-badge-tl">
-                    <svg className="wz-yt-svg-xs" viewBox="0 0 24 24">
-                      <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
+                <div className="wz-yt-play-center">
+                  <span className="wz-yt-play-btn" aria-hidden="true">
+                    <svg className="wz-yt-play-tri" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z" />
                     </svg>
-                    YouTube
-                  </div>
-
-                  <div className="wz-yt-dur">{video.duration}</div>
-
-                  <div className="wz-yt-play-center">
-                    <div className="wz-yt-play-btn">
-                      <svg className="wz-yt-play-tri" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
-                    </div>
-                  </div>
+                  </span>
                 </div>
-
-                <div className="wz-yt-body">
-                  <div>
-                    <div className="wz-yt-meta">
-                      <span className="wz-yt-loc">
-                        <span className="material-symbols-outlined wz-ic-15">
-                          location_on
-                        </span>
-                        {video.location}
-                      </span>
-                      <span className="wz-yt-views">{video.views}</span>
-                    </div>
-
-                    <h3
-                      className="wz-yt-title"
-                      onClick={() => setActiveVideo({ title: video.title, url: video.youtubeEmbedUrl })}
-                    >
-                      {video.title}
-                    </h3>
-
-                    <p className="wz-yt-copy">{video.description}</p>
-                  </div>
-
-                  <div className="wz-yt-foot">
-                    <button
-                      type="button"
-                      onClick={() => setActiveVideo({ title: video.title, url: video.youtubeEmbedUrl })}
-                      className="wz-yt-watch-btn"
-                    >
-                      <span>Play Installation Video</span>
-                      <span className="material-symbols-outlined wz-ic-14">
-                        play_circle
-                      </span>
-                    </button>
-                    <span className="wz-yt-verified">
-                      <span className="wz-yt-verified-dot" />
-                      Verified Site
-                    </span>
-                  </div>
-                </div>
-              </div>
+              </button>
             ))}
           </div>
         </div>
@@ -709,15 +579,9 @@ export default function HomePage() {
       <section className="wz-why-sec">
         <div className="wz-container">
           <div className="wz-sec-head-center">
-            <span className="wz-eyebrow-sky">Why Choose Water Zone?</span>
             <h2 className="wz-sec-h2 wz-sec-h2-white">
-              The Right Technology. The Right Solution. The Right Support.
+              Why Choose Water Zone?
             </h2>
-            <p className="wz-sec-desc wz-why-sub-dark">
-              Choosing a water treatment system is an important decision. At
-              Water Zone, we focus on understanding your requirements and
-              providing solutions that deliver dependable performance.
-            </p>
           </div>
 
           <div className="wz-why-grid-5">
@@ -742,14 +606,9 @@ export default function HomePage() {
       <section className="wz-how-sec">
         <div className="wz-container">
           <div className="wz-sec-head-center">
-            <span className="wz-eyebrow">How We Work</span>
             <h2 className="wz-sec-h2">
               From Water Analysis to the Right Solution
             </h2>
-            <p className="wz-sec-desc">
-              We follow a customer-focused approach to help you identify and
-              implement the right water treatment system.
-            </p>
           </div>
 
           <div className="wz-how-bento">
@@ -884,16 +743,19 @@ export default function HomePage() {
           <div className="wz-cta-inner">
             <div className="wz-cta-copy">
               <span className="wz-cta-eyebrow">
-                Water Zone • Smart Water Management
+                Water Zone &bull; Smart Water Management
               </span>
               <h2 className="wz-cta-h2">
-                Looking for the Right Water Treatment Solution?
+                Let&apos;s Find the Right Water Solution for You
               </h2>
               <p className="wz-cta-desc">
-                Whether it&apos;s for your home, business or industry, Water
-                Zone is ready to help you find the right solution. Let&apos;s
-                work together towards cleaner water and smarter water
-                management.
+                Whether you need a drinking water purifier for your home, an
+                industrial RO plant for your business or an advanced solution for
+                hard-water conditioning, Water Zone is ready to assist.
+              </p>
+              <p className="wz-cta-desc wz-cta-desc-gap">
+                Connect with our team today and take the first step towards
+                smarter water management.
               </p>
             </div>
             <div className="wz-cta-actions">
