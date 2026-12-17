@@ -190,6 +190,18 @@ export default function Header() {
                 </Link>
               </div>
 
+              {/* Compact Mobile/Tablet Primary Action (< 1024px) */}
+              <button
+                type="button"
+                onClick={openReachOutModal}
+                className="wz-mobile-quick-cta"
+              >
+                <span className="material-symbols-outlined wz-ic-15" aria-hidden="true">
+                  water_drop
+                </span>
+                <span>Free Test</span>
+              </button>
+
               <button
                 type="button"
                 aria-label="Toggle navigation menu"

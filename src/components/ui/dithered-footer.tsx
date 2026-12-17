@@ -179,8 +179,8 @@ export default function DitheredFooter({
     >
       <style>{STYLES}</style>
 
-      <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-6 gap-y-12 px-4 pb-14 pt-14 md:grid-cols-[minmax(0,1.55fr)_repeat(3,minmax(0,1fr))] md:px-6 lg:gap-x-10 lg:px-10">
-        <div className="col-span-2 md:col-span-1">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-x-6 gap-y-10 px-4 pb-10 pt-10 sm:grid-cols-3 sm:pb-12 sm:pt-12 md:grid-cols-[minmax(0,1.55fr)_repeat(3,minmax(0,1fr))] md:gap-y-12 md:px-6 md:pb-14 md:pt-14 lg:gap-x-10 lg:px-10">
+        <div className="sm:col-span-3 md:col-span-1">
           <FooterNavLink
             href={brandHref}
             ariaLabel={brand}
@@ -192,14 +192,14 @@ export default function DitheredFooter({
             {tagline}
           </p>
 
-          <form className="mt-7 max-w-md" onSubmit={submit}>
+          <form className="mt-6 max-w-md sm:mt-7" onSubmit={submit}>
             <label
               htmlFor="df-email"
               className="block text-xs font-bold uppercase tracking-[0.1em] text-[#02318d]"
             >
               {newsletterLabel}
             </label>
-            <div className="mt-2.5 flex flex-wrap items-center gap-2.5 sm:flex-nowrap">
+            <div className="mt-2.5 flex flex-col items-stretch gap-2.5 sm:flex-row sm:items-center">
               <input
                 id="df-email"
                 type="email"
@@ -211,12 +211,12 @@ export default function DitheredFooter({
                   setEmail(e.target.value);
                   setState("idle");
                 }}
-                className="h-11 min-w-[200px] flex-1 rounded-full border border-slate-300 bg-white px-4 text-sm text-slate-900 placeholder:text-slate-400 shadow-xs transition-colors focus:border-[#02318d] focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-[#02318d]/30"
+                className="h-11 w-full min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-4 text-sm text-slate-900 placeholder:text-slate-400 shadow-xs transition-colors focus:border-[#02318d] focus:outline focus:outline-2 focus:outline-offset-0 focus:outline-[#02318d]/30"
               />
               <button
                 type="submit"
                 disabled={state === "sending"}
-                className={`wz-btn-primary h-11 shrink-0 px-5 text-sm ${focusRing}`}
+                className={`wz-btn-primary h-11 w-full shrink-0 px-5 text-sm sm:w-auto ${focusRing}`}
               >
                 <span>{state === "sending" ? "Subscribing…" : "Subscribe"}</span>
                 <span className="material-symbols-outlined wz-ic-15" aria-hidden="true">
@@ -232,7 +232,7 @@ export default function DitheredFooter({
         </div>
 
         {columns.map((col) => (
-          <nav key={col.title} aria-label={col.title}>
+          <nav key={col.title} aria-label={col.title} className="min-w-0">
             <div>
               <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#02318d]">
                 {col.title}
@@ -242,22 +242,22 @@ export default function DitheredFooter({
                 aria-hidden="true"
               />
             </div>
-            <ul className="mt-4 space-y-2.5 [@media(pointer:coarse)]:space-y-0">
+            <ul className="mt-4 space-y-2.5 [@media(pointer:coarse)]:space-y-1">
               {col.links.map((l) => (
                 <li key={l.label}>
                   <FooterNavLink
                     href={l.href}
-                    className={`group inline-flex items-center gap-2 rounded-sm text-sm font-medium text-slate-600 transition-all hover:translate-x-0.5 hover:text-[#02318d] ${focusRing} ${coarse}`}
+                    className={`group inline-flex max-w-full items-center gap-2 break-words rounded-sm text-sm font-medium text-slate-600 transition-all hover:translate-x-0.5 hover:text-[#02318d] ${focusRing} ${coarse}`}
                   >
                     {l.icon && (
                       <span
-                        className="material-symbols-outlined wz-ic-15 text-[#02318d]/70 transition-colors group-hover:text-[#e59855]"
+                        className="material-symbols-outlined wz-ic-15 shrink-0 text-[#02318d]/70 transition-colors group-hover:text-[#e59855]"
                         aria-hidden="true"
                       >
                         {l.icon}
                       </span>
                     )}
-                    <span>{l.label}</span>
+                    <span className="break-words">{l.label}</span>
                   </FooterNavLink>
                 </li>
               ))}
@@ -269,20 +269,20 @@ export default function DitheredFooter({
       {/* Stochastic dither dot band with pure white cutout wordmark */}
       <div
         aria-hidden="true"
-        className="df-band relative h-56 overflow-hidden bg-white sm:h-60"
+        className="df-band relative h-32 overflow-hidden bg-white sm:h-48 md:h-56"
         onPointerMove={onMove}
         onPointerLeave={onLeave}
       >
         <div ref={field} className="df-field">
           <div className="df-dots" />
         </div>
-        <p className="df-mark pointer-events-none absolute -bottom-[0.05em] left-3 select-none text-[clamp(4.5rem,20vw,13rem)] font-bold leading-[0.8] tracking-[-0.06em] text-white sm:left-6 lg:left-10">
+        <p className="df-mark pointer-events-none absolute -bottom-[0.05em] left-3 select-none whitespace-nowrap text-[clamp(2.5rem,14.5vw,13rem)] font-bold leading-[0.8] tracking-[-0.06em] text-white sm:left-6 lg:left-10">
           {brand}
         </p>
       </div>
 
       <div className="border-t border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-4 py-5 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between md:px-6 lg:px-10">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-start gap-4 px-4 py-5 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between md:px-6 lg:px-10">
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
             <p className="font-medium text-slate-700">{copyright}</p>
             {legal.map((l) => (
@@ -304,37 +304,41 @@ export default function DitheredFooter({
               </FooterNavLink>
             )}
           </div>
-          <div className="-mr-2 flex items-center gap-1">
-            {socials.map((s) => (
-              <FooterNavLink
-                key={s.label}
-                href={s.href}
-                ariaLabel={s.label}
-                className={`grid h-9 w-9 place-items-center rounded-md text-slate-600 transition-colors hover:bg-[#02318d]/8 hover:text-[#02318d] ${focusRing} [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11`}
+          <div className="flex w-full flex-wrap items-center justify-between gap-2 sm:w-auto sm:justify-end">
+            <div className="flex items-center gap-1">
+              {socials.map((s) => (
+                <FooterNavLink
+                  key={s.label}
+                  href={s.href}
+                  ariaLabel={s.label}
+                  className={`grid h-9 w-9 place-items-center rounded-md text-slate-600 transition-colors hover:bg-[#02318d]/8 hover:text-[#02318d] ${focusRing} [@media(pointer:coarse)]:h-11 [@media(pointer:coarse)]:w-11`}
+                >
+                  {s.icon}
+                </FooterNavLink>
+              ))}
+            </div>
+            <div className="flex items-center">
+              <span className="mx-2 hidden h-4 w-px bg-slate-300 sm:inline-block" aria-hidden="true" />
+              <button
+                type="button"
+                onClick={toTop}
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-sm px-1 font-medium text-slate-700 transition-colors hover:text-[#02318d] ${focusRing} ${coarse}`}
               >
-                {s.icon}
-              </FooterNavLink>
-            ))}
-            <span className="mx-2 h-4 w-px bg-slate-300" aria-hidden="true" />
-            <button
-              type="button"
-              onClick={toTop}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-sm px-1 font-medium text-slate-700 transition-colors hover:text-[#02318d] ${focusRing} ${coarse}`}
-            >
-              Back to top
-              <svg
-                viewBox="0 0 24 24"
-                className="h-3.5 w-3.5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={2}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 19V5m-6 6 6-6 6 6" />
-              </svg>
-            </button>
+                Back to top
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-3.5 w-3.5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 19V5m-6 6 6-6 6 6" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       </div>
