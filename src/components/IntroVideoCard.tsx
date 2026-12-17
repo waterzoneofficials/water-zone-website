@@ -74,7 +74,7 @@ export default function IntroVideoCard({
   onViewChange,
 }: IntroVideoCardProps) {
   const pathname = usePathname();
-  const [internalState, setInternalState] = useState<IntroViewState>("card");
+  const [internalState, setInternalState] = useState<IntroViewState>("collapsed");
   const [isPlaying, setIsPlaying] = useState(true);
   const [elapsed, setElapsed] = useState(0);
 

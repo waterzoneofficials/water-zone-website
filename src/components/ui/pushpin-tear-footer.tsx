@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import * as React from "react";
 import Link from "next/link";
@@ -627,13 +627,13 @@ export default function PushpinTearFooter({
   email = "info@waterzone.in",
   newsletter = { label: "water purity tips & AMC alerts", placeholder: "your@email.com" },
   status = { label: "Customer Care: +91 7867891999", href: "tel:+917867891999" },
-  mark = "TATABAD • COIMBATORE",
+  mark = "TATABAD â€¢ COIMBATORE",
   timeZone = "Asia/Kolkata",
   timeLabel = "IST",
   columns = [],
   chat = { label: "Book test", href: "/contact-us#schedule" },
   sideLinks = [],
-  copyright = "© 2021 Water Zone. All Rights Reserved.",
+  copyright = "Â© 2021 Water Zone. All Rights Reserved.",
   credit = "",
   handle = null,
   sheet = "#02318d",
@@ -1159,7 +1159,7 @@ export default function PushpinTearFooter({
       {timeZone && (
         <span
           className="tpf-z tpf-flank tpf-h tpf-i-4 tpf-flank-r"
-          title={"Local time · " + timeZone}
+          title={"Local time Â· " + timeZone}
         >
           <Clock zone={timeZone} label={timeLabel} />
         </span>

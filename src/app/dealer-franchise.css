@@ -37,16 +37,16 @@
   background: #02318d;
   color: #ffffff;
   border: 1.5px solid #02318d;
-  border-bottom: 4px solid #ff6a00;
+  border-bottom: 4px solid #e59855;
   box-shadow: 0 6px 16px -4px rgba(2, 49, 141, 0.32);
 }
 
 .df-btn-primary:hover {
-  background: #ff6a00;
-  border-color: #ff6a00;
+  background: #e59855;
+  border-color: #e59855;
   border-bottom-color: #02318d;
   color: #ffffff;
-  box-shadow: 0 10px 22px -4px rgba(255, 106, 0, 0.36);
+  box-shadow: 0 10px 22px -4px rgba(229, 152, 85, 0.36);
   transform: translateY(-1px);
 }
 
@@ -68,10 +68,10 @@
 }
 
 .df-btn-outline:hover {
-  background-color: #fff3e8;
-  border-color: #ff8533;
-  border-bottom-color: #ff6a00;
-  color: #e65c00;
+  background-color: #fcf3ea;
+  border-color: #edb582;
+  border-bottom-color: #e59855;
+  color: #d97724;
   transform: translateY(-1px);
 }
 
@@ -336,14 +336,14 @@
 }
 
 .df-nav-link-active {
-  background: linear-gradient(120deg, #02318d 0%, #1d4ed8 80%, #ff6a00 140%);
+  background: linear-gradient(120deg, #02318d 0%, #1d4ed8 80%, #e59855 140%);
   color: #ffffff;
-  border-left: 3px solid #ff8533;
-  box-shadow: 0 4px 14px rgba(255, 133, 51, 0.28);
+  border-left: 3px solid #edb582;
+  box-shadow: 0 4px 14px rgba(237, 181, 130, 0.28);
 }
 
 .df-nav-link-active:hover {
-  background: linear-gradient(120deg, #02318d 0%, #1d4ed8 75%, #ff8533 130%);
+  background: linear-gradient(120deg, #02318d 0%, #1d4ed8 75%, #edb582 130%);
   color: #ffffff;
 }
 
@@ -609,7 +609,7 @@
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 9999px;
-  background-color: #ff6a00;
+  background-color: #e59855;
 }
 
 .df-profile-chip {
@@ -868,8 +868,8 @@
   padding: 0.75rem;
   font-size: 0.75rem;
   font-weight: 500;
-  color: #e65c00;
-  background-color: #fff3e8;
+  color: #d97724;
+  background-color: #fcf3ea;
   border: 1px solid #ffcca3;
   border-radius: 0.75rem;
   display: flex;
@@ -881,7 +881,7 @@
   width: 0.375rem;
   height: 0.375rem;
   border-radius: 9999px;
-  background-color: #ff6a00;
+  background-color: #e59855;
   flex-shrink: 0;
 }
 
@@ -1316,8 +1316,8 @@
 }
 
 .df-tone-rose {
-  background-color: #fff3e8;
-  color: #ff6a00;
+  background-color: #fcf3ea;
+  color: #e59855;
 }
 
 .df-tone-purple {
@@ -1585,7 +1585,7 @@
 }
 
 .df-inspect-actual {
-  color: #e65c00;
+  color: #d97724;
 }
 
 .df-inspect-units {
@@ -1746,7 +1746,7 @@
 }
 
 .df-chart-sub-a {
-  color: #e65c00;
+  color: #d97724;
   font-weight: 600;
 }
 
@@ -2106,14 +2106,14 @@
 }
 
 .df-filter-tab-active {
-  background: linear-gradient(120deg, #02318d 0%, #ff6a00 135%);
+  background: linear-gradient(120deg, #02318d 0%, #e59855 135%);
   color: #ffffff;
-  border-color: #ff8533;
-  box-shadow: 0 2px 10px rgba(255, 133, 51, 0.28);
+  border-color: #edb582;
+  box-shadow: 0 2px 10px rgba(237, 181, 130, 0.28);
 }
 
 .df-filter-tab-active:hover {
-  background: linear-gradient(120deg, #02318d 0%, #ff8533 125%);
+  background: linear-gradient(120deg, #02318d 0%, #edb582 125%);
 }
 
 .df-search-wrap {
@@ -2216,14 +2216,14 @@
 
 .df-action-delete {
   background-color: rgba(255, 243, 232, 0.92);
-  border: 1px solid rgba(255, 133, 51, 0.45);
-  color: #ff6a00;
+  border: 1px solid rgba(237, 181, 130, 0.45);
+  color: #e59855;
 }
 
 .df-action-delete:hover {
-  background-color: #ff6a00;
+  background-color: #e59855;
   color: #ffffff;
-  border-color: #ff6a00;
+  border-color: #e59855;
 }
 
 .df-pill {
@@ -2266,8 +2266,8 @@
 }
 
 .df-pill-rose {
-  background-color: #fff3e8;
-  color: #e65c00;
+  background-color: #fcf3ea;
+  color: #d97724;
 }
 
 .df-pill-blue {
@@ -2622,9 +2622,9 @@
 .df-form-error {
   padding: 0.875rem;
   border-radius: 0.75rem;
-  background-color: #fff3e8;
+  background-color: #fcf3ea;
   border: 1px solid #ffcca3;
-  color: #e65c00;
+  color: #d97724;
   font-size: 0.75rem;
   font-weight: 600;
   display: flex;
@@ -2707,7 +2707,7 @@
 }
 
 .df-required {
-  color: #ff6a00;
+  color: #e59855;
 }
 
 .df-input,
@@ -3191,7 +3191,7 @@
 }
 
 .df-tds-raw {
-  color: #ff6a00;
+  color: #e59855;
 }
 
 .df-tds-pure {
@@ -4064,7 +4064,7 @@
   gap: 0.75rem;
   padding: 0.875rem 1.125rem;
   border-radius: 0.875rem;
-  background-color: #fff3e8;
+  background-color: #fcf3ea;
   border: 1px solid #ffcca3;
   color: #b45309;
   font-size: 0.8125rem;

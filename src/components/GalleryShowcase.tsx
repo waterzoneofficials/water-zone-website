@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 interface GalleryItem {
@@ -65,31 +66,107 @@ export default function GalleryShowcase() {
 
   return (
     <>
-      {/* Full-Bleed Top Banner + Centered Light Overlay Card */}
-      <section className="wz-gal-banner">
-        <img
-          src="https://images.unsplash.com/photo-1548839140-29a749e1bc4e?q=80&w=1600&auto=format&fit=crop"
-          alt="Water Zone visual gallery banner"
-          className="wz-gal-banner-img"
+      {/* Architectural White Editorial Gallery Hero */}
+      <section className="relative w-full overflow-hidden border-b border-slate-200 bg-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#eef4ff]/70 blur-3xl"
         />
-        <div className="wz-gal-banner-scrim" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-20 -left-20 h-72 w-72 rounded-full bg-[#fcf3ea]/65 blur-3xl"
+        />
 
-        <div className="wz-gal-banner-inner">
-          <div className="wz-gal-overlay-card">
-            <span className="wz-gal-kicker">Water Zone Visual Archive</span>
-            <h1 className="wz-gal-h1">
+        <div className="relative z-10 mx-auto grid max-w-[1320px] grid-cols-1 items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:px-10 lg:py-20">
+          {/* Left Typography, Stats & Corporate CTAs */}
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 border border-[#02318d]/15 bg-[#eef4ff] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#02318d]">
+              <span className="h-2 w-2 rounded-full bg-[#e59855]" aria-hidden="true" />
+              <span>Water Zone Visual Archive</span>
+            </div>
+
+            <h1 className="mt-4 text-3xl font-extrabold leading-[1.12] tracking-tight text-[#0f172a] sm:text-4xl lg:text-[3rem]">
               Purity In Every Space{" "}
-              <span className="wz-gal-h1-accent">Gallery Made For You</span>
+              <span className="mt-1 block text-[#02318d]">
+                Gallery Made For You
+              </span>
             </h1>
+
+            <p className="mt-5 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
+              Explore residential kitchens, architectural RO manifolds, precision
+              water testing setups, and commercial utility plants engineered by
+              Water Zone across Coimbatore and Tamil Nadu.
+            </p>
+
+            {/* Clean Architectural Metrics Bar */}
+            <div className="mt-7 grid grid-cols-3 gap-4 border-y border-slate-200 py-4 sm:max-w-lg">
+              <div>
+                <p className="text-lg font-extrabold text-[#02318d] sm:text-xl">
+                  {GALLERY_ITEMS.length}+
+                </p>
+                <p className="text-[11px] font-medium text-slate-500">
+                  Featured Sites
+                </p>
+              </div>
+              <div className="border-l border-slate-200 pl-4">
+                <p className="text-lg font-extrabold text-[#d97724] sm:text-xl">
+                  4,900+
+                </p>
+                <p className="text-[11px] font-medium text-slate-500">
+                  Plants Delivered
+                </p>
+              </div>
+              <div className="border-l border-slate-200 pl-4">
+                <p className="text-lg font-extrabold text-[#0f172a] sm:text-xl">
+                  15+ Yrs
+                </p>
+                <p className="text-[11px] font-medium text-slate-500">
+                  Engineering Craft
+                </p>
+              </div>
+            </div>
+
+          </div>
+
+          {/* Right Framed Installation Collage */}
+          <div className="relative pt-6 sm:pt-8 lg:col-span-5">
+            <div className="relative ml-auto w-[86%] border-[6px] border-white bg-white shadow-[0_24px_56px_-16px_rgba(2,49,141,0.18)] ring-1 ring-slate-200/80">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThePKRoAQKA09U08zowqw-uhXmtMN60cA9A76w3NcYyK7g4PW2LPVs-qb-&s=10"
+                alt="Water Zone visual gallery installation highlight"
+                className="aspect-[4/4.2] w-full object-cover"
+              />
+            </div>
+
+            <div className="absolute left-0 top-0 z-10 w-[42%] border-[5px] border-white bg-white shadow-[0_18px_40px_-12px_rgba(15,23,42,0.22)] ring-1 ring-slate-200/80">
+              <img
+                src="/water-purifier-plant.jpg"
+                alt="Commercial RO & Booster Plant"
+                className="aspect-square w-full object-cover"
+              />
+            </div>
+
+            <div className="absolute bottom-5 left-2 z-10 flex items-center gap-2.5 border border-slate-200 bg-white/95 px-4 py-2.5 shadow-md backdrop-blur-xs">
+              <span className="flex h-8 w-8 items-center justify-center bg-[#02318d] text-white">
+                <span className="material-symbols-outlined wz-ic-16" aria-hidden="true">
+                  photo_library
+                </span>
+              </span>
+              <div>
+                <p className="text-[11px] font-bold text-[#0f172a]">
+                  Verified Installations
+                </p>
+                <p className="text-[10px] font-medium text-[#d97724]">
+                  Homes &amp; Commercial Plants
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Overlapping 4-Column Framed Grid (Image + Image Name Only) */}
+      {/* Clean 4-Column Framed Gallery Grid (Card UI Unchanged) */}
       <section className="wz-gal-grid-sec">
-        {/* Bottom-Right Deep Navy Accent Block matching reference UI composition */}
-        <div aria-hidden="true" className="wz-gal-navy-accent" />
-
         <div className="wz-gal-grid-wrap">
           <div className="wz-gal-grid">
             {GALLERY_ITEMS.map((item) => (

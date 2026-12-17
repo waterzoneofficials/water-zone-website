@@ -18,34 +18,45 @@ export default function ProductCard({
 }: ProductCardProps) {
   const cardBody = (
     <>
-      {/* Top Edge-to-Edge Studio Photo */}
+      {/* Top Product Image Area */}
       <div className="wz-pcard-arch">
         <img
           alt={product.title}
           className="wz-pcard-img"
           src={product.image}
         />
-
-        {/* Subtle Top-Left Badge Pill */}
-        <div className="wz-pcard-badge-wrap">
-          <span className="wz-pcard-badge">{product.badgeLeft}</span>
-        </div>
       </div>
 
-      {/* Bottom White Card Details (Title + Price Row, Description, Bottom-Right Pill Button) */}
+      {/* Overlapping Rounded White Content Sheet + Floating Icon Medallion */}
       <div className="wz-pcard-meta">
-        <div>
-          <div className="wz-pcard-head-row">
-            <h3 className="wz-pcard-title">{product.title}</h3>
-            <span className="wz-pcard-price">{product.price}</span>
-          </div>
-          <p className="wz-pcard-desc">{product.description}</p>
+        <div className="wz-pcard-medallion" aria-hidden="true">
+          <span className="wz-pcard-medallion-inner">
+            <span className="material-symbols-outlined wz-pcard-medallion-ic">
+              {product.icon}
+            </span>
+          </span>
         </div>
 
+        <h3 className="wz-pcard-title">{product.title}</h3>
+
+        <div className="wz-pcard-sub-row">
+          <span className="wz-pcard-meta-author">
+            By <strong className="font-semibold text-[#0f172a]">{product.subtitle}</strong>
+          </span>
+          <span className="wz-pcard-meta-spec">
+            <span className="material-symbols-outlined wz-ic-14" aria-hidden="true">
+              speed
+            </span>
+            <span>{product.specs[0]?.value ?? product.badgeRight}</span>
+          </span>
+        </div>
+
+        <p className="wz-pcard-desc">{product.description}</p>
+
         <div className="wz-pcard-foot">
-          <span className="wz-pcard-sub">{product.subtitle}</span>
-          <span className="wz-pcard-buy-btn">
-            {onEnquire ? "Enquire" : "View"}
+          <span className="wz-pcard-tag-pill">
+            <span className="wz-pcard-tag-dot" aria-hidden="true" />
+            <span>{product.badgeLeft}</span>
           </span>
         </div>
       </div>

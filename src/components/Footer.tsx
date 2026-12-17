@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import PushpinTearFooter from "@/components/ui/pushpin-tear-footer";
+import DitheredFooter, {
+  type FooterColumn,
+  type FooterSocial,
+} from "@/components/ui/dithered-footer";
 import { SERVICE_AREAS } from "@/data/serviceAreas";
 
 const EXPLORE_LINKS = [
@@ -15,6 +18,77 @@ const EXPLORE_LINKS = [
   { label: "Contact Us", href: "/contact-us" },
 ];
 
+const FOOTER_COLUMNS: FooterColumn[] = [
+  {
+    title: "Explore",
+    links: EXPLORE_LINKS.map((item) => ({
+      ...item,
+      icon: "chevron_right",
+    })),
+  },
+  {
+    title: "Direct Contact",
+    links: [
+      { label: "+91 98430 17435", href: "tel:+919843017435", icon: "call" },
+      { label: "+91 98941 88975", href: "tel:+919894188975", icon: "call" },
+      {
+        label: "Care: +91 7867891999",
+        href: "tel:+917867891999",
+        icon: "support_agent",
+      },
+      { label: "info@waterzone.in", href: "mailto:info@waterzone.in", icon: "mail" },
+      {
+        label: "Tatabad HQ, Coimbatore",
+        href: "/contact-us#map",
+        icon: "location_on",
+      },
+    ],
+  },
+  {
+    title: "Portals & Care",
+    links: [
+      { label: "Dealers", href: "/dealer", icon: "storefront" },
+      { label: "Franchise", href: "/franchise/login", icon: "apartment" },
+      { label: "Customer Portal", href: "/users", icon: "account_circle" },
+      {
+        label: "Book Water Test",
+        href: "/contact-us#schedule",
+        icon: "water_drop",
+      },
+    ],
+  },
+];
+
+const FOOTER_SOCIALS: FooterSocial[] = [
+  {
+    label: "Water Zone on YouTube",
+    href: "https://www.youtube.com",
+    icon: (
+      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+        <path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z" />
+      </svg>
+    ),
+  },
+  {
+    label: "Water Zone on Instagram",
+    href: "https://www.instagram.com",
+    icon: (
+      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+        <path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8A3.6 3.6 0 0 0 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6A3.6 3.6 0 0 0 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
+      </svg>
+    ),
+  },
+  {
+    label: "Water Zone on Facebook",
+    href: "https://www.facebook.com",
+    icon: (
+      <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden="true">
+        <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.87.24-1.46 1.5-1.46h1.6V5a21.5 21.5 0 0 0-2.34-.12c-2.31 0-3.9 1.41-3.9 4v2.12H7.7v3h2.66v8h3.14z" />
+      </svg>
+    ),
+  },
+];
+
 export default function Footer() {
   const pathname = usePathname();
 
@@ -24,86 +98,9 @@ export default function Footer() {
   }
 
   return (
-    <footer className="wz-footer">
-      {/* Interactive Pushpin Tear Poster Footer in Water Zone Brand Colors */}
-      <PushpinTearFooter
-        brand="water zone."
-        name="Water Zone – Your Partner in Pure Water & Smart Water Treatment Solutions."
-        logoHref="/"
-        logo={
-          <span className="wz-footer-logo-badge">
-            <img
-              alt="Water Zone Logo"
-              src="/water-zone.png"
-              className="wz-footer-logo-img"
-            />
-          </span>
-        }
-        sheet="#02318d"
-        paper="#f4f8ff"
-        sheetInk="#ffffff"
-        paperInk="#02318d"
-        fontSans='"Space Grotesk", sans-serif'
-        seed={7}
-        email="info@waterzone.in"
-        newsletter={{
-          label: "Water Purity Newsletter",
-          placeholder: "Enter mail address",
-        }}
-        status={{
-          label: "Call: +91 7867891999",
-          href: "tel:+917867891999",
-        }}
-        mark=""
-        timeZone="Asia/Kolkata"
-        timeLabel="IST"
-        socials={[
-          {
-            icon: "yt",
-            label: "Water Zone on YouTube",
-            href: "https://www.youtube.com",
-          },
-          {
-            icon: "ig",
-            label: "Water Zone on Instagram",
-            href: "https://www.instagram.com",
-          },
-          {
-            icon: "fb",
-            label: "Water Zone on Facebook",
-            href: "https://www.facebook.com",
-          },
-        ]}
-        columns={[
-          {
-            title: "explore",
-            links: EXPLORE_LINKS,
-            cta: null,
-          },
-          {
-            title: "direct contact",
-            links: [
-              { label: "+91 98430 17435", href: "tel:+919843017435" },
-              { label: "+91 98941 88975", href: "tel:+919894188975" },
-              { label: "Care: +91 7867891999", href: "tel:+917867891999" },
-              { label: "info@waterzone.in", href: "mailto:info@waterzone.in" },
-              { label: "Tatabad HQ, Coimbatore", href: "/contact-us#map" },
-            ],
-            cta: null,
-          },
-        ]}
-        sideLinks={[
-          { icon: "shield", label: "Dealers", href: "/dealer" },
-          { icon: "shield", label: "Franchise", href: "/franchise/login" },
-          { icon: "doc", label: "contact", href: "/contact-us" },
-        ]}
-        chat={null}
-        copyright="© 2021 Water Zone. All Rights Reserved."
-        handle={null}
-      />
-
-      {/* Seamless Continuation Strip on #f4f8ff Paper Surface: Office HQ & Service Areas Directory */}
-      <div className="wz-footer-strip">
+    <div className="wz-footer bg-white">
+      {/* Office HQ & Service Areas Directory on White Surface */}
+      <div className="wz-footer-strip bg-white">
         <div className="wz-footer-strip-inner">
           {/* Office HQ & Quick Book Row */}
           <div className="wz-footer-hq-row">
@@ -157,6 +154,30 @@ export default function Footer() {
           </div>
         </div>
       </div>
-    </footer>
+
+      {/* Bottom White-Background Dithered Footer UI */}
+      <DitheredFooter
+        brand="water zone."
+        logo={
+          <span className="inline-flex items-center rounded-xl bg-white px-3.5 py-2 shadow-xs ring-1 ring-slate-200">
+            <img
+              alt="Water Zone Logo"
+              src="/water-zone.png"
+              className="h-7 w-auto object-contain sm:h-8"
+            />
+          </span>
+        }
+        brandHref="/"
+        tagline="Water Zone – Your Partner in Pure Water & Smart Water Treatment Solutions."
+        newsletterLabel="Water Purity Newsletter"
+        newsletterPlaceholder="Enter mail address"
+        columns={FOOTER_COLUMNS}
+        socials={FOOTER_SOCIALS}
+        legal={[{ label: "Contact", href: "/contact-us" }]}
+        copyright="© 2021 Water Zone. All Rights Reserved."
+        status={{ label: "Call: +91 7867891999", href: "tel:+917867891999" }}
+        accent="#02318d"
+      />
+    </div>
   );
 }

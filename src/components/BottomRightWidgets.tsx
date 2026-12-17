@@ -7,7 +7,7 @@ import ChatBot from "@/components/ChatBot";
 
 export default function BottomRightWidgets() {
   const pathname = usePathname();
-  const [introState, setIntroState] = useState<IntroViewState>("card");
+  const [introState, setIntroState] = useState<IntroViewState>("collapsed");
   const [chatOpen, setChatOpen] = useState(false);
 
   if (pathname?.startsWith("/dealer") || pathname?.startsWith("/franchise")) {

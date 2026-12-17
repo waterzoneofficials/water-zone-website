@@ -285,9 +285,8 @@ export default function ChatBot({
           className="wz-chat-window"
           aria-label="Water Zone Assistant Chatbot"
         >
-          {/* Header */}
+          {/* GoDaddy-Inspired Clean White Header Bar */}
           <div className="wz-chat-header">
-            <div className="wz-chat-header-glow" aria-hidden="true" />
             <div className="wz-chat-header-info">
               <div className="wz-chat-avatar">
                 <img
@@ -299,11 +298,11 @@ export default function ChatBot({
               </div>
               <div>
                 <div className="wz-chat-title-row">
-                  <h2 className="wz-chat-title">Water Zone Concierge</h2>
-                  <span className="wz-chat-live-pill">LIVE</span>
+                  <h2 className="wz-chat-title">Water Zone Assistant</h2>
+                  <span className="wz-chat-live-pill">24/7</span>
                 </div>
                 <p className="wz-chat-subtitle">
-                  Instant RO, TDS &amp; Water Solutions Guide
+                  Ask a question &bull; Coimbatore HQ
                 </p>
               </div>
             </div>
@@ -312,7 +311,7 @@ export default function ChatBot({
               <button
                 type="button"
                 onClick={handleReset}
-                title="Reset conversation"
+                title="Start new conversation"
                 aria-label="Reset conversation"
                 className="wz-chat-icon-btn"
               >
@@ -323,7 +322,7 @@ export default function ChatBot({
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                title="Close chat"
+                title="Minimize chat"
                 aria-label="Close chat"
                 className="wz-chat-icon-btn"
               >
@@ -334,10 +333,10 @@ export default function ChatBot({
             </div>
           </div>
 
-          {/* Messages */}
+          {/* Messages Feed */}
           <div className="wz-chat-messages">
             <div className="wz-chat-session-pill">
-              <span>TODAY • PURE WATER SUPPORT</span>
+              <span>VIRTUAL ASSISTANT &bull; TODAY</span>
             </div>
 
             {messages.map((msg) => (
@@ -351,8 +350,8 @@ export default function ChatBot({
               >
                 {msg.sender === "bot" && (
                   <span className="wz-chat-bot-badge" aria-hidden="true">
-                    <span className="material-symbols-outlined wz-ic-14">
-                      water_drop
+                    <span className="material-symbols-outlined wz-ic-15">
+                      smart_toy
                     </span>
                   </span>
                 )}
@@ -399,8 +398,8 @@ export default function ChatBot({
             {isTyping && (
               <div className="wz-chat-msg-row wz-chat-msg-row-bot">
                 <span className="wz-chat-bot-badge" aria-hidden="true">
-                  <span className="material-symbols-outlined wz-ic-14">
-                    water_drop
+                  <span className="material-symbols-outlined wz-ic-15">
+                    smart_toy
                   </span>
                 </span>
                 <div className="wz-chat-bubble wz-chat-bubble-bot wz-chat-typing">
@@ -411,9 +410,9 @@ export default function ChatBot({
               </div>
             )}
 
-            {/* Quick Prompt Suggestions */}
+            {/* GoDaddy-Style Outlined Option Buttons */}
             <div className="wz-chat-chips-wrap">
-              <span className="wz-chat-chips-label">Suggested Topics</span>
+              <span className="wz-chat-chips-label">How can we help today?</span>
               <div className="wz-chat-chips">
                 {QUICK_PROMPTS.map((prompt) => (
                   <button
@@ -422,10 +421,18 @@ export default function ChatBot({
                     onClick={() => sendPrompt(prompt.label)}
                     className="wz-chat-chip"
                   >
-                    <span className="material-symbols-outlined wz-ic-14 wz-chat-chip-ic">
-                      {prompt.icon}
+                    <span className="wz-chat-chip-left">
+                      <span className="material-symbols-outlined wz-ic-15 wz-chat-chip-ic">
+                        {prompt.icon}
+                      </span>
+                      <span>{prompt.label}</span>
                     </span>
-                    <span>{prompt.label}</span>
+                    <span
+                      className="material-symbols-outlined wz-ic-14 wz-chat-chip-arrow"
+                      aria-hidden="true"
+                    >
+                      chevron_right
+                    </span>
                   </button>
                 ))}
               </div>
@@ -434,14 +441,14 @@ export default function ChatBot({
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Unified Pill Input Bar */}
+          {/* Crisp Framed Composer Box */}
           <div className="wz-chat-composer-wrap">
             <form onSubmit={handleSubmit} className="wz-chat-form">
               <input
                 type="text"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask about RO systems, TDS, service..."
+                placeholder="Type your question here..."
                 aria-label="Type your message"
                 className="wz-chat-input"
               />
@@ -451,33 +458,35 @@ export default function ChatBot({
                 aria-label="Send message"
                 className="wz-chat-send-btn"
               >
-                <span className="material-symbols-outlined wz-ic-18">send</span>
+                <span className="material-symbols-outlined wz-ic-18">
+                  arrow_upward
+                </span>
               </button>
             </form>
             <p className="wz-chat-footer-note">
-              Water Zone • Coimbatore • +91 7867891999
+              Water Zone Virtual Assistant &bull; +91 7867891999
             </p>
           </div>
         </section>
       )}
 
-      {/* Floating Bottom-Right Circular Launcher Matching Intro Card Style */}
+      {/* Floating Bottom-Right Circular Launcher */}
       <button
         type="button"
         onClick={() => setOpen(!isOpen)}
         aria-expanded={isOpen}
         aria-label={isOpen ? "Close Water Zone chat" : "Open Water Zone chat"}
-        title={isOpen ? "Close chat" : "Ask Water Zone"}
+        title={isOpen ? "Close chat" : "Chat with Water Zone"}
         className={`wz-chat-fab ${isOpen ? "wz-chat-fab-open" : ""}`}
       >
         <span className="wz-chat-fab-orb">
           <span className="material-symbols-outlined wz-ic-24 wz-ms-fill">
-            {isOpen ? "close" : "smart_toy"}
+            {isOpen ? "close" : "chat_bubble"}
           </span>
         </span>
         <span className="wz-chat-fab-badge" aria-hidden="true">
           <span className="material-symbols-outlined wz-ic-14 wz-ms-fill">
-            {isOpen ? "expand_more" : "chat"}
+            {isOpen ? "expand_more" : "smart_toy"}
           </span>
         </span>
       </button>

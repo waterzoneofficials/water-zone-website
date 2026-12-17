@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { IIROS_ABOUT_PROFILE, IIROS_HERO } from "@/data/iirosImploderData";
 
 export default function IiRosAboutSection() {
@@ -9,7 +9,7 @@ export default function IiRosAboutSection() {
         <div className="wz-iiros-subhead">
           <span className="wz-iiros-pill">
             <span className="wz-iiros-pill-dot" />
-            <span>IIROS Water Imploder Division • Coimbatore</span>
+            <span>IIROS Water Imploder Division â€¢ Coimbatore</span>
           </span>
           <h2 className="wz-iiros-hero-h2">
             Pioneering Non-Contact Water Conditioning Since{" "}

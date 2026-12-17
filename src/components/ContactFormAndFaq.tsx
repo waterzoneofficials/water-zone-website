@@ -46,7 +46,7 @@ export function ConsultationForm() {
 
       <div className="wz-consult-inner">
         {/* Title & Intro */}
-        <h2 className="wz-consult-h2">Contact US</h2>
+        <h2 className="wz-consult-h2">Get in Touch</h2>
         <p className="wz-consult-intro">
           Got a question, or want to schedule a free TDS check with Water Zone?
           Choose your topic of interest, fill in your details below, and our
@@ -54,9 +54,8 @@ export function ConsultationForm() {
         </p>
 
         <form
-          className={`wz-consult-form ${
-            submitted ? "wz-consult-form-dim" : ""
-          }`}
+          className={`wz-consult-form ${submitted ? "wz-consult-form-dim" : ""
+            }`}
           onSubmit={(e) => {
             e.preventDefault();
             setSubmitted(true);
@@ -73,9 +72,8 @@ export function ConsultationForm() {
                     key={topic}
                     type="button"
                     onClick={() => setSelectedTopic(topic)}
-                    className={`wz-consult-pill ${
-                      isActive ? "wz-consult-pill-active" : ""
-                    }`}
+                    className={`wz-consult-pill ${isActive ? "wz-consult-pill-active" : ""
+                      }`}
                   >
                     {topic}
                   </button>
@@ -221,9 +219,8 @@ export function FaqAccordion() {
             >
               <span className="wz-faq-q">{item.q}</span>
               <span
-                className={`material-symbols-outlined wz-faq-chevron ${
-                  isOpen ? "wz-faq-chevron-open" : ""
-                }`}
+                className={`material-symbols-outlined wz-faq-chevron ${isOpen ? "wz-faq-chevron-open" : ""
+                  }`}
               >
                 expand_more
               </span>

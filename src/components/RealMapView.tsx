@@ -70,7 +70,13 @@ export default function RealMapView() {
   return (
     <section id="map-view" className="wz-map-sec">
       <div className="wz-map-shell">
-        {/* Atmospheric Ambient Glows */}
+        {/* Top Brand Accent Bar */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#02318d] via-[#e59855] to-[#d97724]"
+        />
+
+        {/* Subtle Atmospheric Corner Glows */}
         <div aria-hidden="true" className="wz-map-glow-tr" />
         <div aria-hidden="true" className="wz-map-glow-bl" />
 
@@ -84,7 +90,8 @@ export default function RealMapView() {
               </span>
             </div>
             <h2 className="wz-map-h2">
-              Visit Our Headquarters &amp; Service Hubs
+              Visit Our Headquarters &amp;{" "}
+              <span className="text-[#02318d]">Service Hubs</span>
             </h2>
             <p className="wz-map-sub">
               Select a Coimbatore hub to preview live map coordinates, dispatch
@@ -93,8 +100,8 @@ export default function RealMapView() {
           </div>
 
           <div className="wz-map-controls">
-            {/* Map / Satellite Frosted Switch */}
-            <div className="wz-map-switch">
+            {/* Map / Satellite Segmented Switch */}
+            <div className="wz-map-switch" role="group" aria-label="Map view mode">
               <button
                 type="button"
                 onClick={() => setMapType("m")}
@@ -123,7 +130,7 @@ export default function RealMapView() {
               href={directionsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="wz-btn-inverse wz-map-dir-btn"
+              className="wz-btn-primary wz-map-dir-btn"
             >
               <span className="material-symbols-outlined wz-ic-16">
                 directions
@@ -158,7 +165,7 @@ export default function RealMapView() {
                     </span>
                     <span
                       className={`material-symbols-outlined wz-ic-18 ${
-                        isSelected ? "wz-ic-primary" : "wz-ic-blue-light"
+                        isSelected ? "text-[#02318d]" : "text-slate-400"
                       }`}
                     >
                       {isSelected ? "my_location" : "location_on"}
@@ -177,7 +184,12 @@ export default function RealMapView() {
                       isSelected ? "wz-map-hub-foot-active" : ""
                     }`}
                   >
-                    <span>{hub.eta}</span>
+                    <span className="inline-flex items-center gap-1">
+                      <span className="material-symbols-outlined wz-ic-14" aria-hidden="true">
+                        schedule
+                      </span>
+                      {hub.eta}
+                    </span>
                     <span>{hub.phone}</span>
                   </div>
                 </button>
@@ -185,7 +197,7 @@ export default function RealMapView() {
             })}
           </div>
 
-          {/* Stylish Embedded Google Map Container */}
+          {/* Embedded Google Map Container */}
           <div className="wz-map-frame-wrap">
             <iframe
               key={`${selectedHub.id}-${mapType}`}
@@ -197,7 +209,7 @@ export default function RealMapView() {
               referrerPolicy="no-referrer-when-downgrade"
             />
 
-            {/* Floating Active Hub Details Pill Overlay (Desktop) */}
+            {/* Floating Active Hub Details Overlay (Desktop) */}
             <div className="wz-map-float-card">
               <div className="wz-map-float-top">
                 <div>
@@ -235,26 +247,6 @@ export default function RealMapView() {
                 </a>
               </div>
             </div>
-          </div>
-        </div>
-
-        {/* Bottom Coverage Bar */}
-        <div className="wz-map-coverage">
-          <div>
-            <span className="wz-map-cov-lbl">Service Coverage</span>
-            <span className="wz-map-cov-val">14+ Zones</span>
-          </div>
-          <div>
-            <span className="wz-map-cov-lbl">Water Profiling</span>
-            <span className="wz-map-cov-val">12,000+ TDS Logs</span>
-          </div>
-          <div>
-            <span className="wz-map-cov-lbl">First-Visit Fix</span>
-            <span className="wz-map-cov-val wz-map-cov-val-emerald">98.4%</span>
-          </div>
-          <div>
-            <span className="wz-map-cov-lbl">Response SLA</span>
-            <span className="wz-map-cov-val">24-Hr Dispatch</span>
           </div>
         </div>
       </div>

@@ -2,9 +2,14 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import HeroSection, { type AvatarList } from "@/components/ui/hero-01-utils/hero";
+import HeroSectionDemo from "@/components/ui/hero-01-utils/hero";
 import ProductCard, { PRODUCTS } from "@/components/ProductCard";
 import IiRosHomeSection from "@/components/IiRosHomeSection";
+import { CircularTestimonials } from "@/components/ui/circular-testimonials";
+import AppleCardCarousel, {
+  type AppleCardItem,
+} from "@/components/ui/carousel-08";
+import WorkStepsStack from "@/components/WorkStepsStack";
 
 function AnimatedCounter({ end, duration = 2200 }: { end: number; duration?: number }) {
   const [count, setCount] = useState(0);
@@ -100,36 +105,32 @@ const SOLUTIONS = [
     alt: "Specialised UV, demineralisation and water dispenser systems",
     layout: "split" as const,
   },
-];
-
-const WHY_CHOOSE = [
   {
-    icon: "inventory_2",
-    title: "Comprehensive Product Range",
-    desc: "A wide selection of purification and treatment systems for different applications.",
+    tag: "Residential",
+    title: "Residential Water Conditioning",
+    desc: "Salt-free IIROS conditioning for homes, villas and apartments—eliminating hard-water scale on taps, showers, geysers and appliances while keeping skin and hair softer.",
+    image:
+      "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=900&auto=format&fit=crop",
+    alt: "Modern residential bathroom and clean domestic water fixtures",
+    layout: "split" as const,
   },
   {
-    icon: "tune",
-    title: "Application-Based Solutions",
-    desc: "Systems recommended according to water quality, usage and treatment requirements.",
-  },
-  {
-    icon: "verified",
-    title: "Quality-Focused Approach",
-    desc: "We prioritise reliable products, suitable technologies and quality installation practices.",
-  },
-  {
-    icon: "engineering",
-    title: "Technical Expertise",
-    desc: "A dedicated team to assist with product selection, installation and technical requirements.",
-  },
-  {
-    icon: "support_agent",
-    title: "After-Sales Support",
-    desc: "Ongoing maintenance and service assistance to help keep your systems performing efficiently.",
+    tag: "Agricultural",
+    title: "Agricultural & Irrigation Solutions",
+    desc: "Non-invasive water conditioning for farms and borewells—keeping drip emitters clear, softening compacted soil layers, accelerating germination and reducing farm water demand.",
+    image:
+      "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?q=80&w=900&auto=format&fit=crop",
+    alt: "Green agricultural farmland irrigated cleanly with conditioned water",
+    layout: "split" as const,
   },
 ];
 
+const SOLUTION_SLIDES = SOLUTIONS.map((item) => ({
+  name: item.title,
+  designation: `${item.tag} • Water Zone System`,
+  quote: item.desc,
+  src: item.image,
+}));
 
 const WORK_STEPS = [
   {
@@ -187,120 +188,134 @@ const WORK_STEPS = [
 
 const INSTALLATION_VIDEOS = [
   {
-    id: "video-1",
-    youtubeEmbedUrl: "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1",
-    thumbnail:
-      "https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=800&auto=format&fit=crop",
-    title: "Step-by-Step 9-Stage RO Installation & Membrane Flushing",
-    location: "Tatabad Service Center, Coimbatore",
-    duration: "08:45",
-    views: "18.4K views",
+    id: "reel-1705149487921466",
+    reelUrl: "https://www.facebook.com/reel/1705149487921466",
+    youtubeEmbedUrl:
+      "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1705149487921466&autoplay=true&show_text=false&width=480&t=0",
+    thumbnail: "/shorts/reel-1.jpg",
+    title: "IIROS Water Imploder Franchise Business Opportunity",
+    location: "Water Zone • Coimbatore",
+    duration: "01:00",
+    views: "Facebook Reel",
     description:
-      "Certified Water Zone engineer demonstrates drilling-free under-counter mounting, quick-connect John Guest fittings, and initial TDS benchmark testing.",
+      "Explore franchise partnership opportunities with IIROS Water Imploder India and bring chemical-free water conditioning to your region.",
   },
   {
-    id: "video-2",
-    youtubeEmbedUrl: "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1",
-    thumbnail:
-      "https://images.unsplash.com/photo-1504917599217-d4dc5ebe6122?q=80&w=800&auto=format&fit=crop",
-    title: "Commercial 500 LPH RO Plant Setup & Commissioning",
-    location: "Saravanampatti Tech Park, Coimbatore",
-    duration: "12:20",
-    views: "24.1K views",
+    id: "reel-1836543177353474",
+    reelUrl: "https://www.facebook.com/reel/1836543177353474",
+    youtubeEmbedUrl:
+      "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1836543177353474&autoplay=true&show_text=false&width=480&t=0",
+    thumbnail: "/shorts/reel-2.jpg",
+    title: "IIROS Water Imploder – Dr. Alagesan Live Customer Feedback",
+    location: "Coimbatore Customer Story",
+    duration: "01:15",
+    views: "Facebook Reel",
     description:
-      "Watch our industrial engineering division assemble raw water pre-filtration sand beds, high-pressure multistage pumps, and automatic backwash control valves.",
+      "Dr. Alagesan shares firsthand experience with IIROS Water Imploder for managing hard-water challenges and everyday water quality.",
   },
   {
-    id: "video-3",
-    youtubeEmbedUrl: "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1",
-    thumbnail:
-      "https://images.unsplash.com/photo-1548839140-29a749e1bc4e?q=80&w=800&auto=format&fit=crop",
-    title: "Before vs After Live Spectrometer Test: 680 PPM to 8 PPM",
-    location: "Vadavalli Residence, Coimbatore",
-    duration: "05:15",
-    views: "31.9K views",
+    id: "reel-1420693353496359",
+    reelUrl: "https://www.facebook.com/reel/1420693353496359",
+    youtubeEmbedUrl:
+      "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1420693353496359&autoplay=true&show_text=false&width=480&t=0",
+    thumbnail: "/shorts/reel-3.jpg",
+    title: "Why Water Quality Matters in Poultry Farming – IIROS Solution",
+    location: "Agricultural & Farm Sector",
+    duration: "01:05",
+    views: "Facebook Reel",
     description:
-      "Real doorstep customer demo: verifying heavy metals elimination, microplastics clearance, and alkalinity calibration to pH 8.2 with portable spectrometer.",
+      "Chemical-free hard-water scale management for borewell and poultry farm water pipelines using IIROS Water Imploder.",
   },
   {
-    id: "video-4",
-    youtubeEmbedUrl: "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1",
-    thumbnail: "/iiros-super-hybrid-imploder.jpg",
-    title: "IIROS Super Hybrid Water Imploder Pipeline Conditioning Short",
-    location: "Pollachi Agri & Residential Site",
-    duration: "01:45",
-    views: "19.6K views",
+    id: "reel-2009952679676744",
+    reelUrl: "https://www.facebook.com/reel/2009952679676744",
+    youtubeEmbedUrl:
+      "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2009952679676744&autoplay=true&show_text=false&width=480&t=0",
+    thumbnail: "/shorts/reel-4.jpg",
+    title: "Understanding Water Quality & IIROS Water Testing",
+    location: "Tatabad, Coimbatore",
+    duration: "01:10",
+    views: "Facebook Reel",
     description:
-      "Compact chemical-free stainless steel imploder installation reducing hard-water scaling across home and agricultural lines.",
+      "How water testing and electromagnetic water conditioning help select the right treatment approach for hard water.",
   },
   {
-    id: "video-5",
-    youtubeEmbedUrl: "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1",
-    thumbnail: "/iiros-hybrid-imploder.jpg",
-    title: "IIROS Hybrid Imploder Live Hard-Water Descaling Demo",
-    location: "RS Puram, Coimbatore",
-    duration: "02:10",
-    views: "22.3K views",
+    id: "reel-3459998087504443",
+    reelUrl: "https://www.facebook.com/reel/3459998087504443",
+    youtubeEmbedUrl:
+      "https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F3459998087504443&autoplay=true&show_text=false&width=480&t=0",
+    thumbnail: "/shorts/reel-5.jpg",
+    title: "Smart Solution for Hard Water Problems – IIROS Imploder",
+    location: "Residential & Commercial",
+    duration: "01:05",
+    views: "Facebook Reel",
     description:
-      "Quick walkthrough of how IIROS stainless steel water imploder systems protect pipes, fixtures, and daily household water flow.",
+      "Live walkthrough on tackling hard-water scaling across home and multi-application water systems with IIROS Water Imploder.",
   },
 ];
 
-const HERO_AVATARS: AvatarList[] = [
-  {
-    image:
-      "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=160&auto=format&fit=crop",
-    alt: "Coimbatore Homeowner",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=160&auto=format&fit=crop",
-    alt: "Industrial Facility Lead",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=160&auto=format&fit=crop",
-    alt: "Cafe Partner",
-  },
-  {
-    image:
-      "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=160&auto=format&fit=crop",
-    alt: "Residential Client",
-  },
-];
+const SHORTS_CARDS: AppleCardItem[] = INSTALLATION_VIDEOS.map((video) => ({
+  id: video.id,
+  category: video.location,
+  title: video.title,
+  src: video.thumbnail,
+  alt: video.title,
+}));
 
 export default function HomePage() {
-  const [activeVideo, setActiveVideo] = useState<{ title: string; url: string } | null>(null);
+  const [activeVideo, setActiveVideo] = useState<{
+    title: string;
+    url: string;
+    externalUrl?: string;
+  } | null>(null);
   return (
     <div className="wz-page-col wz-home-page">
 
       {/* ═══════════════════════════════════════════
           1. HERO SECTION (MAIN BANNER)
           ═══════════════════════════════════════════ */}
-      <HeroSection avatarList={HERO_AVATARS} />
+      <HeroSectionDemo />
 
       {/* ═══════════════════════════════════════════
-          2. ANIMATED STATS COUNTER STRIP
+          2. COIMBATORE'S TRUSTED WATER PARTNER — CLEAN CIRCULAR STATS
           ═══════════════════════════════════════════ */}
-      <section className="wz-counters-sec">
+      <section className="w-full border-b border-slate-200/80 bg-white py-16 sm:py-22">
         <div className="wz-container">
-          <div className="wz-counters-grid">
-            {COUNTER_STATS.map((stat, i) => (
+          <div className="mx-auto max-w-xl text-center">
+            <h2 className="text-2xl font-medium tracking-tight text-[#0f172a] sm:text-3xl">
+              Coimbatore&apos;s Trusted Water Partner
+            </h2>
+            <p className="mt-3 text-xs leading-relaxed text-slate-500 sm:text-sm">
+              Transforming water quality across homes, farms, and industries
+              with 15+ years of purification excellence in Coimbatore.
+            </p>
+            <div
+              aria-hidden="true"
+              className="mx-auto mt-6 h-px w-48 bg-slate-200"
+            />
+          </div>
+
+          <div className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-8 sm:gap-10 lg:grid-cols-4">
+            {COUNTER_STATS.map((stat) => (
               <div
                 key={stat.label}
-                className={`wz-counter-cell ${i % 2 === 0 ? "wz-counter-br-even" : "wz-counter-br-lg"
-                  } ${i < 2 ? "wz-counter-bb-top" : ""} ${i === 3 ? "wz-counter-last" : ""
-                  }`}
+                className="group flex flex-col items-center text-center"
               >
-                <div className="wz-counter-top">
-                  <span className="material-symbols-outlined wz-counter-icon">
+                <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#02318d] text-white shadow-[0_10px_22px_-8px_rgba(2,49,141,0.45)] transition-all duration-300 group-hover:-translate-y-1 group-hover:bg-[#e59855] group-hover:shadow-[0_12px_24px_-8px_rgba(229, 152, 85,0.45)]">
+                  <span
+                    className="material-symbols-outlined wz-ic-24"
+                    aria-hidden="true"
+                  >
                     {stat.icon}
                   </span>
-                  <span className="wz-counter-val">
-                    <AnimatedCounter end={stat.value} />
-                  </span>
                 </div>
-                <span className="wz-counter-lbl">{stat.label}</span>
+
+                <span className="mt-4 text-xl font-extrabold tracking-tight text-[#0f172a] sm:text-2xl">
+                  <AnimatedCounter end={stat.value} />+
+                </span>
+                <span className="mt-1 text-xs font-medium text-slate-500">
+                  {stat.label}
+                </span>
               </div>
             ))}
           </div>
@@ -308,57 +323,106 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════════════════════════════════════
-          2B. INTRODUCTION SECTION
+          2B. INTRODUCTION SECTION — EDITORIAL COLLAGE STYLE
           ═══════════════════════════════════════════ */}
-      <section className="wz-home-intro-sec">
-        <div className="wz-container">
-          <div className="wz-spotlight-card">
-            <div className="wz-spotlight-media">
-              <div className="wz-spotlight-img-box">
-                <img
-                  alt="Water Zone Purification and Treatment Systems in Coimbatore"
-                  src="/water-purifier-plant.jpg"
-                  className="wz-spotlight-img"
-                />
-              </div>
-            </div>
+      <section className="relative w-full overflow-hidden border-b border-slate-200/80 bg-[#fafafa] py-16 sm:py-24">
+        {/* Right-Edge Subtle Vertical Watermark Typography */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-12 top-1/2 hidden -translate-y-1/2 -rotate-90 select-none text-[5.25rem] font-black uppercase tracking-[0.14em] text-slate-900/[0.04] lg:block"
+        >
+          WATER ZONE
+        </span>
 
-            <div className="wz-spotlight-body">
-              <div className="wz-home-intro-body">
-                <span className="wz-eyebrow">
-                  Water Zone • Coimbatore
-                </span>
-                <h2 className="wz-sec-h2">
-                  Your Trusted Partner in Water Treatment Solutions
-                </h2>
-                <p className="wz-home-intro-p">
+        <div className="wz-container relative z-10">
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+            {/* Left Editorial Typography & Zero-Radius Corporate Actions */}
+            <div className="flex flex-col lg:col-span-6">
+              <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#e59855]">
+                Since 2011 &bull; Coimbatore HQ
+              </span>
+
+              <h2 className="mt-3 font-serif text-3xl font-bold leading-[1.15] tracking-tight text-[#1e293b] sm:text-4xl lg:text-[2.75rem]">
+                Your Trusted Partner in{" "}
+                <span className="text-[#02318d]">Water Treatment Solutions</span>
+              </h2>
+
+              <div className="mt-6 space-y-4 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+                <p>
                   Water is essential to life, health and every successful
                   business. At Water Zone, we are committed to making clean,
                   safe and quality water accessible through innovative
                   purification and treatment technologies.
                 </p>
-                <p className="wz-home-intro-p">
-                  Based in Coimbatore, we offer a comprehensive range of water
-                  treatment solutions for residential, commercial and
-                  industrial applications.
+                <p>
+                  Based in Coimbatore, we engineer end-to-end solutions across
+                  residential, agricultural, commercial and industrial
+                  applications—from domestic drinking purifiers to commercial RO
+                  plants and salt-free water conditioning.
                 </p>
-                <p className="wz-home-intro-p">
-                  Whether you need a drinking water purifier for your home, a
-                  commercial RO system for your business or a customised
-                  industrial water treatment plant, we help you find the right
-                  solution.
-                </p>
-                <div className="wz-home-btn-row">
-                  <Link
-                    href="/about-us"
-                    className="wz-btn-primary wz-home-action-btn"
-                  >
-                    <span>Discover Water Zone</span>
-                    <span className="material-symbols-outlined wz-ic-16">
-                      arrow_forward
-                    </span>
-                  </Link>
+              </div>
+
+              {/* Minimalist Hairline Sector Strip */}
+              <div className="mt-7 grid grid-cols-1 gap-4 border-y border-slate-200 py-4 sm:grid-cols-3">
+                <div>
+                  <p className="text-xs font-bold text-[#02318d]">Residential</p>
+                  <p className="mt-0.5 text-[11px] leading-snug text-slate-500">
+                    Domestic RO &amp; salt-free home conditioning
+                  </p>
                 </div>
+                <div className="sm:border-l sm:border-slate-200 sm:pl-4">
+                  <p className="text-xs font-bold text-[#d97724]">Agricultural</p>
+                  <p className="mt-0.5 text-[11px] leading-snug text-slate-500">
+                    Drip-line protection &amp; farm yield care
+                  </p>
+                </div>
+                <div className="sm:border-l sm:border-slate-200 sm:pl-4">
+                  <p className="text-xs font-bold text-[#0f172a]">
+                    Commercial &amp; Industrial
+                  </p>
+                  <p className="mt-0.5 text-[11px] leading-snug text-slate-500">
+                    Custom RO &amp; high-capacity utility plants
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+                <Link
+                  href="/about-us"
+                  className="wz-btn-primary px-6 py-3.5 text-xs uppercase tracking-[0.1em]"
+                >
+                  <span>Discover More</span>
+                  <span className="material-symbols-outlined wz-ic-15" aria-hidden="true">
+                    open_in_new
+                  </span>
+                </Link>
+                <Link
+                  href="/contact-us#schedule"
+                  className="wz-btn-outline px-6 py-3.5 text-xs uppercase tracking-[0.1em]"
+                >
+                  <span>Book Free Water Test</span>
+                </Link>
+              </div>
+            </div>
+
+            {/* Right Staggered Dual-Framed Editorial Photo Collage */}
+            <div className="relative pt-8 sm:pt-10 lg:col-span-6 lg:pr-6">
+              {/* Larger Right Portrait Framed Image */}
+              <div className="relative ml-auto w-[84%] border-[6px] border-white bg-white shadow-[0_24px_56px_-14px_rgba(2,49,141,0.18)] sm:w-[78%]">
+                <img
+                  alt="Water Zone Purification and Treatment Systems in Coimbatore"
+                  src="/water-purifier-plant.jpg"
+                  className="aspect-[4/4.5] w-full object-cover transition-transform duration-500 hover:scale-[1.02]"
+                />
+              </div>
+
+              {/* Smaller Overlapping Top-Left Framed Inset Photo */}
+              <div className="absolute left-0 top-0 z-10 w-[39%] border-[6px] border-white bg-white shadow-[0_18px_40px_-10px_rgba(15,23,42,0.22)] sm:w-[36%]">
+                <img
+                  alt="IIROS Non-Contact Water Conditioning Technology"
+                  src="/iiros-super-hybrid-imploder.jpg"
+                  className="aspect-square w-full object-cover"
+                />
               </div>
             </div>
           </div>
@@ -366,17 +430,18 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════════════════════════════════════
-          2C. CORE WATER PURIFICATION TECHNOLOGIES (BRUSH-STROKE IMAGE UI STYLE)
+          2C. CORE WATER PURIFICATION TECHNOLOGIES
           ═══════════════════════════════════════════ */}
       <section className="wz-tech-sec">
         <div className="wz-container">
           <div className="wz-sec-head-center">
+            <span className="wz-eyebrow">Pure Water Engineering</span>
             <h2 className="wz-sec-h2">Core Water Treatment Solutions</h2>
           </div>
 
-          <div className="wz-tech-grid">
-            {CORE_WATER_TECHNOLOGIES.map((item) => (
-              <div key={item.title} className="wz-tech-card">
+          <div className="wz-tech-grid mt-8">
+            {CORE_WATER_TECHNOLOGIES.map((item, idx) => (
+              <article key={item.title} className="wz-tech-card">
                 <div className="wz-brush-box">
                   <img
                     src={item.image}
@@ -385,12 +450,16 @@ export default function HomePage() {
                   />
                 </div>
 
+                <span className="mb-2 inline-block text-[10.5px] font-bold uppercase tracking-[0.14em] text-[#d97724]">
+                  Technology 0{idx + 1}
+                </span>
+
                 {/* Title */}
                 <h3 className="wz-tech-title">{item.title}</h3>
 
                 {/* Description */}
                 <p className="wz-tech-desc">{item.desc}</p>
-              </div>
+              </article>
             ))}
           </div>
         </div>
@@ -407,59 +476,28 @@ export default function HomePage() {
             </h2>
           </div>
 
-          <div className="wz-sol-bento">
-            {SOLUTIONS.map((item) => {
-              const isSplit = item.layout === "split";
-              return (
-                <div
-                  key={item.title}
-                  className={`wz-ed-card ${isSplit
-                    ? "wz-ed-card-split wz-ed-span-6"
-                    : "wz-ed-card-vert wz-ed-span-3"
-                    }`}
-                >
-                  <div
-                    className={`wz-ed-media ${isSplit ? "wz-ed-media-split" : "wz-ed-media-vert"
-                      }`}
-                  >
-                    <img
-                      src={item.image}
-                      alt={item.alt}
-                      className="wz-ed-img"
-                    />
-                  </div>
-                  <div className="wz-ed-body">
-                    <div>
-                      <div className="wz-ed-kicker-row">
-                        <span className="wz-ed-kicker">{item.tag}</span>
-                      </div>
-                      <h3 className="wz-ed-title">{item.title}</h3>
-                      <p className="wz-ed-desc">{item.desc}</p>
-                    </div>
-                    <div className="wz-ed-foot">
-                      <span className="wz-ed-foot-label">
-                        Water Zone System
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="wz-solutions-cta-wrap">
-            <Link
-              href="/our-products"
-              className="wz-btn-primary wz-home-action-btn"
-            >
-              <span>View All Products</span>
-              <span className="material-symbols-outlined wz-ic-16">
-                north_east
-              </span>
-            </Link>
+          <div className="mt-8 rounded-2xl bg-[#f4f8ff] p-4 sm:p-8 lg:p-12">
+            <CircularTestimonials
+              testimonials={SOLUTION_SLIDES}
+              autoplay={true}
+              colors={{
+                name: "#02318d",
+                designation: "#e59855",
+                testimony: "#334155",
+                arrowBackground: "#02318d",
+                arrowForeground: "#ffffff",
+                arrowHoverBackground: "#e59855",
+              }}
+              fontSizes={{
+                name: "28px",
+                designation: "14px",
+                quote: "18px",
+              }}
+            />
           </div>
         </div>
       </section>
+
 
       {/* ═══════════════════════════════════════════
           4. FEATURED PRODUCTS — Arched Stadium / Capsule Cards
@@ -497,75 +535,72 @@ export default function HomePage() {
       </section>
 
       {/* ═══════════════════════════════════════════
-          4B. YOUTUBE VIDEO CARDS — WATER PURIFIER INSTALLATIONS
+          4B. OUR SHORTS — APPLE CARD CAROUSEL
           ═══════════════════════════════════════════ */}
       <section className="wz-yt-sec">
-        <div className="wz-container">
-          <div className="wz-yt-head wz-yt-head-clean">
-            <div>
-              <h2 className="wz-sec-h2 wz-sec-h2-bold">Our Shorts</h2>
-            </div>
-          </div>
-
-          {/* YouTube Shorts Portrait Reel Strip (Video Posters Only, Zero Text) */}
-          <div className="wz-yt-grid">
-            {INSTALLATION_VIDEOS.map((video) => (
-              <button
-                key={video.id}
-                type="button"
-                onClick={() => setActiveVideo({ title: video.title, url: video.youtubeEmbedUrl })}
-                aria-label={`Play short video: ${video.title}`}
-                className="wz-yt-card"
-              >
-                <img
-                  src={video.thumbnail}
-                  alt={video.title}
-                  className="wz-yt-thumb-img"
-                />
-                <div className="wz-yt-thumb-scrim" />
-
-                <div className="wz-yt-play-center">
-                  <span className="wz-yt-play-btn" aria-hidden="true">
-                    <svg className="wz-yt-play-tri" viewBox="0 0 24 24">
-                      <path d="M8 5v14l11-7z" />
-                    </svg>
-                  </span>
-                </div>
-              </button>
-            ))}
-          </div>
-        </div>
+        <AppleCardCarousel
+          heading="Our Shorts"
+          cards={SHORTS_CARDS}
+          onCardSelect={(card) => {
+            const matched = INSTALLATION_VIDEOS.find((v) => v.id === card.id);
+            if (matched) {
+              setActiveVideo({
+                title: matched.title,
+                url: matched.youtubeEmbedUrl,
+                externalUrl: matched.reelUrl,
+              });
+            }
+          }}
+        />
       </section>
 
-      {/* Video Modal Player */}
+
+      {/* Shorts Video Modal Player */}
       {activeVideo && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="YouTube Video Player"
+          aria-label="Our Shorts Video Player"
           className="wz-vmodal-backdrop"
           onClick={() => setActiveVideo(null)}
         >
           <div
-            className="wz-vmodal-card"
+            className="wz-vmodal-card !w-[min(92vw,calc(82vh*9/16))] !max-w-[480px] !border-0 !bg-black"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="wz-vmodal-head">
+            <div className="wz-vmodal-head !border-b-0 !bg-black/95 !px-4 !py-3">
               <span className="wz-vmodal-title">{activeVideo.title}</span>
-              <button
-                type="button"
-                onClick={() => setActiveVideo(null)}
-                className="wz-vmodal-close"
-              >
-                ✕
-              </button>
+              <div className="flex shrink-0 items-center gap-2">
+                {activeVideo.externalUrl && (
+                  <a
+                    href={activeVideo.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 border border-white/25 px-2.5 py-1 text-[11px] font-semibold text-white transition-colors hover:bg-white/15"
+                  >
+                    <span>Facebook</span>
+                    <span className="material-symbols-outlined wz-ic-13" aria-hidden="true">
+                      open_in_new
+                    </span>
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={() => setActiveVideo(null)}
+                  className="wz-vmodal-close"
+                >
+                  ✕
+                </button>
+              </div>
             </div>
-            <div className="wz-vmodal-player">
+            <div className="wz-vmodal-player !aspect-[9/16] !w-full">
               <iframe
+                key={activeVideo.url}
                 src={activeVideo.url}
                 title={activeVideo.title}
+                scrolling="no"
                 className="wz-vmodal-iframe"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
                 allowFullScreen
               />
             </div>
@@ -574,122 +609,143 @@ export default function HomePage() {
       )}
 
       {/* ═══════════════════════════════════════════
-          5. WHY CHOOSE WATER ZONE? — Alternating Dark Section
+          6. HOW WE WORK — STACKED SCROLLING CARDS
           ═══════════════════════════════════════════ */}
-      <section className="wz-why-sec">
-        <div className="wz-container">
-          <div className="wz-sec-head-center">
-            <h2 className="wz-sec-h2 wz-sec-h2-white">
-              Why Choose Water Zone?
-            </h2>
-          </div>
+      <WorkStepsStack
+        heading="From Water Analysis to the Right Solution"
+        steps={WORK_STEPS}
+      />
 
-          <div className="wz-why-grid-5">
-            {WHY_CHOOSE.map((item) => (
-              <div key={item.title} className="wz-why-card">
-                <div className="wz-why-icon">
-                  <span className="material-symbols-outlined wz-ic-24">
-                    {item.icon}
-                  </span>
-                </div>
-                <h3 className="wz-why-title">{item.title}</h3>
-                <p className="wz-why-desc">{item.desc}</p>
+      {/* ═══════════════════════════════════════════
+          7. OUR COMMITMENT — ENHANCED CORPORATE SHOWCASE
+          ═══════════════════════════════════════════ */}
+      <section className="wz-home-commit-sec py-16 sm:py-20">
+        <div className="wz-container">
+          <div className="grid grid-cols-1 items-center gap-10 rounded-3xl border border-slate-200/90 bg-gradient-to-br from-[#ffffff] via-[#f8fafc] to-[#fcf3ea]/45 p-6 shadow-[0_24px_60px_-20px_rgba(2,49,141,0.12)] sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-12">
+            {/* Left Copy, Commitment Pillars & CTA */}
+            <div className="flex flex-col lg:col-span-7">
+              <div className="flex items-center gap-2.5">
+                <span className="h-2 w-2 rounded-full bg-[#e59855]" aria-hidden="true" />
+                <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-[#02318d]">
+                  Our Commitment
+                </span>
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
 
-      {/* ═══════════════════════════════════════════
-          6. HOW WE WORK
-          ═══════════════════════════════════════════ */}
-      <section className="wz-how-sec">
-        <div className="wz-container">
-          <div className="wz-sec-head-center">
-            <h2 className="wz-sec-h2">
-              From Water Analysis to the Right Solution
-            </h2>
-          </div>
+              <h2 className="mt-3 text-3xl font-extrabold leading-[1.15] tracking-tight text-[#0f172a] sm:text-4xl">
+                Better Water Today.{" "}
+                <span className="text-[#02318d]">A Better Tomorrow.</span>
+              </h2>
 
-          <div className="wz-how-bento">
-            {WORK_STEPS.map((item) => {
-              const isSplit = item.layout === "split";
-              return (
-                <div
-                  key={item.step}
-                  className={`wz-ed-card ${isSplit
-                    ? "wz-ed-card-split wz-ed-span-6"
-                    : "wz-ed-card-vert wz-ed-span-3"
-                    }`}
-                >
-                  <div
-                    className={`wz-ed-media ${isSplit ? "wz-ed-media-split" : "wz-ed-media-vert"
-                      }`}
-                  >
-                    <img
-                      src={item.image}
-                      alt={item.alt}
-                      className="wz-ed-img"
-                    />
-                  </div>
-                  <div className="wz-ed-body">
-                    <div>
-                      <div className="wz-ed-kicker-row">
-                        <span className="wz-ed-kicker">{item.kicker}</span>
-                        <span className="wz-ed-step-num">Step {item.step}</span>
-                      </div>
-                      <h3 className="wz-ed-title">
-                        {item.step}. {item.title}
-                      </h3>
-                      <p className="wz-ed-desc">{item.desc}</p>
-                    </div>
-                    <div className="wz-ed-foot">
-                      <span className="wz-ed-foot-label">Process Stage</span>
-                      <span className="material-symbols-outlined wz-ic-16 wz-ed-foot-arrow">
-                        arrow_forward
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════
-          7. OUR COMMITMENT
-          ═══════════════════════════════════════════ */}
-      <section className="wz-home-commit-sec">
-        <div className="wz-container">
-          <div className="wz-spotlight-card">
-            <div className="wz-spotlight-body">
-              <div className="wz-home-intro-body">
-                <span className="wz-eyebrow">Our Commitment</span>
-                <h2 className="wz-sec-h2">
-                  Better Water Today. A Better Tomorrow.
-                </h2>
-                <p className="wz-home-intro-p">
+              <div className="mt-5 space-y-3.5 text-sm leading-relaxed text-slate-600 sm:text-[15px]">
+                <p>
                   At Water Zone, our commitment goes beyond supplying water
                   purification equipment. We aim to contribute to healthier
                   living, efficient industrial operations and responsible water
                   management.
                 </p>
-                <p className="wz-home-intro-p">
+                <p>
                   Through continuous improvement, appropriate technologies and
                   customer-focused service, we strive to make water treatment
                   more accessible, reliable and sustainable.
                 </p>
               </div>
+
+              {/* 3 Commitment Pillars */}
+              <div className="mt-7 grid grid-cols-1 gap-4 border-t border-slate-200 pt-6 sm:grid-cols-3">
+                <div className="border border-slate-200/80 bg-white p-4 shadow-2xs">
+                  <span
+                    className="material-symbols-outlined wz-ic-20 text-[#02318d]"
+                    aria-hidden="true"
+                  >
+                    health_and_safety
+                  </span>
+                  <p className="mt-2 text-xs font-bold text-[#0f172a]">
+                    Healthier Living
+                  </p>
+                  <p className="mt-1 text-[11.5px] leading-snug text-slate-500">
+                    Clean, mineral-balanced drinking water for families.
+                  </p>
+                </div>
+
+                <div className="border border-slate-200/80 bg-white p-4 shadow-2xs">
+                  <span
+                    className="material-symbols-outlined wz-ic-20 text-[#d97724]"
+                    aria-hidden="true"
+                  >
+                    precision_manufacturing
+                  </span>
+                  <p className="mt-2 text-xs font-bold text-[#0f172a]">
+                    Efficient Operations
+                  </p>
+                  <p className="mt-1 text-[11.5px] leading-snug text-slate-500">
+                    Reliable, scale-free performance across commercial plants.
+                  </p>
+                </div>
+
+                <div className="border border-slate-200/80 bg-white p-4 shadow-2xs">
+                  <span
+                    className="material-symbols-outlined wz-ic-20 text-[#02318d]"
+                    aria-hidden="true"
+                  >
+                    eco
+                  </span>
+                  <p className="mt-2 text-xs font-bold text-[#0f172a]">
+                    Sustainable Future
+                  </p>
+                  <p className="mt-1 text-[11.5px] leading-snug text-slate-500">
+                    Low-waste conditioning built for responsible water care.
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                <Link
+                  href="/about-us"
+                  className="wz-btn-primary px-6 py-3 text-xs uppercase tracking-[0.08em]"
+                >
+                  <span>Explore Our Vision</span>
+                  <span
+                    className="material-symbols-outlined wz-ic-15"
+                    aria-hidden="true"
+                  >
+                    arrow_forward
+                  </span>
+                </Link>
+                <Link
+                  href="/contact-us#schedule"
+                  className="wz-btn-outline px-6 py-3 text-xs uppercase tracking-[0.08em]"
+                >
+                  <span>Schedule Consultation</span>
+                </Link>
+              </div>
             </div>
 
-            <div className="wz-spotlight-media">
-              <div className="wz-spotlight-img-box">
+            {/* Right Visual Showcase Card */}
+            <div className="relative lg:col-span-5">
+              <div className="relative overflow-hidden rounded-2xl border-4 border-white bg-white shadow-[0_22px_52px_-16px_rgba(2,49,141,0.2)] ring-1 ring-slate-200">
                 <img
                   alt="Clean water and responsible water treatment commitment"
-                  src="https://images.unsplash.com/photo-1548839140-29a749e1bc4e?q=80&w=1000&auto=format&fit=crop"
-                  className="wz-spotlight-img"
+                  src="https://m.media-amazon.com/images/I/41oCWtsZnNL._AC_UF1000,1000_QL80_.jpg"
+                  className="aspect-[4/4.2] w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
                 />
+                <div className="flex items-center justify-between gap-3 border-t border-slate-100 bg-white px-5 py-4">
+                  <div>
+                    <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#d97724]">
+                      Water Zone Promise
+                    </p>
+                    <p className="mt-0.5 text-xs font-bold text-[#0f172a]">
+                      Accessible &bull; Reliable &bull; Sustainable
+                    </p>
+                  </div>
+                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#eef4ff] text-[#02318d]">
+                    <span
+                      className="material-symbols-outlined wz-ic-20"
+                      aria-hidden="true"
+                    >
+                      verified
+                    </span>
+                  </span>
+                </div>
               </div>
             </div>
           </div>
